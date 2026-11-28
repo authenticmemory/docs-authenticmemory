@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RFC 3161 time anchor · Authentic Memory Docs</title>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('theme');if(localStorage.getItem('nav-collapsed')==='1')d.classList.add('nav-collapsed')}catch(e){}if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t)})()</script>
+</head>
+<body data-root="../../">
+<header class="topbar">
+  <button type="button" id="sidebar-toggle" class="icon-btn" aria-label="Toggle navigation" aria-controls="sidebar">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="https://authenticmemory.org">
+    <img class="logo-light" src="../../assets/AuthenticMemory_Logo.svg" alt="Authentic Memory">
+    <img class="logo-dark" src="../../assets/AuthenticMemory_Logo_white.svg" alt="Authentic Memory">
+  </a>
+  <div class="search" role="search">
+    <input id="search-input" type="search" placeholder="Search…" autocomplete="off" spellcheck="false" aria-label="Search the manual">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch between light and dark mode" title="Light / dark mode">
+    <svg class="icon-moon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    <svg class="icon-sun" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="3.4"/><path d="M10 2.5v1.8M10 15.7v1.8M2.5 10h1.8M15.7 10h1.8M4.7 4.7l1.3 1.3M14 14l1.3 1.3M4.7 15.3 6 14M14 6l1.3-1.3"/></g></svg>
+  </button>
+  <a class="icon-btn" href="https://github.com/authenticmemory" aria-label="Authentic Memory on GitHub" title="GitHub">
+    <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+  </a>
+</header>
+<div id="backdrop" class="backdrop"></div>
+<nav id="sidebar" class="sidebar" aria-label="Table of contents">
+<a class="nav-home" href="../../index.html">Introduction</a>
+<ul class="nav-list"><li data-nav-id="requirements"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Software requirements"></button><a href="../../requirements/index.html">Software requirements</a></div><ul hidden><li><div class="nav-row"><a href="../../requirements/standards/index.html">Standards</a></div></li><li><div class="nav-row"><a href="../../requirements/theory/index.html">Theory and research</a></div></li><li><div class="nav-row"><a href="../../requirements/user/index.html">User requirements</a></div></li><li><div class="nav-row"><a href="../../requirements/data/index.html">Data requirements</a></div></li><li><div class="nav-row"><a href="../../requirements/functional/index.html">Functional requirements</a></div></li><li data-nav-id="requirements/quality"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Quality requirements"></button><a href="../../requirements/quality/index.html">Quality requirements</a></div><ul hidden><li><div class="nav-row"><a href="../../requirements/quality/security.html">Security</a></div></li><li><div class="nav-row"><a href="../../requirements/quality/performance.html">Performance</a></div></li><li><div class="nav-row"><a href="../../requirements/quality/scalability.html">Scalability</a></div></li></ul></li></ul></li><li data-nav-id="decisions"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Architectural decisions"></button><a href="../index.html">Architectural decisions</a></div><ul hidden><li data-nav-id="decisions/anchoring"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Timestamp anchoring"></button><a href="index.html">Timestamp anchoring</a></div><ul hidden><li><div class="nav-row"><a href="ADR-010-bitcoin-blockchain-time-anchor.html">Bitcoin blockchain time anchor</a></div></li><li><div class="nav-row"><a href="ADR-020-opentimestamps-time-anchor.html">Opentimestamps time anchor</a></div></li><li><div class="nav-row"><a href="ADR-030-rfc-3161-time-anchor.html" aria-current="page">RFC 3161 time anchor</a></div></li></ul></li><li data-nav-id="decisions/cryptography"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Cryptography"></button><a href="../cryptography/index.html">Cryptography</a></div><ul hidden><li><div class="nav-row"><a href="../cryptography/ADR-100-sha256-file-fingerprint.html">SHA-256 file fingerprint</a></div></li><li><div class="nav-row"><a href="../cryptography/ADR-110-ed25519-institutional-signatures.html">Ed25519 institutional signatures</a></div></li><li><div class="nav-row"><a href="../cryptography/ADR-120-hardware-key-webauthn-signing.html">WebAuthn signing</a></div></li><li><div class="nav-row"><a href="../cryptography/ADR-130-did-web-institutional-identity.html">did:webvh for institutional identity</a></div></li></ul></li><li><div class="nav-row"><a href="../proof-record/index.html">Proof record</a></div></li><li><div class="nav-row"><a href="../tech-stack/index.html">Tech stack</a></div></li></ul></li><li data-nav-id="architecture"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Architectural design"></button><a href="../../architecture/index.html">Architectural design</a></div><ul hidden><li><div class="nav-row"><a href="../../architecture/system-architecture.html">System Architecture Document</a></div></li></ul></li><li data-nav-id="software"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Software components"></button><a href="../../software/index.html">Software components</a></div><ul hidden><li><div class="nav-row"><a href="../../software/gami-hash/index.html">gami-hash</a></div></li><li><div class="nav-row"><a href="../../software/gami-app/index.html">gami-app</a></div></li><li><div class="nav-row"><a href="../../software/gami-verify/index.html">gami-verify</a></div></li></ul></li><li data-nav-id="references"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle References"></button><button type="button" class="nav-label" data-nav-toggle>References</button></div><ul hidden><li><div class="nav-row"><a href="../../references/glossary/index.html">Glossary</a></div></li><li><div class="nav-row"><a href="../../references/citations/index.html">Citations</a></div></li></ul></li></ul>
+</nav>
+<script>try{JSON.parse(sessionStorage.getItem('nav-open')||'[]').forEach(function(id){var li=document.querySelector('#sidebar li[data-nav-id="'+id+'"]');if(li){li.querySelector('.nav-toggle').setAttribute('aria-expanded','true');li.querySelector('ul').hidden=false}})}catch(e){}</script>
+<main class="content">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Introduction</a></li><li><a href="../index.html">Architectural decisions</a></li><li><a href="index.html">Timestamp anchoring</a></li><li aria-current="page">RFC 3161 time anchor</li></ol></nav>
+<article>
+<h1 id="rfc-3161-time-anchor" tabindex="-1">RFC 3161 time anchor</h1>
+<p>Architectural Decision Record (ADR) <strong>030</strong></p>
+<h2 id="description" tabindex="-1">Description</h2>
+<p>Use an eIDAS-qualified RFC 3161 time-stamp from one EU-native time-stamping authority, with a second authority on standby, as the second, Bitcoin-independent time anchor for Authentic Memory proof records.</p>
+<h2 id="status" tabindex="-1">Status</h2>
+<p>Proposed.</p>
+<h2 id="context-%2F-requirement-reference" tabindex="-1">Context / Requirement Reference</h2>
+<p><strong>Current state.</strong> The Bitcoin blockchain (<a href="https://docs.authenticmemory.org/decisions/anchoring/ADR-010-bitcoin-blockchain-time-anchor.html">ADR-010</a>), reached through OpenTimestamps calendars (<a href="https://docs.authenticmemory.org/decisions/anchoring/ADR-020-opentimestamps-time-anchor.html">ADR-020</a>), is the only time anchor. Every live proof shares one failure mode.</p>
+<p><strong>Commitment.</strong> Authentic Memory has a funder commitment to a second independent timestamping system in production by 31 December 2026, where “every batch goes to both, the verifier shows both”.</p>
+<h2 id="gaps-in-the-bitcoin-anchor" tabindex="-1">Gaps in the Bitcoin anchor</h2>
+<ul>
+<li>No recognised legal effect; evidence value must be argued</li>
+<li>Hours of latency; a record is issued with a pending proof</li>
+<li>Until a proof is upgraded it depends on a calendar. If every calendar that received a batch failed in that window, the proof could not be completed.</li>
+<li>Coarse precision (block time)</li>
+<li>Calendars are volunteer infrastructure run by a few people and companies</li>
+<li>Some public authorities may reject Bitcoin or require a sovereign alternative</li>
+</ul>
+<h2 id="requirements-for-second-anchor" tabindex="-1">Requirements for second anchor</h2>
+<ul>
+<li>fail for different reasons than Bitcoin and the OpenTimestamps calendars;</li>
+<li>carry recognised legal effect for institutions with legal retention duties;</li>
+<li>stay verifiable by third parties, offline, without Authentic Memory;</li>
+<li>receive only batch roots, never file digests;</li>
+<li>stay cheap and light to operate for a small non-profit, without dependence on any one vendor;</li>
+<li>run on EU-native infrastructure where a suitable provider exists: the project favours providers that are established, owned and hosted in the EU;</li>
+<li>meet basic acceptance criteria for any external anchor: a written specification, frozen formats and a standalone verifier.</li>
+</ul>
+<h2 id="evaluation-criteria-for-second-anchor" tabindex="-1">Evaluation criteria for second anchor</h2>
+<ul>
+<li>Bitcoin independence: Does the time evidence avoid any reliance on Bitcoin?</li>
+<li>Legal standing: Does the evidence have recognised legal effect?-
+Long-term verification: Can a third party check it offline, decades later, from what is stored in the record?</li>
+<li>Independent failure: Does it fail for different reasons than Bitcoin and the calendars?</li>
+<li>Integration effort: Can it be built and explained with existing standards and tools?</li>
+<li>Cost and entitlement: Is it affordable, and do we have a right to use it?</li>
+<li>Continuity: Is the operator accountable and likely to last?</li>
+</ul>
+<h2 id="decision" tabindex="-1">Decision</h2>
+<p><strong>Anchor every batch a second time with an RFC 3161 time-stamp token from one eIDAS-qualified time-stamping authority, with a second standby authority identified.</strong></p>
+<h2 id="alternatives-considered" tabindex="-1">Alternatives Considered</h2>
+<ul>
+<li>
+<p><em><strong>Non-qualified RFC 3161 time-stamps</strong></em> certificate authorities’ public endpoints. Same integration as the decision, so supporting them costs nothing extra. Not chosen because they carry no legal presumption in the EU and use roots that a verifier must be told to trust.</p>
+<ul>
+<li>DigiStamp is an accountable US operator since 1998 at $10 for 30 stamps. No EU qualification was confirmed. It is the fallback if no qualified source can be contracted in time, and it would add a trust root outside the EU.</li>
+<li>FreeTSA is free and works, but names no legal entity, states no clock accuracy and makes no availability commitment. Usable as an extra token only.</li>
+<li>The certificate authorities’ code-signing endpoints publish no terms that grant general use.</li>
+</ul>
+</li>
+<li>
+<p><strong>Certificate Transparency anchor</strong>  Rejected as the mandatory anchor:</p>
+<ul>
+<li>logs accept certificates, not hashes;</li>
+<li>a signed certificate timestamp is a promise to include, not a proof;</li>
+<li>the evidence bundle is large and decays as logs retire;</li>
+<li>it depends on a certificate authority’s tolerance and rate limits;</li>
+<li>it has no legal standing and needs custom verifier code.</li>
+</ul>
+<p>Its strength is many independent operators under public monitoring. It stays a candidate for a later, additional anchor.</p>
+</li>
+<li>
+<p><strong>Two qualified authorities on every batch.</strong> Not chosen: it covers one further case, a compromised authority together with a failed Bitcoin anchor, at the price of double the contracts, storage and renewal work. A second RFC 3161 anchor authority can be added later without an OPR format change.</p>
+</li>
+<li>
+<p><strong>Rejected because they rely on Bitcoin</strong></p>
+<ul>
+<li><strong>A second OpenTimestamps proof or calendar</strong>, <strong>Let’s Seal</strong>, <strong>Project Timestamper</strong>, and the <strong>Bitcoin leg of OriginStamp</strong>. The same anchor under another name. Project Timestamper is also not a service that accepts hashes. However, its header-only Bitcoin verifier is worth using</li>
+</ul>
+</li>
+<li>
+<p><strong>Rejected because they are not time sources</strong></p>
+<ul>
+<li><strong>C2PA</strong>  It stores RFC 3161 tokens and does not issue time. As of OPR v2 a manifest holds only one time-stamp, which the OPR should not copy.
+<ul>
+<li><strong>IdentityTrusts</strong> Signed consent records with no time attestation.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Rejected as immature, unspecified or not independently verifiable</strong></p>
+<ul>
+<li><strong>Zeitwerk</strong> The design fits: a federation of independent European witnesses and no blockchain. It is a prototype with no co-signers, no written specification and no continuation funding, and it has hour precision. Authentic Memory decided in October 2026 not to take part as a co-signer. Reassess only against the published acceptance criteria: frozen tags, a written specification, at least three co-signers, a standalone verifier and signer-departure rules.</li>
+<li><strong>Sanning</strong> A profile for signed event records written by AI agents. Sanning collects signed envelopes, builds a Merkle tree for each interval and anchors the root “on a permanent public record”.</li>
+<li>The specification does not name that public record, so the gate cannot be assessed.</li>
+<li>How a holder obtains an inclusion proof, the evidence-pack format and where a stamp is published are left to a later release, so it does not meet the acceptance criteria.</li>
+<li>It is a single-vendor service that stores the envelopes it receives.</li>
+<li>No legal standing is claimed.
+Not a candidate now.</li>
+<li><strong>OriginTrail</strong> Needs tokens and a node; the on-chain commitment is undocumented; no offline verification.</li>
+<li><strong>WordProof</strong>
+A publisher service on EOS with vendor-dependent verification. Its proposed schema.org terms were never adopted and are not used.</li>
+<li><strong>Other blockchains</strong>: the Ethereum leg of OriginStamp, or writing directly to Ethereum, the Ethereum Attestation Service, Algorand, Tezos, Cardano or Arweave. Not Bitcoin in name, but the same class of risk as the first anchor, with key and fee management and no legal standing.</li>
+<li><strong>European Blockchain Services Infrastructure.</strong> Has a timestamp interface in its conformance catalogue; production access for outside organisations was not confirmed.</li>
+<li><strong>Guardtime KSI.</strong> Needs neither a blockchain nor a certificate to verify. Deferred for cost, a single-vendor format and unconfirmed trusted-list status. Candidate for a later third kind of anchor once a quotation and a trusted-list check are in hand.</li>
+<li><strong>Surety AbsoluteProof.</strong> Publishes a weekly hash in a newspaper. Proprietary and sales-quoted.</li>
+<li><strong>Sigstore Rekor.</strong> Built for software signing; version 2 has no time of its own and retires log shards about every six months.</li>
+<li><strong>A self-hosted time-stamping authority or transparency log</strong>, including the open-source Sigstore timestamp authority. Gives no independent trust.</li>
+<li><strong>IETF SCITT, Roughtime and randomness beacons</strong> (drand, NIST). No neutral public service, experimental status, or proof of “not before” only. A beacon value mixed into a batch could complement a time-stamp.</li>
+<li><strong>eIDAS qualified electronic ledgers.</strong> Defined in law since 2024, with implementing rules adopted in December 2025. No provider was found in operation.</li>
+<li><strong>Publishing roots widely</strong> (DOI deposit, Internet Archive, AT Proto feed, partner websites, print). Nearly free and suited to an archives organisation. Its trust is social, so it is an extra and not the formal second anchor.</li>
+<li><strong>A permissioned ledger run by archives</strong>, as in the UK National Archives’ ARCHANGEL pilot. It remained a research project; sustainability was its noted weakness.</li>
+</ul>
+</li>
+</ul>
+<h2 id="rfc-3161-authority-provider-candidates" tabindex="-1">RFC 3161 authority provider candidates</h2>
+<h3 id="providers-that-are-eu-established%2C-eu-owned-and-eu-hosted" tabindex="-1">Providers that are EU-established, EU-owned and EU-hosted</h3>
+<p>Prices are list prices without VAT, read on 28 November 2026 unless noted.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>Legal seat</th>
+<th>Ultimate owner</th>
+<th>Endpoint network</th>
+<th>Access</th>
+<th>Price</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Disig, a.s.</strong></td>
+<td>Bratislava, Slovakia</td>
+<td>Not confirmed; a Slovak company since 2006</td>
+<td>Slovanet a.s., Slovakia</td>
+<td>Prepaid pack from a web shop, no order needed; access certificate valid 3 years</td>
+<td>100 stamps €11.67; 500 €39.17; 1,000 €62.50; 2,000 €116.67</td>
+</tr>
+<tr>
+<td><strong>Izenpe</strong></td>
+<td>Vitoria-Gasteiz, Spain</td>
+<td>Basque Government and Basque public bodies</td>
+<td>EJIE, the Basque Government’s IT company, Spain</td>
+<td>Open endpoint; probed and matched to the Spanish trusted list</td>
+<td>No charge found; terms not confirmed</td>
+</tr>
+<tr>
+<td><strong>GLOBALTRUST</strong> (e-commerce monitoring GmbH)</td>
+<td>Vienna, Austria</td>
+<td>Not confirmed</td>
+<td>Not checked</td>
+<td>Online order; annual subscription</td>
+<td>1,000 stamps €185 a year; unused stamps expire at year end</td>
+</tr>
+<tr>
+<td><strong>LVRTC</strong></td>
+<td>Riga, Latvia</td>
+<td>Latvian state (state joint stock company)</td>
+<td>Not checked</td>
+<td>Contract through an account manager; free test environment</td>
+<td>“Less than one cent” per stamp, billed monthly by use</td>
+</tr>
+<tr>
+<td><strong>SK ID Solutions AS</strong></td>
+<td>Tallinn, Estonia</td>
+<td>Swedbank, SEB Pank and Telia Eesti (Swedish banking and telecom groups)</td>
+<td>SK ID Solutions’ own network, Estonia</td>
+<td>Contract; access by IP address; free demo</td>
+<td>€0.036 per stamp on a 1,000-stamp monthly plan, about €430 a year</td>
+</tr>
+<tr>
+<td><strong>D-Trust GmbH</strong></td>
+<td>Berlin, Germany</td>
+<td>Bundesdruckerei group, owned by the German federal state</td>
+<td>Not checked</td>
+<td>Access certificate; by enquiry</td>
+<td>Not published</td>
+</tr>
+<tr>
+<td><strong>Certum</strong> (Asseco Data Systems)</td>
+<td>Poland</td>
+<td>Asseco group, Poland</td>
+<td>Asseco Cloud, Poland</td>
+<td>By enquiry</td>
+<td>“Call for price”</td>
+</tr>
+<tr>
+<td><strong>EADTrust</strong></td>
+<td>Madrid, Spain</td>
+<td>Not confirmed</td>
+<td>SAREnet, Spain</td>
+<td>By enquiry</td>
+<td>Not published</td>
+</tr>
+<tr>
+<td><strong>ACCV</strong></td>
+<td>Valencia, Spain</td>
+<td>Valencian regional government</td>
+<td>Telefónica de España</td>
+<td>Free for citizens only; organisations must contract</td>
+<td>On request</td>
+</tr>
+<tr>
+<td><strong>HARICA</strong></td>
+<td>Greece</td>
+<td>Greek Universities Network, a non-profit</td>
+<td>Not checked</td>
+<td>Through a reseller (TBS Internet) or direct</td>
+<td>1,000 stamps £96 from the reseller; direct price not found</td>
+</tr>
+<tr>
+<td><strong>SI-TRUST</strong></td>
+<td>Slovenia</td>
+<td>Slovenian state</td>
+<td>Not checked</td>
+<td>Meant mainly for public administration; documents in Slovenian only</td>
+<td>Not published</td>
+</tr>
+<tr>
+<td><strong>PostSignum</strong> (Česká pošta)</td>
+<td>Czech Republic</td>
+<td>Czech state</td>
+<td>Not checked</td>
+<td>Prepaid packs ordered online</td>
+<td>On a separate price list, not read</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="providers-that-are-eu-established-but-not-eu-native" tabindex="-1">Providers that are EU-established but not EU-native</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>Legal seat</th>
+<th>Ultimate owner</th>
+<th>Endpoint network</th>
+<th>Access</th>
+<th>Price</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sectigo (Europe) SL</strong></td>
+<td>Spain</td>
+<td>Sectigo, a US-headquartered group owned by the US private-equity firm GI Partners</td>
+<td>Sectigo Limited, United Kingdom</td>
+<td>Open endpoint; probed and matched to the Spanish trusted list</td>
+<td>No charge today; its statement reserves the right to charge</td>
+</tr>
+<tr>
+<td><strong>DigiCert Europe Netherlands BV</strong> (formerly QuoVadis)</td>
+<td>Netherlands</td>
+<td>DigiCert, Inc., United States</td>
+<td>DigiCert, Inc., United States</td>
+<td>Open endpoint; probed and matched to the Dutch trusted list</td>
+<td>No charge today; its policy says use may be limited to certificate holders</td>
+</tr>
+<tr>
+<td><strong>Universign</strong></td>
+<td>France</td>
+<td>Signaturit Group, now joining Namirial (Italy), whose majority owner since 2025 is the US private-equity firm Bain Capital</td>
+<td>Cloudflare, United States (in front of the service)</td>
+<td>Prepaid pack bought online</td>
+<td>100 stamps €39; 500 €99; 2,000 €299; pack valid one year</td>
+</tr>
+</tbody>
+</table></div>
+<p>Namirial S.p.A. (Italy) also sells qualified time-stamps and falls under the same ownership. It publishes no price.</p>
+<h3 id="findings" tabindex="-1">Findings</h3>
+<ul>
+<li><strong>Disig is the best fit on the evidence so far.</strong> It is the only EU-native provider found that combines a published price, purchase without a sales contact and an entitlement. One 500-stamp pack (€39.17) covers a year at one batch a day; a 2,000-stamp pack (€116.67) covers three a day.
+<ul>
+<li>Its ownership was not confirmed; the Slovak commercial register will show it.</li>
+<li>Its endpoint has not been probed and its certificate has not been matched to the Slovak trusted list.</li>
+<li>The price list states a “minimum timestamp validity” of 365 days. Whether unused stamps expire, and after how long, needs confirming.</li>
+</ul>
+</li>
+<li><strong>Izenpe is the best fit for the standby.</strong> It is publicly owned, hosted on a government network and already probed and matched to the trusted list. Its terms of use for outside organisations are not confirmed.</li>
+<li><strong>Among the remaining EU-native providers, the publicly owned ones (LVRTC, D-Trust) need a contract and a price enquiry.</strong> They are worth an enquiry if Disig or Izenpe falls through.</li>
+<li><strong>The pair tested for the evaluation is not EU-native.</strong> Sectigo and DigiCert Europe work, are free today and are qualified, but both are owned in the United States and neither endpoint is on an EU-operated network. They remain usable as a stopgap if no contract is in place by 31 December 2026.</li>
+<li><strong>Universign looks French but is no longer EU-owned</strong>, and its service sits behind a US content-delivery network.</li>
+<li><strong>An open endpoint is a tolerated use, not an entitlement.</strong> This applies to Izenpe, Sectigo and DigiCert Europe alike, which is why an open endpoint suits the standby role and not the primary.</li>
+<li><strong>Qualified status changes.</strong> The Dutch trusted list was reissued on 26 November 2026, withdrawing some time-stamping units and granting new ones.</li>
+<li><strong>Do not use government citizen-identity endpoints</strong> (Belgium and Portugal answered). They exist for national identity schemes.</li>
+</ul>
+<h2 id="proposal-to-implement-adr-030" tabindex="-1">Proposal to implement ADR 030</h2>
+<p><strong>“use an eIDAS-qualified RFC 3161 time-stamp from one EU-native time-stamping authority”</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Provider</th>
+<th>Still to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primary</td>
+<td>Disig</td>
+<td>Confirm ownership; buy the smallest pack; probe the endpoint; match the signer to the Slovak trusted list; confirm pack expiry and data-centre location</td>
+</tr>
+<tr>
+<td>Standby</td>
+<td>Izenpe</td>
+<td>Obtain written confirmation that this use is acceptable</td>
+</tr>
+<tr>
+<td>Stopgap, only if the primary is not ready by 31 December 2026</td>
+<td>Sectigo open endpoint</td>
+<td>Written confirmation; replace once the primary is live</td>
+</tr>
+</tbody>
+</table></div>
+
+</article>
+<nav class="pager" aria-label="Previous and next page"><a class="prev" href="ADR-020-opentimestamps-time-anchor.html"><span>Previous</span>Opentimestamps time anchor</a><a class="next" href="../cryptography/index.html"><span>Next</span>Cryptography</a></nav>
+</main>
+<script defer src="../../assets/lunr.min.js"></script>
+<script defer src="../../assets/search-index.js"></script>
+<script defer src="../../assets/app.js"></script>
+</body>
+</html>
