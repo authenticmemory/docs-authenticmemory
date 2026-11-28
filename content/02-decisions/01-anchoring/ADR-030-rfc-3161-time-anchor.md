@@ -69,7 +69,7 @@ Proposed.
 
 - **Rejected because they are not time sources**
   - **C2PA**  It stores RFC 3161 tokens and does not issue time. As of OPR v2 a manifest holds only one time-stamp, which the OPR should not copy.
-- **IdentityTrusts** Signed consent records with no time attestation.
+  - **IdentityTrusts** Signed consent records with no time attestation.
 
 - **Rejected as immature, unspecified or not independently verifiable**
   - **Zeitwerk** The design fits: a federation of independent European witnesses and no blockchain. It is a prototype with no co-signers, no written specification and no continuation funding, and it has hour precision. Authentic Memory decided in October 2026 not to take part as a co-signer. Reassess only against the published acceptance criteria: frozen tags, a written specification, at least three co-signers, a standalone verifier and signer-departure rules.
