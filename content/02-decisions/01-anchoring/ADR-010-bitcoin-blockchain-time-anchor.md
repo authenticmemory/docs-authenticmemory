@@ -41,9 +41,9 @@ Anchor every Open Proof Record in the Bitcoin blockchain. The hash of each signe
 ## Alternatives Considered
 
 - **RFC 3161 timestamping authorities and certificate chains (the C2PA model).** Rejected as the *primary* anchor: their validity depends on authorities and certificates staying valid, requiring periodic re-timestamping and preservation of validation data, an obligation that cannot lapse over fifty to a hundred years. **RFC 3161 remains a candidate *additional* anchor**.
-- **bloXberg (scientific blockchain).** Considered as a supplementary ledger for redundancy, not as a replacement.
-- **Certificate Transparency logs, an Authentic Memory transparency log and AT Protocol feed** Proposed in the to-be architecture as additional, independent anchors, not as substitutes.
+- **Other blockchains** bloXberg (scientific blockchain) was looked as a supplementary ledger for redundancy, not as a replacement. Otherwise every other major blockchain also has tools and services to enable timestamping. But these would carry the same fundamental risks as the Bitcoin blockchain, so not a true alternative.
 - **Zeitwerk (federated hourly co-signatures).** Would suit a second anchor if it became established infrastructure but could probably be discontinued. Authentic Memory is hosting a [mirror repository](https://zeitwerk.authenticmemory.org) of Zeitwerk timestamps.
+- **Also considered** Certificate Transparency logs, an Authentic Memory transparency log and Authentic Memory AT Protocol feed.
 
 ## Consequences / Implications
 

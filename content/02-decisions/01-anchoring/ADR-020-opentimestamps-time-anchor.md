@@ -3,7 +3,7 @@ Architectural Decision Record (ADR) **020**
 
 ## Title
 
-Anchor OPRs to Bitcoin through OpenTimestamps calendars with Merkle aggregation
+Anchor Open Proof Records (OPRs) to Bitcoin through OpenTimestamps calendars with Merkle aggregation.
 
 ## Status
 
@@ -37,8 +37,7 @@ Authentic Memory has selected the Bitcoin blockchain network as its primary time
 
 ## Alternatives Considered
 
-- **Authentic Memory writing its own Bitcoin transactions, or running its own calendar.** Nope.
-- RFC 3161 selected as second option.
+- **Authentic Memory writing its own Bitcoin transactions, or running its own calendar.** Rejected for the non-trivial technology maintenance time and burden it would add to a project looking for quick lift-off and impact.
 
 ## Consequences / Implications
 
