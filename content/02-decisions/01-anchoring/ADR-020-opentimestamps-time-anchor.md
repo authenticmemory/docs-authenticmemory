@@ -1,7 +1,7 @@
 # Opentimestamps time anchor
 Architectural Decision Record (ADR) **020**
 
-## Title
+## Description
 
 Anchor Open Proof Records (OPRs) to Bitcoin through OpenTimestamps calendars with Merkle aggregation.
 
