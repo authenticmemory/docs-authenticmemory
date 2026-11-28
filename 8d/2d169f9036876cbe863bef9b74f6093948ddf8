@@ -1,0 +1,16 @@
+content/02-decisions/01-anchoring/ADR-030-rfc-3161-time-anchor.md
+  h_10c93bba641ef0 72
+docs/decisions/anchoring/ADR-030-rfc-3161-time-anchor.html
+  h_10c93bba641ef0 115
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8d2d169f9036876cbe863bef9b74f6093948ddf8",
+  "prompts": {},
+  "humans": {
+    "h_10c93bba641ef0": {
+      "author": "Peter Van Garderen <vangarderen.peter@gmail.com>"
+    }
+  }
+}
