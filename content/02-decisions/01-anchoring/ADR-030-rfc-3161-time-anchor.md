@@ -17,32 +17,32 @@ Proposed.
 
 ## Gaps in the Bitcoin anchor
 
-- No recognised legal effect; evidence value must be argued 
-- Hours of latency; a record is issued with a pending proof
+- No recognised legal effect; evidence value must be argued. 
+- Hours of latency; a record is issued with a pending proof.
 - Until a proof is upgraded it depends on a calendar. If every calendar that received a batch failed in that window, the proof could not be completed. 
 - Coarse precision (block time)
-- Calendars are volunteer infrastructure run by a few people and companies 
-- Some public authorities may reject Bitcoin or require a sovereign alternative
+- Calendars are volunteer infrastructure run by a few people and companies. 
+- Some public authorities may reject Bitcoin or require a sovereign alternative.
 
 ## Requirements for second anchor
 
-- fail for different reasons than Bitcoin and the OpenTimestamps calendars;
-- carry recognised legal effect for institutions with legal retention duties;
-- stay verifiable by third parties, offline, without Authentic Memory;
-- receive only batch roots, never file digests;
-- stay cheap and light to operate for a small non-profit, without dependence on any one vendor;
-- run on EU-native infrastructure where a suitable provider exists: the project favours providers that are established, owned and hosted in the EU;
-- meet basic acceptance criteria for any external anchor: a written specification, frozen formats and a standalone verifier.
+- Fails for different reasons than Bitcoin and the OpenTimestamps calendars.
+- Carries recognized legal effect for institutions with legal retention duties.
+- Stays verifiable by third parties, offline, without Authentic Memory.
+- Receives only batch roots, never file digests.
+- Stays cheap and light to operate for a small non-profit, without dependence on any one vendor.
+- Runs on EU-native infrastructure where a suitable provider exists; the project favours providers that are established, owned and hosted in the EU.
+- Meets basic acceptance criteria for any external anchor: a written specification, frozen formats and a standalone verifier.
 
 ## Evaluation criteria for second anchor
 
 - Bitcoin independence: Does the time evidence avoid any reliance on Bitcoin? 
-- Legal standing: Does the evidence have recognised legal effect?-
- Long-term verification: Can a third party check it offline, decades later, from what is stored in the record?
- - Independent failure: Does it fail for different reasons than Bitcoin and the calendars?
- - Integration effort: Can it be built and explained with existing standards and tools?
- - Cost and entitlement: Is it affordable, and do we have a right to use it?
- - Continuity: Is the operator accountable and likely to last?
+- Legal standing: Does the evidence have recognized legal effect?
+- Long-term verification: Can a third party check it offline, decades later, from what is stored in the record?
+- Independent failure: Does it fail for different reasons than Bitcoin and the calendars?
+- Integration effort: Can it be built and explained with existing standards and tools?
+- Cost and entitlement: Is it affordable, and do we have a right to use it?
+- Continuity: Is the operator accountable and likely to last?
 
 ## Decision
 
