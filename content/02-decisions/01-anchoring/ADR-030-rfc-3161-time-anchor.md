@@ -65,11 +65,11 @@ Proposed.
 - **Two qualified authorities on every batch.** Not chosen: it covers one further case, a compromised authority together with a failed Bitcoin anchor, at the price of double the contracts, storage and renewal work. A second RFC 3161 anchor authority can be added later without an OPR format change.
 
 - **Rejected because they rely on Bitcoin**
-  - **A second OpenTimestamps proof or calendar**, **Let's Seal**, **Project Timestamper**, and the **Bitcoin leg of OriginStamp**. The same anchor under another name. Project Timestamper is also not a service that accepts hashes. However, its header-only Bitcoin verifier is worth using
+  - **A second OpenTimestamps proof or calendar**, **Let's Seal**, **Project Timestamper**, and the **Bitcoin leg of OriginStamp**. The same anchor under another name. Project Timestamper is also not a service that accepts hashes. However, its header-only Bitcoin verifier is worth using.
 
 - **Rejected because they are not time sources**
   - **C2PA**  It stores RFC 3161 tokens and does not issue time. As of OPR v2 a manifest holds only one time-stamp, which the OPR should not copy.
-    - **IdentityTrusts** Signed consent records with no time attestation.
+- **IdentityTrusts** Signed consent records with no time attestation.
 
 - **Rejected as immature, unspecified or not independently verifiable**
   - **Zeitwerk** The design fits: a federation of independent European witnesses and no blockchain. It is a prototype with no co-signers, no written specification and no continuation funding, and it has hour precision. Authentic Memory decided in October 2026 not to take part as a co-signer. Reassess only against the published acceptance criteria: frozen tags, a written specification, at least three co-signers, a standalone verifier and signer-departure rules.
