@@ -1,3 +1,6 @@
 # Architectural design
-Integer in mauris eu nibh euismod gravida. Duis ac tellus et risus vulputate vehicula. Donec lobortis risus a elit. Etiam tempor, ut ullamcorper ligula eu tempor congue, eros est euismod turpis.
+
+Authentic Memory is a software-intensive system interacting with a variety of user types to deliver specific functions.
+
+This section provides several viewpoints from which to understand how the system is designed.
 
