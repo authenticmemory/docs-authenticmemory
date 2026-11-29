@@ -53,6 +53,14 @@ Proposed.
 - ***Non-qualified RFC 3161 time-stamps*** certificate authorities' public endpoints. Same integration as the decision, so supporting them costs nothing extra. Not chosen because they carry no legal presumption in the EU and use roots that a verifier must be told to trust.
   - DigiStamp is an accountable US operator since 1998 at $10 for 30 stamps. No EU qualification was confirmed. It is the fallback if no qualified source can be contracted in time, and it would add a trust root outside the EU.
   - FreeTSA is free and works, but names no legal entity, states no clock accuracy and makes no availability commitment. Usable as an extra token only.
+    - It would repeat the first anchor's weaknesses. Three of the gaps listed above stay open: no legal effect, volunteer infrastructure, and no sovereign alternative. FreeTSA is one unnamed operator funded by donations, which is a weaker footing than the calendars it would sit beside.
+    - The saving is small. A qualified EU-native authority costs €39.17 a year at one batch a day and €116.67 at three. FreeTSA's own dedicated instance costs €500 a year and adds no legal standing.
+    - Legal effect cannot be added afterwards. A qualified token requested later proves existence only from the day it is made, so every batch anchored with FreeTSA alone would never gain a qualified time for its original date.
+    - Its time cannot be assessed. RFC 3161 requires an authority to use a trustworthy source of time. FreeTSA states no clock source, publishes no audit, and the accuracy field of a test token was empty.
+    - Its root is self-issued and appears in no trust store or trusted list. A verifier would trust it because Authentic Memory says so, which weakens the requirement that a proof stays verifiable without Authentic Memory.
+    - Nobody is answerable for a key compromise or a closure. Revocation notices appear on the website only, there is no termination plan, and the treatment of tokens issued under the 2016–2026 certificate is not confirmed.
+    - Use is permitted but not assured. There is no service commitment and no guarantee of restoration, the limit is one request a second, and the terms can change without notice.
+    - EU-native status is not established. No legal entity or jurisdiction is stated, and the site names RackNerd as its hosting provider.
   - The certificate authorities' code-signing endpoints publish no terms that grant general use.
 - **Certificate Transparency anchor**  Rejected as the mandatory anchor:
   - logs accept certificates, not hashes;
