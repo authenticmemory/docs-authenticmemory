@@ -1,0 +1,18 @@
+content/index.md
+  h_10c93bba641ef0 13
+docs/assets/search-index.js
+  h_10c93bba641ef0 1
+docs/index.html
+  h_10c93bba641ef0 50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a7a763e68896a3e4720b0cc187f1d675f105bf79",
+  "prompts": {},
+  "humans": {
+    "h_10c93bba641ef0": {
+      "author": "Peter Van Garderen <vangarderen.peter@gmail.com>"
+    }
+  }
+}
