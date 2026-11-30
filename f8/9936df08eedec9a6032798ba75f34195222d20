@@ -1,0 +1,24 @@
+tools/theme/style.css
+  s_cac050a1fe6a1e::t_1edc82ca34443e 31-32,35-51,54-56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f89936df08eedec9a6032798ba75f34195222d20",
+  "prompts": {},
+  "humans": {
+    "h_10c93bba641ef0": {
+      "author": "Peter Van Garderen <vangarderen.peter@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_cac050a1fe6a1e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fc4f2803-a575-4b49-b0d9-af01fe1db149",
+        "model": "unknown"
+      },
+      "human_author": "Peter Van Garderen <vangarderen.peter@gmail.com>"
+    }
+  }
+}
