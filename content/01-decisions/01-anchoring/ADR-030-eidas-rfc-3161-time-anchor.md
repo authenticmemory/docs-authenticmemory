@@ -1,4 +1,4 @@
-# eIDAS-qualifiedRFC 3161 time anchor
+# eIDAS RFC 3161 time anchor
 Architectural Decision Record (ADR) **030**
 
 ## Description
@@ -104,11 +104,11 @@ RFC 3161 is a protocol, not a trust status. Anyone can run an authority, and the
 - **Rejected as immature, unspecified or not independently verifiable**
   - **Zeitwerk** The design fits: a federation of independent European witnesses and no blockchain. It is a prototype with no co-signers, no written specification and no continuation funding, and it has hour precision. Authentic Memory decided in October 2026 not to take part as a co-signer. Reassess only against the published acceptance criteria: frozen tags, a written specification, at least three co-signers, a standalone verifier and signer-departure rules.
   - **Sanning** A profile for signed event records written by AI agents. Sanning collects signed envelopes, builds a Merkle tree for each interval and anchors the root "on a permanent public record".
-  - The specification does not name that public record, so the gate cannot be assessed.
-  - How a holder obtains an inclusion proof, the evidence-pack format and where a stamp is published are left to a later release, so it does not meet the acceptance criteria.
-  - It is a single-vendor service that stores the envelopes it receives.
-  - No legal standing is claimed.
-  Not a candidate now. 
+    - The specification does not name that public record, so the gate cannot be assessed.
+    - How a holder obtains an inclusion proof, the evidence-pack format and where a stamp is published are left to a later release, so it does not meet the acceptance criteria.
+    - It is a single-vendor service that stores the envelopes it receives.
+    - No legal standing is claimed.
+    - Not a candidate now. 
   - **OriginTrail** Needs tokens and a node; the on-chain commitment is undocumented; no offline verification.
   - **WordProof** 
 A publisher service on EOS with vendor-dependent verification. Its proposed schema.org terms were never adopted and are not used.
