@@ -1,0 +1,24 @@
+tools/theme/style.css
+  s_cac050a1fe6a1e::t_e79117ceda5f71 1-3,6-21,30-32,35-48,59-62,66,68-89,102-104,112-113,116,118,120,122,124,126,144-145,147-149,151,154,156-157,168-169,174,177,181,183-186,198,208,214-218,220,222-223,232,234-235,239,241-243,245,249-260,267,269,272,292,296,301,303-353,355-360,363-367,369,371,374,376,378,380,382-383,385-386,388,390-393,399-410,412-414,426,432,434,438-441
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "eb1913c4356ec0528714635f3efd5d8bd880d2df",
+  "prompts": {},
+  "humans": {
+    "h_10c93bba641ef0": {
+      "author": "Peter Van Garderen <vangarderen.peter@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_cac050a1fe6a1e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fc4f2803-a575-4b49-b0d9-af01fe1db149",
+        "model": "unknown"
+      },
+      "human_author": "Peter Van Garderen <vangarderen.peter@gmail.com>"
+    }
+  }
+}
