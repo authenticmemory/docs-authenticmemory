@@ -1,4 +1,4 @@
-# RFC 3161 time anchor
+# eIDAS-qualifiedRFC 3161 time anchor
 Architectural Decision Record (ADR) **030**
 
 ## Description
@@ -47,6 +47,28 @@ Proposed.
 ## Decision
 
 **Anchor every batch a second time with an RFC 3161 time-stamp token from one eIDAS-qualified time-stamping authority, with a second standby authority identified.**
+
+## Rationale
+
+### Why RFC 3161
+
+- **It fails for different reasons than the Bitcoin anchor.** Trust rests on an authority's signing key and certificate chain, not on a blockchain or a calendar. Nothing that stops Bitcoin or the OpenTimestamps calendars stops a token from being issued or checked.
+- **Only the batch root leaves Authentic Memory.** The protocol time-stamps a hash. The 32-byte root is sent as the `messageImprint`. The authority must not examine it beyond its length and must not identify the requester in the token (RFC 3161 §2.1).
+- **Third parties can verify offline.** A token is a self-contained signed object. With the certificate chain and revocation evidence stored in the proof record, anyone can check it with stock tools such as `openssl ts -verify`, without Authentic Memory.
+- **It closes the latency and precision gaps.** A token is issued in seconds and states time to the second, with a declared accuracy. A record therefore holds one complete anchor at issue, while its Bitcoin proof is still pending.
+- **It is a standard, not a product.** RFC 3161 dates from 2001 and many authorities implement it. The same request works with any of them, so changing authority means changing an address and a trust root, not a format.
+- **Its known weakness is covered.** Certificates expire and keys can be compromised, and the RFC itself says a token should be time-stamped again later. The record stores the chain and revocation evidence current at anchoring, renewal follows RFC 4998, and the Bitcoin anchor shows independently that the token existed while its certificate was valid. Each anchor covers the other's weak point.
+
+### Why the authority must be eIDAS-qualified
+
+RFC 3161 is a protocol, not a trust status. Anyone can run an authority, and the token alone says nothing about who stands behind the clock. The decision is therefore "RFC 3161 from a qualified trust service provider", and a token from a non-qualified authority does not satisfy it.
+
+- **Only a qualified time stamp carries a legal presumption.** Under eIDAS Article 41(2) it is presumed accurate as to date and time, and the data it is bound to is presumed intact. A non-qualified time stamp has only Article 41(1): it may not be refused as evidence solely because it is electronic or not qualified, and its weight must be argued. That is the first gap in the Bitcoin anchor, and a non-qualified authority would leave it open.
+- **One token is recognized in every Member State** (Article 41(3)). One contract serves institutions across the EU.
+- **The trust root is not chosen by Authentic Memory.** Qualified status is published on the national trusted lists (Article 22). A verifier confirms the authority against a public, state-maintained list instead of a root that Authentic Memory tells it to trust.
+- **The authority is supervised and answerable.** A qualified provider is audited by a conformity assessment body at least every 24 months, must use an accurate time source linked to UTC (Article 42), is liable for damage with fault presumed (Article 13), and must keep a termination plan (Article 24). These are the continuity and accountability properties the volunteer calendars lack.
+- **Legal effect cannot be added afterwards.** A qualified token requested later proves existence only from the day it is made. Every batch anchored without one never gains a qualified time for its original date.
+- **The price of qualification is small**: €39.17 a year at one batch a day.
 
 ## Alternatives Considered
 
