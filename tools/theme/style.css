@@ -28,25 +28,32 @@
 
 /* data-theme is set on <html> before first paint: the reader's saved choice,
    or their system setting if they have never used the toggle.
-   authenticmemory.org has no dark mode, so this one is built from the same
-   palette: the brand blue deepened for the page, the tint and coral unchanged. */
+   authenticmemory.org has no dark mode. This one is neutral charcoal with
+   cornflower blue as the single accent: titles, headings, links, markers. */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0b1d26;
-  --bg-soft: #0f2a37;
-  --bg-hover: #173a4b;
-  --bar: rgba(11, 29, 38, 0.9);
-  --ink: #ffffff;
-  --text: #d3dae2;
-  --muted: #a2a8b1;
-  --faint: #6d7f8a;
-  --border: #214657;
-  --brand: #c0e1ff;
-  --underline: rgba(192, 225, 255, 0.4);
-  --tint-soft: #173a4b;
-  --mark: rgba(192, 225, 255, 0.28);
+  --accent: #7aa7ff;
+  --accent-soft: #18233a;
+  --bg: #15181d;
+  --bg-soft: #1c2026;
+  --bg-hover: #2c323b;
+  --bar: rgba(21, 24, 29, 0.9);
+  --ink: #f2f4f7;
+  --text: #dfe4ea;
+  --muted: #96a1b0;
+  --faint: #6b7686;
+  --border: #2c323b;
+  --brand: var(--accent);
+  --underline: rgba(122, 167, 255, 0.4);
+  --tint: var(--accent);
+  --tint-soft: var(--accent-soft);
+  --mark: rgba(122, 167, 255, 0.3);
+  --coral: var(--accent);
   --shadow: 0 4px 14px rgba(0, 0, 0, 0.3), 0 30px 80px rgba(0, 0, 0, 0.5);
 }
+[data-theme="dark"] article h1,
+[data-theme="dark"] .sidebar a[aria-current="page"] { color: var(--accent); }
+[data-theme="dark"] article blockquote { padding: 12px 16px 12px 20px; background: var(--accent-soft); border-radius: 0 8px 8px 0; }
 
 * { box-sizing: border-box; }
 
