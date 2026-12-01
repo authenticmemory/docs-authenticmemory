@@ -300,7 +300,9 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; }
   transition: margin-left 0.2s ease;
 }
 
-.content > * { max-width: 44rem; margin-left: auto; margin-right: auto; }
+/* The column holds at 44rem until the space beside the sidebar outgrows it,
+   then takes a share of the extra room, up to 56rem. */
+.content > * { max-width: clamp(44rem, 62%, 56rem); margin-left: auto; margin-right: auto; }
 
 .nav-collapsed .sidebar { transform: translateX(-100%); visibility: hidden; transition: transform 0.2s ease, visibility 0s 0.2s; }
 .nav-collapsed .content { margin-left: 0; }
