@@ -1,5 +1,5 @@
 ---
-version: 0.1
+version: draft 0.1
 modified: 2026-11-30
 ---
 # eIDAS RFC 3161 time anchor
