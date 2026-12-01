@@ -1,0 +1,60 @@
+content/01-decisions/02-cryptography/ADR-100-sha256-file-fingerprint.md
+  h_10c93bba641ef0 1-4
+content/01-decisions/02-cryptography/ADR-130-did-web-institutional-identity.md
+  h_10c93bba641ef0 1-4
+README.md
+  h_10c93bba641ef0 30-47
+content/01-decisions/01-anchoring/ADR-020-opentimestamps-time-anchor.md
+  h_10c93bba641ef0 1-4
+content/01-decisions/02-cryptography/ADR-110-ed25519-institutional-signatures.md
+  h_10c93bba641ef0 1-4
+content/01-decisions/01-anchoring/ADR-010-bitcoin-blockchain-time-anchor.md
+  h_10c93bba641ef0 1-4
+content/01-decisions/02-cryptography/ADR-120-hardware-key-webauthn-signing.md
+  h_10c93bba641ef0 1-4
+content/01-decisions/01-anchoring/ADR-030-eidas-rfc-3161-time-anchor.md
+  s_5e506d3b19da77::t_fa625ba492e329 1-4
+manual.config.json
+  s_5e506d3b19da77::t_67b678c7cd4964 8-13
+docs/assets/search-index.js
+  h_10c93bba641ef0 1
+docs/assets/style.css
+  h_10c93bba641ef0 413
+docs/decisions/anchoring/ADR-010-bitcoin-blockchain-time-anchor.html
+  h_10c93bba641ef0 47
+docs/decisions/anchoring/ADR-020-opentimestamps-time-anchor.html
+  h_10c93bba641ef0 47
+docs/decisions/cryptography/ADR-100-sha256-file-fingerprint.html
+  h_10c93bba641ef0 47
+docs/decisions/cryptography/ADR-110-ed25519-institutional-signatures.html
+  h_10c93bba641ef0 47
+docs/decisions/cryptography/ADR-120-hardware-key-webauthn-signing.html
+  h_10c93bba641ef0 47
+docs/decisions/cryptography/ADR-130-did-web-institutional-identity.html
+  h_10c93bba641ef0 47
+tools/build.mjs
+  h_10c93bba641ef0 36-57,59,181-220,271,315-317
+tools/theme/style.css
+  h_10c93bba641ef0 402-419
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "306574016aa9dc3a858cc822970a621d49dc2ad8",
+  "prompts": {},
+  "humans": {
+    "h_10c93bba641ef0": {
+      "author": "Peter Van Garderen <vangarderen.peter@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_5e506d3b19da77": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c81996f9-7551-4cb1-af01-ffd532310ec3",
+        "model": "unknown"
+      },
+      "human_author": "Peter Van Garderen <vangarderen.peter@gmail.com>"
+    }
+  }
+}
