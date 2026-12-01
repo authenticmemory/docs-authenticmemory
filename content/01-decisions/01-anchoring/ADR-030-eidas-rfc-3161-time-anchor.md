@@ -1,5 +1,5 @@
 ---
-version: draft 1.0
+version: 1.0
 modified: 2026-12-01
 ---
 # eIDAS RFC 3161 time anchor
@@ -11,7 +11,7 @@ Use an eIDAS-qualified RFC 3161 time-stamp from one EU-native time-stamping auth
 
 ## Status
 
-Accepted.
+Accepted
 
 ## Context / Requirement Reference
 
