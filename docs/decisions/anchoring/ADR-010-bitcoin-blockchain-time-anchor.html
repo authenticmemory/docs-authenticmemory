@@ -56,6 +56,7 @@
 <p>Anchor every Open Proof Record in the Bitcoin blockchain. The hash of each signed OPR (or of a Merkle root over a batch of them) is committed to a Bitcoin transaction through the OpenTimestamps protocol. The resulting proof is stored in the OPR’s <code>timestamps</code> array.</p>
 <h2 id="rationale" tabindex="-1">Rationale</h2>
 <ul>
+<li><strong>Bitcoin is very expensive to re-write</strong> A so-called 50+1 attack is so expensive (to acquire sufficient Bitoin) it is beyond all state actors.</li>
 <li><strong>Cost of rewriting history grows with time.</strong> Under Bitcoin’s proof-of-work model, the cost of rewriting confirmed transactions grows exponentially with their age.</li>
 <li><strong>Track record.</strong> Bitcoin has operated continuously for over fifteen years without a successful attack on confirmed blocks.</li>
 <li><strong>Permissionless and public.</strong> It is fully public and independently verifiable without any account, fee or permission.</li>
@@ -73,13 +74,7 @@
 <li><strong>RFC 3161 timestamping authorities and certificate chains (the C2PA model).</strong> Rejected as the <em>primary</em> anchor: their validity depends on authorities and certificates staying valid, requiring periodic re-timestamping and preservation of validation data, an obligation that cannot lapse over fifty to a hundred years. <strong>RFC 3161 remains a candidate <em>additional</em> anchor</strong>.</li>
 <li><strong>Other blockchains</strong> bloXberg (scientific blockchain) was looked as a supplementary ledger for redundancy, not as a replacement. Otherwise every other major blockchain also has tools and services to enable timestamping. But these would carry the same fundamental risks as the Bitcoin blockchain, so not a true alternative.</li>
 <li><strong>Zeitwerk (federated hourly co-signatures).</strong> Would suit a second anchor if it became established infrastructure but could probably be discontinued. Authentic Memory is hosting a <a href="https://zeitwerk.authenticmemory.org">mirror repository</a> of Zeitwerk timestamps.</li>
-<li><strong>Also considered</strong> Certificate Transparency logs, an Authentic Memory transparency log and Authentic Memory AT Protocol feed.</li>
-</ul>
-<h2 id="consequences-%2F-implications" tabindex="-1">Consequences / Implications</h2>
-<ul>
-<li><strong>Easier:</strong> proofs can be validated with only the OPR, the file, the institution’s public key and public Bitcoin headers; Authentic Memory is not in the validity path.</li>
-<li><strong>Latency:</strong> anchoring is not instantaneous. Proofs are “pending” until a Bitcoin block confirms them and must then be upgraded.</li>
-<li><strong>Lower bound only:</strong> the anchor proves existence no later than the block date. It says nothing about integrity before anchoring (Tier 2 evidence) or about content truthfulness.</li>
+<li><strong>Also considered</strong> Certificate Transparency logs and an Authentic Memory transparency log.</li>
 </ul>
 
 </article>
