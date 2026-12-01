@@ -399,6 +399,24 @@ th, td { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--border); text
 th:last-child, td:last-child { padding-right: 0; }
 th { border-bottom-color: var(--ink); white-space: nowrap; vertical-align: bottom; }
 
+/* Fine print from the page's front matter (version, last modified, ...). */
+.page-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+}
+.page-meta span:not(:last-child)::after { content: "·"; margin: 0 8px; color: var(--faint); }
+.page-meta a { color: inherit; }
+.page-meta a:hover { color: var(--ink); }
+article .page-meta { margin-bottom: 1.1rem; } /* a paragraph's spacing, despite the smaller type */
+/* On pages without a Status section it sits at the foot instead, above the pager. */
+footer.page-meta { margin-top: 56px; padding-top: 12px; border-top: 1px solid var(--border); }
+footer.page-meta + .pager { margin-top: 28px; }
+
 .pager {
   display: flex;
   justify-content: space-between;
