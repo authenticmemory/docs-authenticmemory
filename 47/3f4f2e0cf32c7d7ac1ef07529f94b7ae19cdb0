@@ -1,0 +1,18 @@
+content/01-decisions/01-anchoring/ADR-010-bitcoin-blockchain-time-anchor.md
+  h_10c93bba641ef0 29-30,47
+docs/assets/search-index.js
+  h_10c93bba641ef0 1
+docs/decisions/anchoring/ADR-010-bitcoin-blockchain-time-anchor.html
+  h_10c93bba641ef0 59,77
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "473f4f2e0cf32c7d7ac1ef07529f94b7ae19cdb0",
+  "prompts": {},
+  "humans": {
+    "h_10c93bba641ef0": {
+      "author": "Peter Van Garderen <vangarderen.peter@gmail.com>"
+    }
+  }
+}
