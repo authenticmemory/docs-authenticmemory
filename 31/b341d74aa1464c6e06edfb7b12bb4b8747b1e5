@@ -1,0 +1,74 @@
+content/01-decisions/02-cryptography/ADR-120-hardware-key-webauthn-signing.md
+  h_10c93bba641ef0 52
+content/01-decisions/02-cryptography/ADR-130-did-web-institutional-identity.md
+  h_10c93bba641ef0 5,52
+docs/architecture/index.html
+  h_10c93bba641ef0 35
+docs/assets/search-index.js
+  h_10c93bba641ef0 1
+docs/decisions/anchoring/ADR-010-bitcoin-blockchain-time-anchor.html
+  h_10c93bba641ef0 35
+docs/decisions/anchoring/ADR-020-opentimestamps-time-anchor.html
+  h_10c93bba641ef0 35
+docs/decisions/anchoring/ADR-030-eidas-rfc-3161-time-anchor.html
+  h_10c93bba641ef0 35
+docs/decisions/anchoring/index.html
+  h_10c93bba641ef0 35
+docs/decisions/cryptography/ADR-100-sha256-file-fingerprint.html
+  h_10c93bba641ef0 35
+docs/decisions/cryptography/ADR-110-ed25519-institutional-signatures.html
+  h_10c93bba641ef0 35
+docs/decisions/cryptography/ADR-120-hardware-key-webauthn-signing.html
+  h_10c93bba641ef0 35,85
+docs/decisions/cryptography/ADR-130-did-web-institutional-identity.html
+  h_10c93bba641ef0 6,35,39,41
+docs/decisions/cryptography/index.html
+  h_10c93bba641ef0 35
+docs/decisions/index.html
+  h_10c93bba641ef0 35
+docs/decisions/proof-record/index.html
+  h_10c93bba641ef0 35,44
+docs/decisions/tech-stack/index.html
+  h_10c93bba641ef0 35
+docs/index.html
+  h_10c93bba641ef0 35
+docs/references/citations/index.html
+  h_10c93bba641ef0 35
+docs/references/standards/index.html
+  h_10c93bba641ef0 35
+docs/references/theory/index.html
+  h_10c93bba641ef0 35
+docs/requirements/data/index.html
+  h_10c93bba641ef0 35
+docs/requirements/functional/index.html
+  h_10c93bba641ef0 35
+docs/requirements/index.html
+  h_10c93bba641ef0 35
+docs/requirements/performance/index.html
+  h_10c93bba641ef0 35
+docs/requirements/scalability/index.html
+  h_10c93bba641ef0 35
+docs/requirements/security/index.html
+  h_10c93bba641ef0 35
+docs/requirements/user/index.html
+  h_10c93bba641ef0 35
+docs/software/gami-app/index.html
+  h_10c93bba641ef0 35
+docs/software/gami-hash/index.html
+  h_10c93bba641ef0 35
+docs/software/gami-verify/index.html
+  h_10c93bba641ef0 35
+docs/software/index.html
+  h_10c93bba641ef0 35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "31b341d74aa1464c6e06edfb7b12bb4b8747b1e5",
+  "prompts": {},
+  "humans": {
+    "h_10c93bba641ef0": {
+      "author": "Peter Van Garderen <vangarderen.peter@gmail.com>"
+    }
+  }
+}
