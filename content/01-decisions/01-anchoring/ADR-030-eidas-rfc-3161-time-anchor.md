@@ -72,7 +72,16 @@ RFC 3161 is a protocol, not a trust status. Anyone can run an authority, and the
 - **The trust root is not chosen by Authentic Memory.** Qualified status is published on the national trusted lists (Article 22). A verifier confirms the authority against a public, state-maintained list instead of a root that Authentic Memory tells it to trust.
 - **The authority is supervised and answerable.** A qualified provider is audited by a conformity assessment body at least every 24 months, must use an accurate time source linked to UTC (Article 42), is liable for damage with fault presumed (Article 13), and must keep a termination plan (Article 24). These are the continuity and accountability properties the volunteer calendars lack.
 - **Legal effect cannot be added afterwards.** A qualified token requested later proves existence only from the day it is made. Every batch anchored without one never gains a qualified time for its original date.
-- **The price of qualification is small**: €39.17 a year at one batch a day.
+- **The price of qualification is small**: eg. €39.17 a year at one batch a day.
+
+### **eIDAS (Regulation (EU) No 910/2014, as amended by Regulation (EU) 2024/1183)**
+
+- With a qualified token, the record carries a presumption of the time and of the integrity of the stamped data, in every Member State. The presumption is rebuttable: the party that disputes the time must disprove it.
+- The presumption attaches to the data that was stamped, which is the batch root. The link from a file to that root is the Merkle path in the record. It can be recomputed by anyone, but it lies outside the wording of Article 41, so a court weighs it as ordinary evidence. The scope of the presumption for a batch root is an open point for legal advice.
+- The Bitcoin anchor has at most Article 41(1): it cannot be refused solely for its form, and its weight is argued case by case.
+- National procedural law still decides admissibility and weight, and the presumption says nothing about authorship or content.
+- The presumption lasts only as long as the token can be validated, which is why the record stores chain, revocation and trusted-list evidence and why renewal is planned.
+
 
 ## Alternatives Considered
 
