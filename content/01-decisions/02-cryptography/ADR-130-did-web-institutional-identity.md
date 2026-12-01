@@ -2,7 +2,7 @@
 version: 1.0
 modified: 2026-12-01
 ---
-# did:webvh for institutional identity
+# did:webvh institutional identity
 Architectural Decision Record (ADR) **130**
 
 ## Description
@@ -50,11 +50,3 @@ Each institution publishes its keys as a **Decentralized Identifier on its own p
 
 - **X.509 certificates checked against a central trust list (the C2PA model).** Rejected because it makes an institution's authenticity depend on membership in a list governed by others.
 - **Plain did:web only.** Retained for the first pilots but weaker: it has no verifiable history, and its fallback after a domain loss requires trust in the archive.
-
-## Consequences / Implications
-
-- **Easier:** no certificate authority or live Authentic Memory service is needed to verify an existing proof.
-- **Domain dependence:** live key resolution fails when a domain lapses, is taken over or goes offline. The DID log archive fallback is documented but its shipped status is unconfirmed.
-- **Lookalike domains:** a valid signature from a lookalike domain is cryptographically sound but misleading. A confirmed-domain directory, kept out of the verification path, is proposed.
-- **Result semantics:** the verifier's top-level result does not yet depend on key-authorisation status.
-- **Optional protections:** did:webvh protections such as witnesses and pre-rotation are optional by default and must be enabled per institution.

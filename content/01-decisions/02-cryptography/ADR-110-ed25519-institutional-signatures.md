@@ -46,10 +46,3 @@ Sign every Open Proof Record with **Ed25519 (RFC 8032)**, producing 64-byte sign
 
 - **Another classical signature scheme** (for example ECDSA or RSA). No evaluation of an alternative is on record.
 - **SLH-DSA (FIPS 205).** Planned for signing the aggregated tree in the renewal chain, not for per-record signing. It is not yet deployed.
-
-## Consequences / Implications
-
-- **Easier:** small signatures and fast verification, under 1 ms per signature.
-- **Quantum vulnerability:** Ed25519, like the Certificate Transparency and time-stamping authority signatures considered for additional anchors, is quantum-vulnerable. Migration may require re-signing, and what the renewal chain preserves has not been modelled. Algorithm identifiers should be kept in every record for agility.
-- **Signed bytes:** in the as-is implementation Ed25519 signs WebAuthn authenticator data plus a client-data hash, not the canonical OPR directly (ADR-120). Verifiers must handle both forms until the proof contract is frozen.
-- **Encoding:** a production record stores its signature in hex where schema v1 requires Base64.
