@@ -1,6 +1,6 @@
 ---
-version: draft 0.1
-modified: 2026-11-30
+version: draft 1.0
+modified: 2026-12-01
 ---
 # eIDAS RFC 3161 time anchor
 Architectural Decision Record (ADR) **030**
@@ -11,7 +11,7 @@ Use an eIDAS-qualified RFC 3161 time-stamp from one EU-native time-stamping auth
 
 ## Status
 
-Proposed.
+Accepted.
 
 ## Context / Requirement Reference
 

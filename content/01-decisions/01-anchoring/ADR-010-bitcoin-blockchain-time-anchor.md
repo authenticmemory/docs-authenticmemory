@@ -30,7 +30,7 @@ Anchor every Open Proof Record in the Bitcoin blockchain. The hash of each signe
 
 ## Rationale
 
-- **Bitcoin is very expensive to re-write** A so-called 50+1 attack is so expensive (to acquire sufficient Bitoin) it is beyond all state actors.
+- **Bitcoin is very expensive to re-write** A so-called 50+1 attack is so expensive (to acquire sufficient Bitcoin) it is beyond all state actors.
 - **Cost of rewriting history grows with time.** Under Bitcoin's proof-of-work model, the cost of rewriting confirmed transactions grows exponentially with their age. 
 - **Track record.** Bitcoin has operated continuously for over fifteen years without a successful attack on confirmed blocks.
 - **Permissionless and public.** It is fully public and independently verifiable without any account, fee or permission.
