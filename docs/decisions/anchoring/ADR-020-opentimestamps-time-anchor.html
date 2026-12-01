@@ -71,13 +71,6 @@
 <ul>
 <li><strong>Authentic Memory writing its own Bitcoin transactions, or running its own calendar.</strong> Rejected for the non-trivial technology maintenance time and burden it would add to a project looking for quick lift-off and impact.</li>
 </ul>
-<h2 id="consequences-%2F-implications" tabindex="-1">Consequences / Implications</h2>
-<ul>
-<li><strong>Easier:</strong> anchoring scales to large batches at negligible marginal cost.</li>
-<li><strong>Harder:</strong> the OTS calendars are a dependency for <em>creating</em> proofs, not for verifying them. Until a pending proof is upgraded (usually within hours), it relies on at least one of the calendars that received it. If all fail, the batch is resubmitted with a later date. Overdue pending proofs need alerting. Running Authentic Memory’s own calendar, estimated at €10k a year including the operator, would remove the creation dependency.</li>
-<li>The Bitcoin chain stores only a Merkle root, so a lost OPR cannot be rebuilt from the blockchain. Institution-held copies and replication are essential.</li>
-<li>The service depends on volunteer infrastructure it does not control.</li>
-</ul>
 
 </article>
 <nav class="pager" aria-label="Previous and next page"><a class="prev" href="ADR-010-bitcoin-blockchain-time-anchor.html"><span>Previous</span>Bitcoin blockchain time anchor</a><a class="next" href="ADR-030-eidas-rfc-3161-time-anchor.html"><span>Next</span>eIDAS RFC 3161 time anchor</a></nav>

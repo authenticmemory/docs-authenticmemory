@@ -38,10 +38,3 @@ Authentic Memory has selected the Bitcoin blockchain network as its primary time
 ## Alternatives Considered
 
 - **Authentic Memory writing its own Bitcoin transactions, or running its own calendar.** Rejected for the non-trivial technology maintenance time and burden it would add to a project looking for quick lift-off and impact.
-
-## Consequences / Implications
-
-- **Easier:** anchoring scales to large batches at negligible marginal cost.
-- **Harder:** the OTS calendars are a dependency for *creating* proofs, not for verifying them. Until a pending proof is upgraded (usually within hours), it relies on at least one of the calendars that received it. If all fail, the batch is resubmitted with a later date. Overdue pending proofs need alerting. Running Authentic Memory's own calendar, estimated at €10k a year including the operator, would remove the creation dependency.
-- The Bitcoin chain stores only a Merkle root, so a lost OPR cannot be rebuilt from the blockchain. Institution-held copies and replication are essential.
-- The service depends on volunteer infrastructure it does not control.
