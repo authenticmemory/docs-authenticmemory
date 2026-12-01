@@ -33,8 +33,30 @@ const humanize = (name) =>
 // source path -> output path: "02-guides/01-auth.md" -> "guides/auth.html"
 const toOut = (src) => src.split('/').map(stripOrder).join('/').replace(/\.md$/, '.html');
 
+// Splits the optional YAML front matter off the top of a page:
+//
+//   ---
+//   version: 1.2
+//   modified: 2026-12-01
+//   ---
+//
+// Only flat "key: value" lines are read, and every value is kept as text exactly
+// as written (so version 1.10 stays "1.10"). Which keys are shown on the page, and
+// under what label, is set by "pageMeta" in manual.config.json.
+function readSource(file) {
+  const text = fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, '');
+  const m = text.match(/^---[ \t]*\r?\n([\s\S]*?)^---[ \t]*(?:\r?\n|$)/m);
+  if (!m || m.index !== 0) return { meta: {}, body: text };
+  const meta = {};
+  for (const line of m[1].split(/\r?\n/)) {
+    const kv = line.match(/^([A-Za-z_][\w-]*)[ \t]*:[ \t]*(.*?)[ \t]*$/);
+    if (kv) meta[kv[1]] = kv[2].replace(/^(["'])(.*)\1$/, '$2');
+  }
+  return { meta, body: text.slice(m[0].length) };
+}
+
 function readTitle(file, fallback) {
-  const text = fs.readFileSync(file, 'utf8').replace(/^(```|~~~)[\s\S]*?^\1.*$/gm, '');
+  const text = readSource(file).body.replace(/^(```|~~~)[\s\S]*?^\1.*$/gm, '');
   const m = text.match(/^#\s+(.+?)\s*#*$/m);
   return m ? m[1] : fallback;
 }
@@ -156,6 +178,46 @@ function breadcrumbHtml(page) {
   return `<nav class="breadcrumbs" aria-label="Breadcrumb"><ol>${items.join('')}</ol></nav>\n`;
 }
 
+// The fine print on each page: the front matter fields listed in "pageMeta", on one
+// line. It closes the page's "Status" section when there is one (see renderPage),
+// and otherwise sits at the foot of the page.
+// Section pages (index.md) never show it.
+function metaHtml(page, tag = 'footer') {
+  if (posix.basename(page.src) === 'index.md') return '';
+  const items = Object.entries(config.pageMeta || {})
+    .filter(([key]) => page.meta[key])
+    .map(([key, label]) => {
+      const value = page.meta[key];
+      const shown = /^\d{4}-\d{2}-\d{2}$/.test(value) ? `<time datetime="${value}">${value}</time>` : esc(value);
+      const text = `${esc(label)} ${shown}`;
+      // "modified" links to the source file's commit history ("sourceHistory" in the config).
+      if (key !== 'modified' || !config.sourceHistory) return `<span>${text}</span>`;
+      const url = `${config.sourceHistory.replace(/\/$/, '')}/${encodeURI(posix.join(config.contentDir, page.src))}`;
+      return `<span><a href="${esc(url)}" title="Change history of this page on GitHub">${text}</a></span>`;
+    });
+  return items.length ? `<${tag} class="page-meta">${items.join('')}</${tag}>\n` : '';
+}
+
+// Renders a page's markdown, placing the fine print at the end of its "## Status"
+// section. page.metaPlaced records whether that happened.
+function renderPage(page, body) {
+  const env = { page };
+  const tokens = md.parse(body, env);
+  const meta = metaHtml(page, 'p');
+  const start = tokens.findIndex(
+    (t, i) => t.type === 'heading_open' && t.tag === 'h2' && /^status$/i.test(tokens[i + 1].content.trim()),
+  );
+  page.metaPlaced = Boolean(meta) && start >= 0;
+  if (page.metaPlaced) {
+    let end = tokens.findIndex((t, i) => i > start && t.type === 'heading_open' && /^h[12]$/.test(t.tag));
+    if (end < 0) end = tokens.length;
+    const block = new tokens[0].constructor('html_block', '', 0);
+    block.content = meta;
+    tokens.splice(end, 0, block);
+  }
+  return md.renderer.render(tokens, md.options, env);
+}
+
 function pageHtml(page, tree, prev, next) {
   const root = posix.relative(posix.dirname(page.out), '') || '.';
   const r = `${root}/`;
@@ -206,7 +268,7 @@ ${NAV_RESTORE}
 ${breadcrumbHtml(page)}<article>
 ${page.html}
 </article>
-<nav class="pager" aria-label="Previous and next page">${pager}</nav>
+${page.metaPlaced ? '' : metaHtml(page)}<nav class="pager" aria-label="Previous and next page">${pager}</nav>
 </main>
 <script defer src="${r}assets/lunr.min.js"></script>
 <script defer src="${r}assets/search-index.js"></script>
@@ -250,7 +312,9 @@ function build() {
 
   for (const page of pages) {
     page.out = toOut(page.src);
-    page.html = md.render(fs.readFileSync(path.join(DOCS, page.src), 'utf8'), { page });
+    const { meta, body } = readSource(path.join(DOCS, page.src));
+    page.meta = meta;
+    page.html = renderPage(page, body);
   }
 
   cleanOutput();

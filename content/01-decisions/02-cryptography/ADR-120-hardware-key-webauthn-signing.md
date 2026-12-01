@@ -1,3 +1,7 @@
+---
+version: 1.0
+modified: 2026-12-01
+---
 # WebAuthn signing
 Architectural Decision Record (ADR) **120**
 

@@ -27,6 +27,24 @@ HTML never falls behind the Markdown.
 - **Images** and other files go in `content/` next to the pages that use them.
 - **Links** between pages point at the Markdown file (`../02-guides/01-authentication.md`).
   They work on GitHub as written and are converted to `.html` in the built site.
+- **Version and date** go in YAML front matter at the very top of the file. They are shown
+  in fine print at the end of the page's `## Status` section, or at the foot of the page
+  when it has no such section. Section pages (`index.md`) carry no version or date. Update them by hand when a page changes.
+
+  ```md
+  ---
+  version: 0.1
+  modified: 2026-12-01
+  ---
+  # Page title
+  ```
+
+  The "Last modified" text links to the file's commit history on GitHub (the repository
+  address is `sourceHistory` in `manual.config.json`).
+
+  Front matter is flat `key: value` lines. To show another field, add it to the page and
+  list it with its label under `pageMeta` in `manual.config.json`; fields not listed there
+  are ignored by the build.
 - **`content/index.md`** is the home page.
 - **Do not edit anything in `docs/`**. It is emptied and regenerated on every build
   (only a `CNAME` file is kept). The look and

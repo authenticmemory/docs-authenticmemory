@@ -1,3 +1,7 @@
+---
+version: 0.1
+modified: 2026-11-30
+---
 # eIDAS RFC 3161 time anchor
 Architectural Decision Record (ADR) **030**
 

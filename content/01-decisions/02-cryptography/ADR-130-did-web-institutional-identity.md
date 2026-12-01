@@ -1,3 +1,7 @@
+---
+version: 1.0
+modified: 2026-12-01
+---
 # did:webvh for institutional identity
 Architectural Decision Record (ADR) **130**
 

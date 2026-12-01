@@ -1,3 +1,7 @@
+---
+version: 1.0
+modified: 2026-12-01
+---
 # SHA-256 file fingerprint
 Architectural Decision Record (ADR) **100**, version 2
 

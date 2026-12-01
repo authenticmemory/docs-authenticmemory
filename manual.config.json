@@ -5,5 +5,10 @@
   "logoLink": "https://authenticmemory.org",
   "githubLink": "https://github.com/authenticmemory",
   "contentDir": "content",
-  "outDir": "docs"
+  "outDir": "docs",
+  "sourceHistory": "https://github.com/authenticmemory/docs-authenticmemory/commits/main",
+  "pageMeta": {
+    "version": "Version",
+    "modified": "Last modified"
+  }
 }

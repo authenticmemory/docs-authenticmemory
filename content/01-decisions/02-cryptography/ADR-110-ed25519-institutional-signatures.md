@@ -1,3 +1,7 @@
+---
+version: 1.0
+modified: 2026-12-30
+---
 # Ed25519 institutional signatures
 Architectural Decision Record (ADR) **110**
 
