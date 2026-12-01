@@ -1,0 +1,23 @@
+content/01-decisions/01-anchoring/index.md
+  h_10c93bba641ef0 3
+content/01-decisions/02-cryptography/index.md
+  h_10c93bba641ef0 2-3
+  h_10c93bba641ef0 1
+docs/assets/search-index.js
+  h_10c93bba641ef0 1
+docs/decisions/anchoring/index.html
+  h_10c93bba641ef0 42
+docs/decisions/cryptography/index.html
+  h_10c93bba641ef0 42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8cbe46f42b26a4f74122ecd93299a58747ada832",
+  "prompts": {},
+  "humans": {
+    "h_10c93bba641ef0": {
+      "author": "Peter Van Garderen <vangarderen.peter@gmail.com>"
+    }
+  }
+}
