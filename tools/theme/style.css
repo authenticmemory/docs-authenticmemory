@@ -264,6 +264,16 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; }
   background: var(--coral);
   transform: translateY(-1px) rotate(-24deg);
 }
+/* On a leaf row the square sits in the empty toggle gutter, so the label keeps
+   its alignment with its siblings instead of shifting right. */
+.nav-row > a:only-child[aria-current="page"] { position: relative; }
+.nav-row > a:only-child[aria-current="page"]::before {
+  position: absolute;
+  left: -14px;
+  top: 50%;
+  margin: 0;
+  transform: translateY(-50%) rotate(-24deg);
+}
 
 .nav-toggle {
   flex: none;
