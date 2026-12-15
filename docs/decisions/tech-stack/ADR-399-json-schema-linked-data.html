@@ -58,14 +58,9 @@
 </ul>
 <h2 id="decision" tabindex="-1">Decision</h2>
 <ul>
-<li>
-<p><strong>Include JSON Schema and JSON-LD validation</strong> as mandatory steps in proof verification.</p>
-</li>
-<li>
-<p><strong>Two standards, two jobs.</strong> JSON Schema states what a valid record looks like: required and allowed keys, types, codes and value patterns. A JSON-LD context states what each key means, by mapping it to a property in a shared vocabulary. Neither stands in for the other.</p>
-</li>
-<li>
-<p><strong>The JSON-LD context follows these rules:</strong></p>
+<li><strong>Include JSON Schema and JSON-LD validation</strong> as mandatory steps in proof verification.</li>
+<li><strong>Two standards, two jobs.</strong> JSON Schema states what a valid record looks like: required and allowed keys, types, codes and value patterns. A JSON-LD context states what each key means, by mapping it to a property in a shared vocabulary. Neither stands in for the other.</li>
+<li><strong>The JSON-LD context follows these rules:</strong>
 <ul>
 <li>its terms are scoped and <code>@protected</code>, so one record cannot redefine another’s keys.</li>
 <li>vocabularies are reused before any new term is coined, and each is used within its published definitions. PROV-O covers entity, activity and agent. PREMIS 3 with the Library of Congress vocabularies covers file, event, fixity, identifier and format. DCMI, EBU Core, SKOS, FOAF and schema.org cover the rest, and the W3C Security vocabulary covers the proof;</li>
@@ -73,30 +68,8 @@
 <li><code>@list</code> is used where order matters (Merkle paths, certificate chains) and <code>@set</code> elsewhere. <code>@json</code> keeps quoted source metadata byte-exact.</li>
 </ul>
 </li>
-<li>
-<p><strong>Published once, then frozen.</strong> The schema and the context each get a stable, versioned address under <code>authenticmemory.org</code>. That address must resolve before the first OAPR record is signed. A published version never changes, and its SHA-256 is recorded beside it. The record’s version is carried by its context address.</p>
-</li>
-<li>
-<p><strong>Bundled, never fetched.</strong> Every validator and verifier ships its own copy of the schema and the context, pinned by digest. An unknown context address means “format not recognised”. It is neither a failure nor a reason to fetch.</p>
-</li>
-<li>
-<p><strong>Four validation stages in one shared package,</strong> <code>@authenticmemory/oapr-validate</code>, written in TypeScript with Ajv (2020-12) and <code>jsonld</code>:</p>
-<ol>
-<li>JSON: the record parses, is UTF-8 and has no duplicate keys;</li>
-<li>JSON Schema: shape;</li>
-<li>consistency: values that must agree with each other, which JSON Schema cannot compare, such as <code>file_hash</code> and its SHA-256 fixity entry;</li>
-<li>JSON-LD: the record expands against the bundled context with no key dropped and every name known to the vocabulary.</li>
-</ol>
-<p>Every rule has a stable number (<code>OAPR-S-nnn</code> for schema rules, <code>OAPR-C-nnn</code> for consistency rules) and one passing and one failing test vector.</p>
-</li>
-<li>
-<p><strong>Where each stage runs:</strong></p>
-<ul>
-<li>stages 1 to 3 block signing: a batch that holds a record that fails is not offered to the hardware key;</li>
-<li>at verification the same stages are advisory: a finding is shown as a warning and never changes the signature or timestamp result;</li>
-<li>stage 4 runs in CI and in <code>gami-verify inspect</code>, outside the signing and verification paths.</li>
-</ul>
-</li>
+<li><strong>Published once, then frozen.</strong> The schema and the context each get a stable, versioned address under <code>authenticmemory.org</code>. That address must resolve before the first OAPR record is signed. A published version never changes, and its SHA-256 is recorded beside it. The record’s version is carried by its context address.</li>
+<li><strong>Bundled, never fetched.</strong> Every validator and verifier ships its own copy of the schema and the context, pinned by digest. An unknown context address means “format not recognised”. It is neither a failure nor a reason to fetch.</li>
 </ul>
 <h2 id="rationale" tabindex="-1">Rationale</h2>
 <ul>

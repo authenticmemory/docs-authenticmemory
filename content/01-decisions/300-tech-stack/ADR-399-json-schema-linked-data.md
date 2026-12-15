@@ -38,17 +38,7 @@ The live context at `/schema/v1` defines 25 terms, and only 10 match keys the co
   - `@list` is used where order matters (Merkle paths, certificate chains) and `@set` elsewhere. `@json` keeps quoted source metadata byte-exact.
 - **Published once, then frozen.** The schema and the context each get a stable, versioned address under `authenticmemory.org`. That address must resolve before the first OAPR record is signed. A published version never changes, and its SHA-256 is recorded beside it. The record's version is carried by its context address.
 - **Bundled, never fetched.** Every validator and verifier ships its own copy of the schema and the context, pinned by digest. An unknown context address means "format not recognised". It is neither a failure nor a reason to fetch.
-- **Four validation stages in one shared package,** `@authenticmemory/oapr-validate`, written in TypeScript with Ajv (2020-12) and `jsonld`:
-  1. JSON: the record parses, is UTF-8 and has no duplicate keys;
-  2. JSON Schema: shape;
-  3. consistency: values that must agree with each other, which JSON Schema cannot compare, such as `file_hash` and its SHA-256 fixity entry;
-  4. JSON-LD: the record expands against the bundled context with no key dropped and every name known to the vocabulary.
 
-  Every rule has a stable number (`OAPR-S-nnn` for schema rules, `OAPR-C-nnn` for consistency rules) and one passing and one failing test vector.
-- **Where each stage runs:**
-  - stages 1 to 3 block signing: a batch that holds a record that fails is not offered to the hardware key;
-  - at verification the same stages are advisory: a finding is shown as a warning and never changes the signature or timestamp result;
-  - stage 4 runs in CI and in `gami-verify inspect`, outside the signing and verification paths.
 
 ## Rationale
 
