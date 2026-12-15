@@ -1166,35 +1166,3 @@ All 20 tech-stack records were checked for the nine items when they were written
 | New | Two production deploy paths | An unreviewed path can change production. |
 | New | Context address returns 404 | Linked-data consumers cannot expand records; verifiers must bundle contexts. |
 | New | FreeTSA is a single, unsupervised, rate-limited service | RFC 3161 v1 is evidence of time, not qualified evidence; it must not be presented as eIDAS-qualified. |
-
-### 10.3 Structural Gaps
-
-- **Function 9 has no component.** Withdrawal and replacement now have a format, but no code writes them, and renewal, completeness audit and succession are still drafts.
-- **One durable copy.** PostgreSQL and its backup are the only copies Authentic Memory holds. Bitcoin and the authority hold only roots.
-- **No specification, PRD or SRS** for the whole stack.
-- **Funding ends in April 2027**, the month of the external audit, the renewal prototype and the redundant verifier.
-
-### 10.4 Committed Changes to the Architecture
-
-| Date | Change | Viewpoints affected |
-|---|---|---|
-| 31 Dec 2026 | Second anchor in production (RFC 3161 v1, then v2); widget released; open standard v1.0 (OAPR v1 frozen); metadata privacy; Apache 2.0 relicensing | Data, Logical, Concurrency |
-| 31 Jan 2027 | Submission API (`/api/v1`) released; connectors; 1,000,000-record load test | Logical, Concurrency |
-| 30 Apr 2027 | External audit; renewal prototype; redundant verifier with mirrors; C2PA export proof of concept | Security, Deployment |
-| Not dated | OAPR v1 writer (ADR-030 stage B); `oapr-validate`; sovereign toolchain; transparency log | Data, Logical |
-
-![Figure 9a: A time line of four dated commitments, the last marked as the month the funding ends](./assets/fig-09a-committed-changes.svg)
-
-*Figure 9a. The committed changes on a time line, as drawn for version 2.0.1.*
-
-## Appendix A. Source Coverage
-
-| Source | How it was read |
-|---|---|
-| [architecture v2.0.1](./architecture_v2.0.1.md) | In full; the base of this version. |
-| [GPR/](../GPR/) | The OAPR v1 draft, schema, context and examples in full. |
-| [GPRv2-analysis/](./GPRv2-analysis/) | The context drift, compliance and namespaced-properties reports in full; the December samples' structure and README. |
-| [Anchoring-alternatives/](./Anchoring-alternatives/) | ADR-030, its interim plan, technical design, implementation note and the RFC 3161 example in full. |
-| [ADRs-cryptography/](./ADRs-cryptography/) and the tech-stack ADRs | Read when they were written; the tech-stack ADRs were drafted from the code on 14 December 2026. |
-| Code repositories | gami-app `main`, `dev` and `feat/rfc3161-worker-292`; gami-infra; gami-hash; gami-cli-verifier; gami-verifiable-seal; gami-local. Read, not run. |
-| `reports/Software-dev/` | As for version 2.0.1. Function coverage counts were not recounted. |
