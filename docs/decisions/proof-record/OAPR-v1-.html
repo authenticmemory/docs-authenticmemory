@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Open Proof Record v2: working draft 2.0.2 · Authentic Memory Docs</title>
+<title>GPR v1 · Authentic Memory Docs</title>
 <link rel="stylesheet" href="../../assets/fonts.css">
 <link rel="stylesheet" href="../../assets/style.css">
 <script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('theme');if(localStorage.getItem('nav-collapsed')==='1')d.classList.add('nav-collapsed')}catch(e){}if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t)})()</script>
@@ -32,120 +32,14 @@
 <div id="backdrop" class="backdrop"></div>
 <nav id="sidebar" class="sidebar" aria-label="Table of contents">
 <a class="nav-home" href="../../index.html">Introduction</a>
-<ul class="nav-list"><li data-nav-id="decisions"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Architectural decisions"></button><a href="../index.html">Architectural decisions</a></div><ul hidden><li data-nav-id="decisions/anchoring"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Timestamp anchoring"></button><a href="../anchoring/index.html">Timestamp anchoring</a></div><ul hidden><li><div class="nav-row"><a href="../anchoring/ADR-010-bitcoin-blockchain-time-anchor.html">Bitcoin blockchain time anchor</a></div></li><li><div class="nav-row"><a href="../anchoring/ADR-020-opentimestamps-time-anchor.html">Opentimestamps time anchor</a></div></li><li><div class="nav-row"><a href="../anchoring/ADR-030-eidas-rfc-3161-time-anchor.html">eIDAS RFC 3161 time anchor</a></div></li></ul></li><li data-nav-id="decisions/cryptography"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Cryptography"></button><a href="../cryptography/index.html">Cryptography</a></div><ul hidden><li><div class="nav-row"><a href="../cryptography/ADR-100-sha256-file-fingerprint.html">SHA-256 file fingerprint</a></div></li><li><div class="nav-row"><a href="../cryptography/ADR-110-ed25519-institutional-signatures.html">Ed25519 institutional signatures</a></div></li><li><div class="nav-row"><a href="../cryptography/ADR-120-hardware-key-webauthn-signing.html">WebAuthn signing</a></div></li><li><div class="nav-row"><a href="../cryptography/ADR-130-did-web-institutional-identity.html">did:webvh institutional identity</a></div></li></ul></li><li data-nav-id="decisions/proof-record"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Proof record"></button><a href="index.html">Proof record</a></div><ul hidden><li><div class="nav-row"><a href="OAPR-v1-.html" aria-current="page">Open Proof Record v2: working draft 2.0.2</a></div></li></ul></li><li data-nav-id="decisions/tech-stack"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Tech stack"></button><a href="../tech-stack/index.html">Tech stack</a></div><ul hidden><li><div class="nav-row"><a href="../tech-stack/ADR-300-nextjs-single-web-application.html">One Next.js application for portal and verifier</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-310-app-native-passwordless-authentication.html">App-native passwordless authentication</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-315-postgresql-drizzle-system-of-record.html">PostgreSQL with Drizzle as the system of record</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-320-worker-process-pg-boss-queue.html">Separate worker process with a pg-boss queue</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-325-object-storage-presigned-bulk-upload.html">Presigned uploads to object storage for bulk imports</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-335-smtp-outbound-email.html">Outbound email over SMTP</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-340-hetzner-european-hosting.html">Hetzner hosting in Germany</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-350-cloudflare-galileo-edge.html">Cloudflare edge under Project Galileo</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-365-go-offline-hashing-engine.html">Go engine for the offline hashing tool</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-380-independent-typescript-cli-verifier.html">Independent TypeScript command-line verifier</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-395-public-website-and-docs-static-sites.html">Public website and documentation as static sites</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-399-json-schema-linked-data.html">JSON Schema and JSON-LD for the Open Archival Proof Record</a></div></li></ul></li></ul></li><li><div class="nav-row"><a href="../../architecture/index.html">Architectural design</a></div></li><li data-nav-id="requirements"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Software requirements"></button><a href="../../requirements/index.html">Software requirements</a></div><ul hidden><li><div class="nav-row"><a href="../../requirements/functional/index.html">Functional requirements</a></div></li><li><div class="nav-row"><a href="../../requirements/user/index.html">User requirements</a></div></li><li><div class="nav-row"><a href="../../requirements/data/index.html">Data requirements</a></div></li><li><div class="nav-row"><a href="../../requirements/security/index.html">Security requirements</a></div></li><li><div class="nav-row"><a href="../../requirements/performance/index.html">Performance requirements</a></div></li><li><div class="nav-row"><a href="../../requirements/scalability/index.html">Scalability requirements</a></div></li></ul></li><li data-nav-id="software"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Software components"></button><a href="../../software/index.html">Software components</a></div><ul hidden><li><div class="nav-row"><a href="../../software/gami-hash/index.html">gami-hash</a></div></li><li><div class="nav-row"><a href="../../software/gami-app/index.html">gami-app</a></div></li><li><div class="nav-row"><a href="../../software/gami-verify/index.html">gami-verify</a></div></li></ul></li><li data-nav-id="references"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle References"></button><button type="button" class="nav-label" data-nav-toggle>References</button></div><ul hidden><li><div class="nav-row"><a href="../../references/theory/index.html">Theory and research</a></div></li><li><div class="nav-row"><a href="../../references/standards/index.html">Standards</a></div></li><li><div class="nav-row"><a href="../../references/citations/index.html">Citations</a></div></li></ul></li></ul>
+<ul class="nav-list"><li data-nav-id="decisions"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Architectural decisions"></button><a href="../index.html">Architectural decisions</a></div><ul hidden><li data-nav-id="decisions/anchoring"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Timestamp anchoring"></button><a href="../anchoring/index.html">Timestamp anchoring</a></div><ul hidden><li><div class="nav-row"><a href="../anchoring/ADR-010-bitcoin-blockchain-time-anchor.html">Bitcoin blockchain time anchor</a></div></li><li><div class="nav-row"><a href="../anchoring/ADR-020-opentimestamps-time-anchor.html">Opentimestamps time anchor</a></div></li><li><div class="nav-row"><a href="../anchoring/ADR-030-eidas-rfc-3161-time-anchor.html">eIDAS RFC 3161 time anchor</a></div></li></ul></li><li data-nav-id="decisions/cryptography"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Cryptography"></button><a href="../cryptography/index.html">Cryptography</a></div><ul hidden><li><div class="nav-row"><a href="../cryptography/ADR-100-sha256-file-fingerprint.html">SHA-256 file fingerprint</a></div></li><li><div class="nav-row"><a href="../cryptography/ADR-110-ed25519-institutional-signatures.html">Ed25519 institutional signatures</a></div></li><li><div class="nav-row"><a href="../cryptography/ADR-120-hardware-key-webauthn-signing.html">WebAuthn signing</a></div></li><li><div class="nav-row"><a href="../cryptography/ADR-130-did-web-institutional-identity.html">did:webvh institutional identity</a></div></li></ul></li><li data-nav-id="decisions/proof-record"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle GPR v1"></button><a href="index.html">GPR v1</a></div><ul hidden><li><div class="nav-row"><a href="OAPR-v1-.html" aria-current="page">GPR v1</a></div></li></ul></li><li data-nav-id="decisions/tech-stack"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Tech stack"></button><a href="../tech-stack/index.html">Tech stack</a></div><ul hidden><li><div class="nav-row"><a href="../tech-stack/ADR-300-nextjs-single-web-application.html">One Next.js application for portal and verifier</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-310-app-native-passwordless-authentication.html">App-native passwordless authentication</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-315-postgresql-drizzle-system-of-record.html">PostgreSQL with Drizzle as the system of record</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-320-worker-process-pg-boss-queue.html">Separate worker process with a pg-boss queue</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-325-object-storage-presigned-bulk-upload.html">Presigned uploads to object storage for bulk imports</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-335-smtp-outbound-email.html">Outbound email over SMTP</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-340-hetzner-european-hosting.html">Hetzner hosting in Germany</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-350-cloudflare-galileo-edge.html">Cloudflare edge under Project Galileo</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-365-go-offline-hashing-engine.html">Go engine for the offline hashing tool</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-380-independent-typescript-cli-verifier.html">Independent TypeScript command-line verifier</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-395-public-website-and-docs-static-sites.html">Public website and documentation as static sites</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-399-json-schema-linked-data.html">JSON Schema and JSON-LD for the Open Archival Proof Record</a></div></li></ul></li></ul></li><li><div class="nav-row"><a href="../../architecture/index.html">Architectural design</a></div></li><li data-nav-id="requirements"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Software requirements"></button><a href="../../requirements/index.html">Software requirements</a></div><ul hidden><li><div class="nav-row"><a href="../../requirements/functional/index.html">Functional requirements</a></div></li><li><div class="nav-row"><a href="../../requirements/user/index.html">User requirements</a></div></li><li><div class="nav-row"><a href="../../requirements/data/index.html">Data requirements</a></div></li><li><div class="nav-row"><a href="../../requirements/security/index.html">Security requirements</a></div></li><li><div class="nav-row"><a href="../../requirements/performance/index.html">Performance requirements</a></div></li><li><div class="nav-row"><a href="../../requirements/scalability/index.html">Scalability requirements</a></div></li></ul></li><li data-nav-id="software"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Software components"></button><a href="../../software/index.html">Software components</a></div><ul hidden><li><div class="nav-row"><a href="../../software/gami-hash/index.html">gami-hash</a></div></li><li><div class="nav-row"><a href="../../software/gami-app/index.html">gami-app</a></div></li><li><div class="nav-row"><a href="../../software/gami-verify/index.html">gami-verify</a></div></li></ul></li><li data-nav-id="references"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle References"></button><button type="button" class="nav-label" data-nav-toggle>References</button></div><ul hidden><li><div class="nav-row"><a href="../../references/theory/index.html">Theory and research</a></div></li><li><div class="nav-row"><a href="../../references/standards/index.html">Standards</a></div></li><li><div class="nav-row"><a href="../../references/citations/index.html">Citations</a></div></li></ul></li></ul>
 </nav>
 <script>try{JSON.parse(sessionStorage.getItem('nav-open')||'[]').forEach(function(id){var li=document.querySelector('#sidebar li[data-nav-id="'+id+'"]');if(li){li.querySelector('.nav-toggle').setAttribute('aria-expanded','true');li.querySelector('ul').hidden=false}})}catch(e){}</script>
 <main class="content">
-<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Introduction</a></li><li><a href="../index.html">Architectural decisions</a></li><li><a href="index.html">Proof record</a></li><li aria-current="page">Open Proof Record v2: working draft 2.0.2</li></ol></nav>
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Introduction</a></li><li><a href="../index.html">Architectural decisions</a></li><li><a href="index.html">GPR v1</a></li><li aria-current="page">GPR v1</li></ol></nav>
 <article>
-<h1 id="open-proof-record-v2%3A-working-draft-2.0.2" tabindex="-1">Open Proof Record v2: working draft 2.0.2</h1>
-<p>Nov 26, 2026 · AuthenticMemory.org working draft · Version 2.0.2</p>
-<p>The working document for the shape of the Open Proof Record (OPR), the name under which OAPR v1 will be published. It is a draft to be argued with, not a specification.</p>
-<h2 id="introduction" tabindex="-1">Introduction</h2>
-<h3 id="where-this-document-came-from" tabindex="-1">Where this document came from</h3>
-<ol>
-<li><strong>OAPR v1</strong> is the record the service writes today: one file hash, one institutional signature, one OpenTimestamps proof.</li>
-<li><strong>The anchoring report</strong> (A Second Timestamp Anchor for the GPR) evaluated fourteen timestamping options and recommended adding two qualified RFC 3161 time-stamps to every batch. Its sections 6 to 8 sketched how a record could hold several anchors and gave JSON-LD examples.</li>
-<li><strong>The OAPR v1 specification</strong> (gpr-v2.0.1.md) turned that sketch into a full format with a tested context, schema and examples, and proved backward compatibility against a live v1 record.</li>
-<li><strong>The vocabulary document</strong> (open-proof-record-vocabulary.md) listed every term the record borrows and every <code>opr:</code> term it defines.</li>
-<li><strong>This document</strong> began as a copy of sections 6 to 8 of the anchoring report. Those sections were then checked against the five source vocabularies in <code>references/vocabularies/</code> and rewritten.</li>
-</ol>
-<h3 id="how-it-was-checked" tabindex="-1">How it was checked</h3>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Source</th>
-<th>Pages</th>
-<th>How it was read</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>PREMIS 3 ontology (Library of Congress)</td>
-<td>17</td>
-<td>In full, directly</td>
-</tr>
-<tr>
-<td>W3C Security Vocabulary 2.0</td>
-<td>17</td>
-<td>In full, directly</td>
-</tr>
-<tr>
-<td>DCMI Metadata Terms (2020)</td>
-<td>45</td>
-<td>Every property and class entry, directly</td>
-</tr>
-<tr>
-<td>W3C PROV-O (2013)</td>
-<td>107</td>
-<td>In full by a delegated reader with a set question list; its key quotations were then spot-checked against the text</td>
-</tr>
-<tr>
-<td>PREMIS Data Dictionary 3.0</td>
-<td>283</td>
-<td>In full by a delegated reader, with the same spot-check</td>
-</tr>
-<tr>
-<td>Guidelines for using the PREMIS 3 OWL Ontology (2022)</td>
-<td>39</td>
-<td>The sections on identifiers, events, agents, fixity and format, directly. This document is not in <code>references/vocabularies/</code>; it was fetched from loc.gov during the review.</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="what-has-been-done" tabindex="-1">What has been done</h3>
-<ol>
-<li><strong>Vocabulary review.</strong> Fifteen corrections to how the record uses its borrowed terms (section 3, F1 to F15).</li>
-<li><strong>Decisions.</strong> The review left seventeen open points. All recommendations on them have now been implemented (section 3, F16 to F28, and section 7).</li>
-<li><strong>Tested artefacts.</strong> The context, the JSON Schema, a full example record and a withdrawal notice were built and tested on 26 November 2026:</li>
-</ol>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Check</th>
-<th>Result</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>The example record and the withdrawal notice validate against the schema; the record passes the dual-anchor profile</td>
-<td>Pass</td>
-</tr>
-<tr>
-<td>The live v1 record still validates against the same schema, unchanged</td>
-<td>Pass</td>
-</tr>
-<tr>
-<td>Nine malformed variants are rejected, including anchors inside <code>proof</code>, an event without an identifier, a file without an identifier and an encrypted block without a commitment</td>
-<td>Pass</td>
-</tr>
-<tr>
-<td>Document hashes recompute under the new rules; changing anchors does not change them; changing signed content does</td>
-<td>Pass</td>
-</tr>
-<tr>
-<td>The four time-stamp tokens are real, are issued over the examples’ own anchored values, and verify with <code>openssl ts -verify</code></td>
-<td>Pass</td>
-</tr>
-<tr>
-<td>The record, the notice, the live v1 record and a v1 anchor set expand as JSON-LD with no key unmapped</td>
-<td>Pass</td>
-</tr>
-<tr>
-<td>The namespaced and short-key forms give identical statements</td>
-<td>Pass</td>
-</tr>
-<tr>
-<td>One fixity entry equals the file hash; the encrypted block opens its commitment</td>
-<td>Pass</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="what-this-draft-is-not" tabindex="-1">What this draft is not</h3>
-<ul>
-<li>It does not replace the v2.0.1 specification. That document’s requirements and acceptance scenarios describe the 2.0.1 layout and need a pass to match this draft.</li>
-<li>Signatures and OpenTimestamps data in the examples are synthetic.</li>
-<li>The record still carries the type string <code>gami-proof</code> and the name is not yet chosen; see section 7.</li>
-</ul>
+<h1 id="gpr-v1" tabindex="-1">GPR v1</h1>
+<p>The first version of the Authentic Memory proof record was named GPR. The project briefly used the name Global Authentic Memory Initiave (GAMI) and thus it became the GAMI Proof Record (GPR).</p>
 <h2 id="1.-the-v1-shape-and-its-limits" tabindex="-1">1. The v1 shape and its limits</h2>
 <p>The record the service writes today holds one timestamp:</p>
 <pre><code>&quot;proof&quot;: {
@@ -2153,7 +2047,8 @@
 </ul>
 
 </article>
-<nav class="pager" aria-label="Previous and next page"><a class="prev" href="index.html"><span>Previous</span>Proof record</a><a class="next" href="../tech-stack/index.html"><span>Next</span>Tech stack</a></nav>
+<footer class="page-meta"><span>Version 1.0</span><span><a href="https://github.com/authenticmemory/docs-authenticmemory/commits/main/content/01-decisions/200-proof-record/OAPR-v1-.md" title="Change history of this page on GitHub">Last modified <time datetime="2026-12-14">2026-12-14</time></a></span></footer>
+<nav class="pager" aria-label="Previous and next page"><a class="prev" href="index.html"><span>Previous</span>GPR v1</a><a class="next" href="../tech-stack/index.html"><span>Next</span>Tech stack</a></nav>
 </main>
 <script defer src="../../assets/lunr.min.js"></script>
 <script defer src="../../assets/search-index.js"></script>

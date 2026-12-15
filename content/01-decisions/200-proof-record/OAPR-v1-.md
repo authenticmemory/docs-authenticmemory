@@ -1,52 +1,10 @@
-# Open Proof Record v2: working draft 2.0.2
+---
+version: 1.0
+modified: 2026-12-14
+---
+# GPR v1
 
-Nov 26, 2026 · AuthenticMemory.org working draft · Version 2.0.2
-
-The working document for the shape of the Open Proof Record (OPR), the name under which OAPR v1 will be published. It is a draft to be argued with, not a specification.
-
-## Introduction
-
-### Where this document came from
-
-1. **OAPR v1** is the record the service writes today: one file hash, one institutional signature, one OpenTimestamps proof.
-2. **The anchoring report** (A Second Timestamp Anchor for the GPR) evaluated fourteen timestamping options and recommended adding two qualified RFC 3161 time-stamps to every batch. Its sections 6 to 8 sketched how a record could hold several anchors and gave JSON-LD examples.
-3. **The OAPR v1 specification** (gpr-v2.0.1.md) turned that sketch into a full format with a tested context, schema and examples, and proved backward compatibility against a live v1 record.
-4. **The vocabulary document** (open-proof-record-vocabulary.md) listed every term the record borrows and every `opr:` term it defines.
-5. **This document** began as a copy of sections 6 to 8 of the anchoring report. Those sections were then checked against the five source vocabularies in `references/vocabularies/` and rewritten.
-
-### How it was checked
-
-| Source | Pages | How it was read |
-|--------|-------|-----------------|
-| PREMIS 3 ontology (Library of Congress) | 17 | In full, directly |
-| W3C Security Vocabulary 2.0 | 17 | In full, directly |
-| DCMI Metadata Terms (2020) | 45 | Every property and class entry, directly |
-| W3C PROV-O (2013) | 107 | In full by a delegated reader with a set question list; its key quotations were then spot-checked against the text |
-| PREMIS Data Dictionary 3.0 | 283 | In full by a delegated reader, with the same spot-check |
-| Guidelines for using the PREMIS 3 OWL Ontology (2022) | 39 | The sections on identifiers, events, agents, fixity and format, directly. This document is not in `references/vocabularies/`; it was fetched from loc.gov during the review. |
-
-### What has been done
-
-1. **Vocabulary review.** Fifteen corrections to how the record uses its borrowed terms (section 3, F1 to F15).
-2. **Decisions.** The review left seventeen open points. All recommendations on them have now been implemented (section 3, F16 to F28, and section 7).
-3. **Tested artefacts.** The context, the JSON Schema, a full example record and a withdrawal notice were built and tested on 26 November 2026:
-
-| Check | Result |
-|-------|--------|
-| The example record and the withdrawal notice validate against the schema; the record passes the dual-anchor profile | Pass |
-| The live v1 record still validates against the same schema, unchanged | Pass |
-| Nine malformed variants are rejected, including anchors inside `proof`, an event without an identifier, a file without an identifier and an encrypted block without a commitment | Pass |
-| Document hashes recompute under the new rules; changing anchors does not change them; changing signed content does | Pass |
-| The four time-stamp tokens are real, are issued over the examples' own anchored values, and verify with `openssl ts -verify` | Pass |
-| The record, the notice, the live v1 record and a v1 anchor set expand as JSON-LD with no key unmapped | Pass |
-| The namespaced and short-key forms give identical statements | Pass |
-| One fixity entry equals the file hash; the encrypted block opens its commitment | Pass |
-
-### What this draft is not
-
-- It does not replace the v2.0.1 specification. That document's requirements and acceptance scenarios describe the 2.0.1 layout and need a pass to match this draft.
-- Signatures and OpenTimestamps data in the examples are synthetic.
-- The record still carries the type string `gami-proof` and the name is not yet chosen; see section 7.
+The first version of the Authentic Memory proof record was named GPR. The project briefly used the name Global Authentic Memory Initiave (GAMI) and thus it became the GAMI Proof Record (GPR).
 
 ## 1. The v1 shape and its limits
 
