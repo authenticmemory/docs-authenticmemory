@@ -2,7 +2,7 @@
 version: 0.1
 modified: 2026-12-14
 ---
-# OAPR v1
+# Open Archival Proof Record (OAPR) v1
 
 The Open Archival Proof Record (OAPR) v1 is the successor to [GPR v1](../GPR-v1-.md). Like GPR v1, it is one JSON record about one file, made and signed by the institution that holds the file. It adds what GPR v1 could not hold: several independent time anchors, a named custodian, PREMIS fixity, identifiers and custody history, private metadata, and a way to withdraw a record.
 
