@@ -9,9 +9,9 @@ The working document for the shape of the Open Proof Record (OPR), the name unde
 ### Where this document came from
 
 1. **OAPR v1** is the record the service writes today: one file hash, one institutional signature, one OpenTimestamps proof.
-2. **The anchoring report** ([A Second Timestamp Anchor for the GPR](../../reports/Anchoring-alternatives/authenticmemory-anchoring-alternatives.md)) evaluated fourteen timestamping options and recommended adding two qualified RFC 3161 time-stamps to every batch. Its sections 6 to 8 sketched how a record could hold several anchors and gave JSON-LD examples.
-3. **The OAPR v1 specification** ([gpr-v2.0.1.md](../../reports/GPRv2/gpr-v2.0.1.md)) turned that sketch into a full format with a tested context, schema and examples, and proved backward compatibility against a live v1 record.
-4. **The vocabulary document** ([open-proof-record-vocabulary.md](../../reports/GPRv2/open-proof-record-vocabulary.md)) listed every term the record borrows and every `opr:` term it defines.
+2. **The anchoring report** (A Second Timestamp Anchor for the GPR) evaluated fourteen timestamping options and recommended adding two qualified RFC 3161 time-stamps to every batch. Its sections 6 to 8 sketched how a record could hold several anchors and gave JSON-LD examples.
+3. **The OAPR v1 specification** (gpr-v2.0.1.md) turned that sketch into a full format with a tested context, schema and examples, and proved backward compatibility against a live v1 record.
+4. **The vocabulary document** (open-proof-record-vocabulary.md) listed every term the record borrows and every `opr:` term it defines.
 5. **This document** began as a copy of sections 6 to 8 of the anchoring report. Those sections were then checked against the five source vocabularies in `references/vocabularies/` and rewritten.
 
 ### How it was checked
@@ -1226,5 +1226,5 @@ As linked data the notice states `opr:withdraws` the record. A reader may conclu
 - DCMI Usage Board, DCMI Metadata Terms (2020-01-20), `references/vocabularies/DCMI-Metadata-Terms-2020.pdf`.
 - W3C, Security Vocabulary 2.0 (2025-03-25), `references/vocabularies/W3C-Security-Vocabulary.pdf`.
 - PREMIS Editorial Committee, Guidelines for using the PREMIS Version 3 OWL Ontology, version 2 (26 April 2022), https://www.loc.gov/standards/premis/ontology/pdf/premis3-owl-guidelines-20220426.pdf
-- [A Second Timestamp Anchor for the GPR](../../reports/Anchoring-alternatives/authenticmemory-anchoring-alternatives.md), version 2, sections 6 to 9.
-- [OAPR v1 specification](../../reports/GPRv2/gpr-v2.0.1.md) and [Open Proof Record vocabulary](../../reports/GPRv2/open-proof-record-vocabulary.md).
+- A Second Timestamp Anchor for the GPR, version 2, sections 6 to 9.
+- OAPR v1 specification and Open Proof Record vocabulary.

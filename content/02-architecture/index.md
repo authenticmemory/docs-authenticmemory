@@ -310,28 +310,28 @@ graph TB
 
 ### 3.2 Frontend Architecture
 
-- **Framework & Technologies:** React 19 inside Next.js 16, in TypeScript 6 ([ADR-300](./ADRs-tech-stack/index.md)). One build serves several hostnames: `app.` for the portal, `verify.` for the verifier and, on `dev`, `developers.` for the API documentation. Middleware routes by the `Host` header.
+- **Framework & Technologies:** React 19 inside Next.js 16, in TypeScript 6 ([ADR-300](../01-decisions/300-tech-stack/ADR-300-nextjs-single-web-application.md)). One build serves several hostnames: `app.` for the portal, `verify.` for the verifier and, on `dev`, `developers.` for the API documentation. Middleware routes by the `Host` header.
 - **Key Design Patterns:**
   - **Cryptography in the browser where the secret or the file is.** The portal calls WebAuthn for signing. The verifier hashes the file in a Web Worker and sends only the hash.
   - **Ceremonies as guided components** for adding and revoking devices and for the did:webvh identity.
-  - **Bulk work as panels over jobs.** The browser uploads bulk files straight to object storage through presigned URLs ([ADR-325](./ADRs-tech-stack/index.md)).
+  - **Bulk work as panels over jobs.** The browser uploads bulk files straight to object storage through presigned URLs ([ADR-325](../01-decisions/300-tech-stack/ADR-325-object-storage-presigned-bulk-upload.md)).
 - **Other user interfaces:**
-  - gami-hash has a native WPF interface on Windows over a Go worker, and a Wails interface on Linux and macOS ([ADR-370](./ADRs-tech-stack/index.md)).
-  - The seal is an embed script, `badge.js`, loaded by an institution's catalogue page ([ADR-385](./ADRs-tech-stack/index.md)).
+  - gami-hash has a native WPF interface on Windows over a Go worker, and a Wails interface on Linux and macOS (ADR-370).
+  - The seal is an embed script, `badge.js`, loaded by an institution's catalogue page (ADR-385).
   - gami-verify prints one line per check and returns one of three exit codes: success, failed or indeterminate.
-  - The public website is an Astro site on Netlify; the documentation is a static build on GitHub Pages ([ADR-395](./ADRs-tech-stack/index.md)).
+  - The public website is an Astro site on Netlify; the documentation is a static build on GitHub Pages ([ADR-395](../01-decisions/300-tech-stack/ADR-395-public-website-and-docs-static-sites.md)).
 
 ### 3.3 Backend Architecture
 
 - **Framework & Technologies:**
-  - gami-app: Next.js route handlers in TypeScript on Node 22. All server cryptography is TypeScript; the Go backend was removed on 7 July 2026 ([ADR-305](./ADRs-tech-stack/index.md)). Keycloak was replaced by app-native NextAuth sessions on 16 June 2026 ([ADR-310](./ADRs-tech-stack/index.md)).
-  - Worker: a separate Node process from the same image, fed by pg-boss 12 queues kept in the same PostgreSQL ([ADR-320](./ADRs-tech-stack/index.md)). It can run on its own server.
-  - Data access: Drizzle ORM over PostgreSQL 18 ([ADR-315](./ADRs-tech-stack/index.md)).
-  - Mail: Nodemailer over SMTP ([ADR-335](./ADRs-tech-stack/index.md)).
+  - gami-app: Next.js route handlers in TypeScript on Node 22. All server cryptography is TypeScript; the Go backend was removed on 7 July 2026 (ADR-305). Keycloak was replaced by app-native NextAuth sessions on 16 June 2026 ([ADR-310](../01-decisions/300-tech-stack/ADR-310-app-native-passwordless-authentication.md)).
+  - Worker: a separate Node process from the same image, fed by pg-boss 12 queues kept in the same PostgreSQL ([ADR-320](../01-decisions/300-tech-stack/ADR-320-worker-process-pg-boss-queue.md)). It can run on its own server.
+  - Data access: Drizzle ORM over PostgreSQL 18 ([ADR-315](../01-decisions/300-tech-stack/ADR-315-postgresql-drizzle-system-of-record.md)).
+  - Mail: Nodemailer over SMTP ([ADR-335](../01-decisions/300-tech-stack/ADR-335-smtp-outbound-email.md)).
   - gami-verifiable-seal: a Hono service with its own read-only database role, `gami_seal_ro`.
-  - gami-hash: a Go engine ([ADR-365](./ADRs-tech-stack/index.md)).
-  - gami-cli-verifier: TypeScript, published on npm and as standalone executables ([ADR-380](./ADRs-tech-stack/index.md)).
-  - gami-local: a pnpm TypeScript workspace with web, worker, CLI and verifier packages, PostgreSQL, and a .NET Windows service host ([ADR-390](./ADRs-tech-stack/index.md)).
+  - gami-hash: a Go engine ([ADR-365](../01-decisions/300-tech-stack/ADR-365-go-offline-hashing-engine.md)).
+  - gami-cli-verifier: TypeScript, published on npm and as standalone executables ([ADR-380](../01-decisions/300-tech-stack/ADR-380-independent-typescript-cli-verifier.md)).
+  - gami-local: a pnpm TypeScript workspace with web, worker, CLI and verifier packages, PostgreSQL, and a .NET Windows service host (ADR-390).
 - **API Style:** JSON over HTTPS. Two generations exist:
 
 | API | Routes | Access | State |
@@ -453,7 +453,7 @@ erDiagram
 | `proof` | `created`, `key_id`, `public_key_hex`, `signature`, WebAuthn data, `batch_id`, signing `merkle_root` and `merkle_path`, and one `timestamp` |
 | `proof.timestamp` | One OpenTimestamps proof: `document_hash`, `submitted_at`, `upgraded`, `ots_data`, stamping `merkle_root` and `merkle_path` |
 
-**The v1 context has drifted from the code.** The live context at `/schema/v1` defines 25 terms, of which 10 match keys the code writes. Expanding a real v1 record as linked data keeps 6 of its 76 values ([context drift report](./GPRv2-analysis/gpr-v1-context-drift-and-oapr-timestamps.md)). Verification is unaffected, because nothing that is checked passes through JSON-LD. The proposed repair replaces the context at `/schema/v1` with an accurate, frozen one. That changes no signed byte.
+**The v1 context has drifted from the code.** The live context at `/schema/v1` defines 25 terms, of which 10 match keys the code writes. Expanding a real v1 record as linked data keeps 6 of its 76 values (context drift report). Verification is unaffected, because nothing that is checked passes through JSON-LD. The proposed repair replaces the context at `/schema/v1` with an accurate, frozen one. That changes no signed byte.
 
 **Target: OAPR v1**
 
@@ -626,7 +626,7 @@ Every anchor entry names what it is, how far along it is, and what it relies on:
 
 **The dual-anchor profile.** A record is **complete** when it has at least one complete Bitcoin anchor and at least one complete anchor that does not rely on Bitcoin. A record whose token is complete and whose Bitcoin proof is still pending is **issued**: it can be published, and it states a time, but it is not yet complete. The profile is a rule over the record, not part of the record's syntax, so records that hold only one anchor remain valid OAPR.
 
-**Two releases of the second anchor** ([ADR-030](./Anchoring-alternatives/ADR-030-eidas-qualified-rfc-3161-time-anchor.md), [interim plan](./Anchoring-alternatives/adr-030-freetsa-interim-plan.md)):
+**Two releases of the second anchor** ([ADR-030](../01-decisions/000-anchoring/ADR-030-eidas-rfc-3161-time-anchor.md), interim plan):
 
 | Release | Authority | Entry | State |
 |---|---|---|---|
@@ -643,9 +643,9 @@ ADR-030 delivers this in two stages. **Stage A** writes anchor-set files beside 
 
 *Figure 4a. The vocabulary layers. C2PA stands beside the stack and is not part of it.*
 
-**Short keys are signed; namespaced keys are a view.** The record is signed and checked in its short-key JSON form. The context maps each key to its namespaced property, so a linked-data consumer can expand it. The [compliance report](./GPRv2-analysis/oapr-jsonld-and-json-schema-compliance.md) found the December sample to be sound JSON-LD (393 statements). It also found that the namespaced form hides typos and that the draft context needs four repairs. The context's placeholder address, `https://authenticmemory.org/ns/oapr/draft-2026-12`, returns 404.
+**Short keys are signed; namespaced keys are a view.** The record is signed and checked in its short-key JSON form. The context maps each key to its namespaced property, so a linked-data consumer can expand it. The compliance report found the December sample to be sound JSON-LD (393 statements). It also found that the namespaced form hides typos and that the draft context needs four repairs. The context's placeholder address, `https://authenticmemory.org/ns/oapr/draft-2026-12`, returns 404.
 
-**Context rules** (from the [context drift report](./GPRv2-analysis/gpr-v1-context-drift-and-oapr-timestamps.md)):
+**Context rules** (from the context drift report):
 
 - Terms are scoped and protected, so one record cannot redefine another's keys.
 - Contexts are immutable and versioned, and verifiers bundle them instead of fetching them at check time.
@@ -678,9 +678,9 @@ Rules have stable IDs (`OAPR-S-nnn` for schema, `OAPR-C-nnn` for consistency) an
 
 ### 4.4 Database Decisions
 
-- **Primary Database:** PostgreSQL 18 through Drizzle ([ADR-315](./ADRs-tech-stack/index.md)), keyed for lookup by the 64-character file hash. It is the system of record and the only durable copy of the records Authentic Memory holds.
-- **Queue:** pg-boss in the same database ([ADR-320](./ADRs-tech-stack/index.md)), so a job and the rows it changes can be committed together.
-- **Object storage:** a private S3-compatible bucket at Hetzner (Falkenstein) for bulk uploads and backups ([ADR-325](./ADRs-tech-stack/index.md)).
+- **Primary Database:** PostgreSQL 18 through Drizzle ([ADR-315](../01-decisions/300-tech-stack/ADR-315-postgresql-drizzle-system-of-record.md)), keyed for lookup by the 64-character file hash. It is the system of record and the only durable copy of the records Authentic Memory holds.
+- **Queue:** pg-boss in the same database ([ADR-320](../01-decisions/300-tech-stack/ADR-320-worker-process-pg-boss-queue.md)), so a job and the rows it changes can be committed together.
+- **Object storage:** a private S3-compatible bucket at Hetzner (Falkenstein) for bulk uploads and backups ([ADR-325](../01-decisions/300-tech-stack/ADR-325-object-storage-presigned-bulk-upload.md)).
 - **Caching Strategy:** no cache layer. DID resolution is cached inside the verification engine. Contexts are to be bundled with verifiers.
 - **Retention:** records are meant to be permanent. Withdrawal does not delete; it adds a notice.
 - **Sizing (design estimates):** 1 to 3 KB per v1 record. An OAPR record with a full custody history is larger; token evidence is stored once per batch, not per record.
@@ -699,7 +699,7 @@ Rules have stable IDs (`OAPR-S-nnn` for schema, `OAPR-C-nnn` for consistency) an
 
 *Figure 4b. What a record proves, with its evidence and its limit.*
 
-With a qualified token, eIDAS Article 41(2) gives a rebuttable presumption of the time and integrity of the stamped data, which is the batch root. The step from file to root is the Merkle path, which a court weighs as ordinary evidence. The Bitcoin anchor has at most Article 41(1). This reading is in [ADR-030 implementation](./Anchoring-alternatives/adr-030-implementation.md) and needs review by counsel.
+With a qualified token, eIDAS Article 41(2) gives a rebuttable presumption of the time and integrity of the stamped data, which is the batch root. The step from file to root is the Merkle path, which a court weighs as ordinary evidence. The Bitcoin anchor has at most Article 41(1). This reading is in ADR-030 implementation and needs review by counsel.
 
 ## 5. Deployment/Physical Viewpoint (ISO 42010)
 
@@ -785,9 +785,9 @@ graph TB
 |---|---|---|
 | Institution workstation | gami-hash, a browser, later gami-local | gami-hash builds for Windows, Linux and macOS. |
 | Institution web server | `/.well-known/did.jsonl` | Publishing depends on the institution's IT. |
-| Cloudflare edge | DNSSEC and WAF since 22 September 2026; edge rate limits since 23 September 2026 | Under Project Galileo ([ADR-350](./ADRs-tech-stack/index.md)). The origin accepts traffic only from Cloudflare's address ranges. |
-| Production server | Caddy, the web container, the worker container, the seal, PostgreSQL | Hetzner, Germany ([ADR-340](./ADRs-tech-stack/index.md)); Compose and Caddy ([ADR-345](./ADRs-tech-stack/index.md)). The worker can move to its own server. |
-| Staging server | The same stack under k3s and ArgoCD | Separate server since 13 July 2026 ([ADR-355](./ADRs-tech-stack/index.md)). Ran the RFC 3161 demonstration on 10 and 11 December 2026. |
+| Cloudflare edge | DNSSEC and WAF since 22 September 2026; edge rate limits since 23 September 2026 | Under Project Galileo ([ADR-350](../01-decisions/300-tech-stack/ADR-350-cloudflare-galileo-edge.md)). The origin accepts traffic only from Cloudflare's address ranges. |
+| Production server | Caddy, the web container, the worker container, the seal, PostgreSQL | Hetzner, Germany ([ADR-340](../01-decisions/300-tech-stack/ADR-340-hetzner-european-hosting.md)); Compose and Caddy (ADR-345). The worker can move to its own server. |
+| Staging server | The same stack under k3s and ArgoCD | Separate server since 13 July 2026 (ADR-355). Ran the RFC 3161 demonstration on 10 and 11 December 2026. |
 | Object storage | Bulk uploads; backups | Hetzner Object Storage, Falkenstein. A restore has not been tested. |
 | Third parties | Calendars, Bitcoin, an RFC 3161 authority, the EU trusted lists, SMTP, GitHub, Netlify | Authentic Memory runs no calendar, no Bitcoin node and no time-stamping authority. |
 
@@ -797,9 +797,9 @@ graph TB
 
 ### 5.2 CI/CD Pipeline
 
-- **Orchestration / Tooling:** GitHub for source, review, Actions, the container registry and releases ([ADR-360](./ADRs-tech-stack/index.md)). Production is deployed by a manually triggered workflow over SSH. Staging is synced by ArgoCD from gami-infra. Hosts are provisioned with Terraform and Ansible.
-- **Supply chain:** cryptographic and authentication dependencies are pinned exactly, and only releases at least two weeks old are taken ([ADR-330](./ADRs-tech-stack/index.md)). The `dev` branch of gami-app has no lockfile, so its installs are not reproducible.
-- **Releases:** tool binaries are signed, with published checksums and provenance ([ADR-375](./ADRs-tech-stack/index.md)). gami-verify also publishes to npm.
+- **Orchestration / Tooling:** GitHub for source, review, Actions, the container registry and releases (ADR-360). Production is deployed by a manually triggered workflow over SSH. Staging is synced by ArgoCD from gami-infra. Hosts are provisioned with Terraform and Ansible.
+- **Supply chain:** cryptographic and authentication dependencies are pinned exactly, and only releases at least two weeks old are taken (ADR-330). The `dev` branch of gami-app has no lockfile, so its installs are not reproducible.
+- **Releases:** tool binaries are signed, with published checksums and provenance (ADR-375). gami-verify also publishes to npm.
 - **Validation in CI:** the proposed `oapr-validate` package would run the four stages against every sample and fixture. It is not built.
 
 ## 6. Security Viewpoint (ISO 42010)
@@ -911,12 +911,12 @@ sequenceDiagram
 ### 6.2 Security Measures
 
 - **Secrets Management:**
-  - Institutional signing keys are Ed25519 WebAuthn credentials on hardware keys, primary and backup. Authentic Memory never holds them ([ADR-120](./ADRs-cryptography/ADR-120-hardware-key-webauthn-signing.md)).
+  - Institutional signing keys are Ed25519 WebAuthn credentials on hardware keys, primary and backup. Authentic Memory never holds them ([ADR-120](../01-decisions/100-cryptography/ADR-120-hardware-key-webauthn-signing.md)).
   - The did:webvh update key is wrapped with the hardware key's PRF secret, one ciphertext per device.
   - Encrypted description blocks use JWE. Key wrapping with X25519 is an open decision.
-  - Release signing keys protect tool downloads ([ADR-375](./ADRs-tech-stack/index.md)).
+  - Release signing keys protect tool downloads (ADR-375).
 - **Network Boundaries:**
-  - Every public host sits behind Cloudflare, and the origin accepts only Cloudflare's ranges ([ADR-350](./ADRs-tech-stack/index.md)).
+  - Every public host sits behind Cloudflare, and the origin accepts only Cloudflare's ranges ([ADR-350](../01-decisions/300-tech-stack/ADR-350-cloudflare-galileo-edge.md)).
   - gami-hash makes no network connections. gami-local listens on loopback only.
   - The portal and the public verifier are one application on two hostnames; they share a failure domain.
   - The seal checks the browser's `Origin` against each institution's allow-list and reads through a read-only role.
@@ -944,7 +944,7 @@ sequenceDiagram
   - A withdrawal notice with reason `published-in-error` or `no-longer-held` stops a record being shown as current. It cannot recall copies already made.
 - **Cryptographic lifetime:**
   - Ed25519 is not quantum-safe. Each anchor bounds the damage, because a later forgery cannot be placed before the attested time.
-  - `renewals` hold later anchors with stronger algorithms; SHA3-256 can already appear in `fixity` ([ADR-100](./ADRs-cryptography/ADR-100-sha256-file-fingerprint-v2.md)).
+  - `renewals` hold later anchors with stronger algorithms; SHA3-256 can already appear in `fixity` ([ADR-100](../01-decisions/100-cryptography/ADR-100-sha256-file-fingerprint.md)).
   - A qualified token's presumption lasts while it can be validated, so chain, revocation and trusted-list evidence are kept and renewal is planned.
 
 ## 7. Performance & Concurrency Viewpoint (ISO 42010)
@@ -1075,60 +1075,60 @@ sequenceDiagram
 
 | Layer | Technology | Rationale (Driven by ADRs) |
 |---|---|---|
-| Architecture style | Post-ingestion, read-only layer; one hosted TypeScript application plus offline tools | [ADR-300](./ADRs-tech-stack/index.md), [ADR-305](./ADRs-tech-stack/index.md) |
-| File fingerprint | SHA-256, with SHA3-256 as an optional second fixity value | [ADR-100](./ADRs-cryptography/ADR-100-sha256-file-fingerprint-v2.md) |
-| Signature | Ed25519 | [ADR-110](./ADRs-cryptography/ADR-110-ed25519-institutional-signatures.md) |
-| Signing mechanism | WebAuthn on institution-held hardware keys; Merkle-root batch signing | [ADR-120](./ADRs-cryptography/ADR-120-hardware-key-webauthn-signing.md) |
-| Identity | did:webvh on the institution's domain | [ADR-130](./ADRs-cryptography/ADR-130-did-web-institutional-identity.md) |
-| Time anchor 1 | Bitcoin through OpenTimestamps | [ADR-010](https://docs.authenticmemory.org/decisions/anchoring/ADR-010-bitcoin-blockchain-time-anchor.html), [ADR-020](https://docs.authenticmemory.org/decisions/anchoring/ADR-020-opentimestamps-time-anchor.html) |
-| Time anchor 2 | RFC 3161 token; FreeTSA in the interim, an eIDAS-qualified authority next | [ADR-030](./Anchoring-alternatives/ADR-030-eidas-qualified-rfc-3161-time-anchor.md) |
+| Architecture style | Post-ingestion, read-only layer; one hosted TypeScript application plus offline tools | [ADR-300](../01-decisions/300-tech-stack/ADR-300-nextjs-single-web-application.md), ADR-305 |
+| File fingerprint | SHA-256, with SHA3-256 as an optional second fixity value | [ADR-100](../01-decisions/100-cryptography/ADR-100-sha256-file-fingerprint.md) |
+| Signature | Ed25519 | [ADR-110](../01-decisions/100-cryptography/ADR-110-ed25519-institutional-signatures.md) |
+| Signing mechanism | WebAuthn on institution-held hardware keys; Merkle-root batch signing | [ADR-120](../01-decisions/100-cryptography/ADR-120-hardware-key-webauthn-signing.md) |
+| Identity | did:webvh on the institution's domain | [ADR-130](../01-decisions/100-cryptography/ADR-130-did-web-institutional-identity.md) |
+| Time anchor 1 | Bitcoin through OpenTimestamps | [ADR-010](../01-decisions/000-anchoring/ADR-010-bitcoin-blockchain-time-anchor.md), [ADR-020](../01-decisions/000-anchoring/ADR-020-opentimestamps-time-anchor.md) |
+| Time anchor 2 | RFC 3161 token; FreeTSA in the interim, an eIDAS-qualified authority next | [ADR-030](../01-decisions/000-anchoring/ADR-030-eidas-rfc-3161-time-anchor.md) |
 | Proof record | GPR v1 today; OAPR v1 next | **No ADR.** The proof-record section of the decisions is empty. |
-| Canonical form | JCS, RFC 8785 | [ADR-007 (V1)](./Software-dev/V1/V1%20ADRs/ADR-007-jcs-canonicalization.md) |
+| Canonical form | JCS, RFC 8785 | ADR-007 (V1) |
 | Linked data | JSON-LD 1.1 context over PROV-O, PREMIS 3, DCMI and others | **No ADR** |
-| Frontend and backend | Next.js 16, React 19, TypeScript 6 | [ADR-300](./ADRs-tech-stack/index.md), [ADR-305](./ADRs-tech-stack/index.md) |
-| Authentication | App-native NextAuth, passkeys, magic links | [ADR-310](./ADRs-tech-stack/index.md) |
-| Database | PostgreSQL 18 with Drizzle | [ADR-315](./ADRs-tech-stack/index.md) |
-| Background work | Separate worker, pg-boss queues | [ADR-320](./ADRs-tech-stack/index.md) |
-| Bulk upload | Presigned upload to object storage | [ADR-325](./ADRs-tech-stack/index.md) |
-| Supply chain | Exact pins and a two-week delay | [ADR-330](./ADRs-tech-stack/index.md) |
-| Email | SMTP through Nodemailer | [ADR-335](./ADRs-tech-stack/index.md) |
-| Hosting | Hetzner, Germany | [ADR-340](./ADRs-tech-stack/index.md) |
-| Production runtime | Docker Compose behind Caddy | [ADR-345](./ADRs-tech-stack/index.md) |
-| Edge | Cloudflare under Project Galileo | [ADR-350](./ADRs-tech-stack/index.md) |
-| Environments as code | Terraform, Ansible, k3s, ArgoCD | [ADR-355](./ADRs-tech-stack/index.md); accepted for staging only |
-| Source and CI | GitHub, Actions, registry, manual deploys | [ADR-360](./ADRs-tech-stack/index.md) |
-| Hashing tool | Go engine; WPF and Wails interfaces | [ADR-365](./ADRs-tech-stack/index.md), [ADR-370](./ADRs-tech-stack/index.md) |
-| Releases | Signed binaries with provenance | [ADR-375](./ADRs-tech-stack/index.md) |
-| Independent verifier | gami-verify in TypeScript | [ADR-380](./ADRs-tech-stack/index.md) |
-| Seal | Hono service, read-only role | [ADR-385](./ADRs-tech-stack/index.md) |
-| Sovereign path | gami-local, TypeScript and PostgreSQL | [ADR-390](./ADRs-tech-stack/index.md) |
-| Website and docs | Astro on Netlify; static docs on GitHub Pages | [ADR-395](./ADRs-tech-stack/index.md) |
+| Frontend and backend | Next.js 16, React 19, TypeScript 6 | [ADR-300](../01-decisions/300-tech-stack/ADR-300-nextjs-single-web-application.md), ADR-305 |
+| Authentication | App-native NextAuth, passkeys, magic links | [ADR-310](../01-decisions/300-tech-stack/ADR-310-app-native-passwordless-authentication.md) |
+| Database | PostgreSQL 18 with Drizzle | [ADR-315](../01-decisions/300-tech-stack/ADR-315-postgresql-drizzle-system-of-record.md) |
+| Background work | Separate worker, pg-boss queues | [ADR-320](../01-decisions/300-tech-stack/ADR-320-worker-process-pg-boss-queue.md) |
+| Bulk upload | Presigned upload to object storage | [ADR-325](../01-decisions/300-tech-stack/ADR-325-object-storage-presigned-bulk-upload.md) |
+| Supply chain | Exact pins and a two-week delay | ADR-330 |
+| Email | SMTP through Nodemailer | [ADR-335](../01-decisions/300-tech-stack/ADR-335-smtp-outbound-email.md) |
+| Hosting | Hetzner, Germany | [ADR-340](../01-decisions/300-tech-stack/ADR-340-hetzner-european-hosting.md) |
+| Production runtime | Docker Compose behind Caddy | ADR-345 |
+| Edge | Cloudflare under Project Galileo | [ADR-350](../01-decisions/300-tech-stack/ADR-350-cloudflare-galileo-edge.md) |
+| Environments as code | Terraform, Ansible, k3s, ArgoCD | ADR-355; accepted for staging only |
+| Source and CI | GitHub, Actions, registry, manual deploys | ADR-360 |
+| Hashing tool | Go engine; WPF and Wails interfaces | [ADR-365](../01-decisions/300-tech-stack/ADR-365-go-offline-hashing-engine.md), ADR-370 |
+| Releases | Signed binaries with provenance | ADR-375 |
+| Independent verifier | gami-verify in TypeScript | [ADR-380](../01-decisions/300-tech-stack/ADR-380-independent-typescript-cli-verifier.md) |
+| Seal | Hono service, read-only role | ADR-385 |
+| Sovereign path | gami-local, TypeScript and PostgreSQL | ADR-390 |
+| Website and docs | Astro on Netlify; static docs on GitHub Pages | [ADR-395](../01-decisions/300-tech-stack/ADR-395-public-website-and-docs-static-sites.md) |
 
 ## 9. Architecture Decision Records
 
-The project rule in [iso-42010-adr.md](../.agents/kb/iso-42010-adr.md) requires nine information items in every ADR.
+The project rule in iso-42010-adr.md requires nine information items in every ADR.
 
 ### 9.1 State of the Records
 
 | Range | Topic | Where | State |
 |---|---|---|---|
 | 010–030 | Anchoring | Documentation repository; 010 and 020 published | 010, 020 Accepted; 030 Accepted |
-| 100–130 | Cryptography | [ADRs-cryptography/](./ADRs-cryptography/), mirrored in the documentation repository | Accepted |
+| 100–130 | Cryptography | [ADRs-cryptography/](../01-decisions/100-cryptography/index.md), mirrored in the documentation repository | Accepted |
 | 200s | Proof record | Documentation repository, section empty | **None written** |
-| 300–395 | Tech stack | Documentation repository, `content/01-decisions/400-tech-stack/`; [index](./ADRs-tech-stack/index.md) here | 0.1, 14 December 2026; ADR-355 accepted for staging only |
-| 001–020 | V1 | [V1 ADRs](./Software-dev/V1/V1%20ADRs/) | Superseded by the ranges above; ADR-007 (JCS), 009 (read-only integration) and 010 (submission format) have no successor yet |
+| 300–395 | Tech stack | Documentation repository, `content/01-decisions/400-tech-stack/`; [index](../01-decisions/300-tech-stack/index.md) | 0.1, 14 December 2026; ADR-355 accepted for staging only |
+| 001–020 | V1 | V1 ADRs | Superseded by the ranges above; ADR-007 (JCS), 009 (read-only integration) and 010 (submission format) have no successor yet |
 
 All 20 tech-stack records were checked for the nine items when they were written. Defects that remain:
 
 1. The documentation repository is being reorganised (`01-anchoring` to `000-anchoring` and similar). Published URLs may change, so this document links the two published anchoring ADRs by URL and all others by their source location.
-2. The [tech-stack index](./ADRs-tech-stack/index.md) in this repository links to files that have moved to the documentation repository.
+2. The tech-stack index in the analysis repository links to files that have moved to the documentation repository.
 3. ADR-030 cites tables, queues and routes that exist only on a branch.
 
 ### 9.2 Decisions in Use or Pending Without an ADR
 
 | Decision | Where | Why it needs a record |
 |---|---|---|
-| OAPR v1 as the successor to GPR v1, and its name | [OAPR v1 draft](../GPR/OAPR-v1-.md) | ADR-030 stage B depends on it; the proof-record section is empty |
+| OAPR v1 as the successor to GPR v1, and its name | [OAPR v1 draft](../01-decisions/200-proof-record/OAPR-v1-.md) | ADR-030 stage B depends on it; the proof-record section is empty |
 | `anchoring` outside both canonical forms; the dual-anchor profile and the issued state | OAPR v1, ADR-030 | Defines what "complete" means for every record |
 | Ecosystem-native evidence (`ots_proof`, `token`) and evidence over fields | Context drift report | Changes how verifiers read anchors |
 | One digest shape and `tree_algorithm` | Context drift report | Affects every digest in the format |
@@ -1145,12 +1145,12 @@ All 20 tech-stack records were checked for the nine items when they were written
 
 | Topic | One source says | Another shows |
 |---|---|---|
-| Production deployment | Compose and Caddy, manual workflow ([ADR-345](./ADRs-tech-stack/index.md)) | k3s and ArgoCD also promoted to production on 27 November 2026 |
+| Production deployment | Compose and Caddy, manual workflow (ADR-345) | k3s and ArgoCD also promoted to production on 27 November 2026 |
 | Record name | The OAPR v1 draft's title still reads "Open Proof Record v2: working draft 2.0.2" | Renamed OAPR v1 |
 | "The record the service writes today" | The OAPR v1 draft uses this phrase for OAPR v1 | The code writes GPR v1 (`gami-proof`, `schema: v1`) |
 | Namespace | `opr:` in the draft | `oapr:` in the December samples |
 | Document digest | `document_hash` in the draft | `document_digest` as `{algorithm, value}` in the December samples |
-| JSON Schema | The [OAPR v1 schema](../GPR/OAPR-v1-schema.json) | Rejects all six December samples |
+| JSON Schema | The [OAPR v1 schema](../01-decisions/200-proof-record/OAPR-v1-schema.json) | Rejects all six December samples |
 | v1 context | `/schema/v1` describes v1 | 10 of its 25 terms match the code |
 | API | Submission API due 31 January 2027 | `/api/v1` exists on `dev`, not on `main` |
 | Lockfile | ADR-330 requires exact pins | No lockfile on `dev` |
