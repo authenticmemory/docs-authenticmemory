@@ -126,6 +126,15 @@ for (const [rule, attr] of [['link_open', 'href'], ['image', 'src']]) {
     return original(tokens, idx, options, env, self);
   };
 }
+// ```mermaid blocks become diagram containers that mermaid.js renders in the browser.
+// env.page.hasMermaid tells the page template to load the library.
+const defaultFence = md.renderer.rules.fence;
+md.renderer.rules.fence = (tokens, idx, options, env, self) => {
+  const token = tokens[idx];
+  if (token.info.trim().split(/\s+/)[0] !== 'mermaid') return defaultFence(tokens, idx, options, env, self);
+  env.page.hasMermaid = true;
+  return `<pre class="mermaid">${md.utils.escapeHtml(token.content)}</pre>\n`;
+};
 // Let wide tables scroll on small screens instead of breaking the layout.
 md.renderer.rules.table_open = () => '<div class="table-wrap"><table>\n';
 md.renderer.rules.table_close = () => '</table></div>\n';
@@ -273,7 +282,7 @@ ${page.metaPlaced ? '' : metaHtml(page)}<nav class="pager" aria-label="Previous 
 <script defer src="${r}assets/lunr.min.js"></script>
 <script defer src="${r}assets/search-index.js"></script>
 <script defer src="${r}assets/app.js"></script>
-</body>
+${page.hasMermaid ? `<script defer src="${r}assets/mermaid.min.js"></script>\n<script defer src="${r}assets/diagrams.js"></script>\n` : ''}</body>
 </html>
 `;
 }
@@ -331,6 +340,7 @@ function build() {
 
   const require = createRequire(import.meta.url);
   write('assets/lunr.min.js', fs.readFileSync(require.resolve('lunr/lunr.min.js')));
+  write('assets/mermaid.min.js', fs.readFileSync(require.resolve('mermaid/dist/mermaid.min.js')));
   // The theme folder is copied whole, including the fonts/ folder.
   fs.cpSync(THEME, path.join(OUT, 'assets'), {
     recursive: true,

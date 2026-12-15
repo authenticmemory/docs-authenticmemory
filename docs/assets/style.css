@@ -395,6 +395,10 @@ article pre {
   line-height: 1.6;
 }
 article pre code { padding: 0; background: none; font-size: 13.5px; }
+/* Mermaid diagrams, drawn in the browser by diagrams.js. Without JavaScript the
+   source stays readable as a code block. */
+article pre.mermaid { text-align: center; background: none; font-size: 13.5px; }
+article pre.mermaid svg { max-width: 100%; height: auto; }
 
 /* Notes and quotes: the pale-blue rule from the website's asides. */
 article blockquote {

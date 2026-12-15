@@ -326,7 +326,7 @@
 </tbody>
 </table></div>
 <h3 id="2.2-context-diagram" tabindex="-1">2.2 Context Diagram</h3>
-<pre><code class="language-mermaid">graph TB
+<pre class="mermaid">graph TB
     subgraph Institution[&quot;Memory institution: custodian of the files&quot;]
         Preparer((&quot;Archivist /&lt;br/&gt;metadata preparer&quot;))
         Officer((&quot;Signing officer /&lt;br/&gt;key custodian&quot;))
@@ -384,7 +384,7 @@
     classDef progress fill:#F2EFE6,stroke:#111111,stroke-dasharray: 5 5,color:#111111
     class AMStack system
     class TSA,EUTL progress
-</code></pre>
+</pre>
 <p><em>Figure 1. System context. The stack sits between institutions that hold files, parties that verify them, and public infrastructure that supplies time evidence. Dashed elements are in progress. Cloudflare, shown dashed in version 2.0.1, has been live since September 2026.</em></p>
 <p>What crosses each boundary:</p>
 <div class="table-wrap"><table>
@@ -423,7 +423,7 @@
 <h2 id="3.-functional%2Flogical-viewpoint-(iso-42010)" tabindex="-1">3. Functional/Logical Viewpoint (ISO 42010)</h2>
 <p><em>Addresses: How the system is subdivided into modules, their responsibilities, and how they interact logically.</em></p>
 <h3 id="3.1-logical-architecture" tabindex="-1">3.1 Logical Architecture</h3>
-<pre><code class="language-mermaid">graph TB
+<pre class="mermaid">graph TB
     subgraph InstSide[&quot;Institution side&quot;]
         Hash[&quot;gami-hash 1.6.0&lt;br/&gt;Go engine, WPF on Windows,&lt;br/&gt;Wails on Linux and macOS&quot;]
         Submit[&quot;submission-format&lt;br/&gt;gami-submit-1.0 + validator&quot;]
@@ -503,7 +503,7 @@
 
     classDef progress fill:#F2EFE6,stroke:#111111,stroke-dasharray: 5 5,color:#111111
     class LocalApp,ApiV1,TsaLeg,Validate progress
-</code></pre>
+</pre>
 <p><em>Figure 2. Logical components grouped by where they run. Since July 2026 the portal and the worker are two processes built from one TypeScript image; there is no Go backend. Dashed components are on <code>dev</code>, on a branch, or proposed.</em></p>
 <p><strong>Functions.</strong> The functional classification analysis defines nine functions with 40 sub-functions.</p>
 <div class="table-wrap"><table>
@@ -847,7 +847,7 @@
 <h3 id="4.1-data-architecture" tabindex="-1">4.1 Data Architecture</h3>
 <p>Three models matter: the hosted store, the record the service writes today (GPR v1), and the record it is to write (OAPR v1).</p>
 <p><strong>As built: the hosted store, with the second-anchor tables</strong></p>
-<pre><code class="language-mermaid">erDiagram
+<pre class="mermaid">erDiagram
     INSTITUTIONS ||--o{ INSTITUTION_DOMAINS : &quot;has&quot;
     INSTITUTIONS ||--o{ INSTITUTION_DID : &quot;has identity versions&quot;
     INSTITUTION_DID ||--o{ DID_LOG_ENTRIES : &quot;hash-chained log&quot;
@@ -898,7 +898,7 @@
         string queue &quot;import sign ots-upgrade tsa-anchor&quot;
         string state
     }
-</code></pre>
+</pre>
 <p><em>Figure 3. The hosted store. <code>gprs.data</code> holds each record as JSON and is the source of truth. The four anchor tables and <code>gprs.anchored_value</code> come from the ADR-030 technical design and exist only on the RFC 3161 branch. Tables for users, credentials and download tokens exist but are not drawn.</em></p>
 <ul>
 <li><strong>Why the token is stored per batch, not per record.</strong> One RFC 3161 token covers a whole batch root. Embedding it with its chain and revocation data in every record would cost 3.3 to 4.6 GB at the 552,897 records already signed in one test institution. The design stores evidence once in <code>evidence_blobs</code> and joins it to records by <code>anchored_value</code>. Records and anchor-set files carry the evidence when they are exported.</li>
@@ -937,7 +937,7 @@
 </table></div>
 <p><strong>The v1 context has drifted from the code.</strong> The live context at <code>/schema/v1</code> defines 25 terms, of which 10 match keys the code writes. Expanding a real v1 record as linked data keeps 6 of its 76 values (context drift report). Verification is unaffected, because nothing that is checked passes through JSON-LD. The proposed repair replaces the context at <code>/schema/v1</code> with an accurate, frozen one. That changes no signed byte.</p>
 <p><strong>Target: OAPR v1</strong></p>
-<pre><code class="language-mermaid">erDiagram
+<pre class="mermaid">erDiagram
     PROOF_RECORD ||--|| FILE : &quot;subject&quot;
     PROOF_RECORD ||--|| ATTESTATION_PROOF : &quot;proof&quot;
     PROOF_RECORD ||--o| ANCHORING : &quot;anchoring, outside both forms&quot;
@@ -1049,7 +1049,7 @@
         string anchored_value
         string batch_id
     }
-</code></pre>
+</pre>
 <p><em>Figure 4. Entities of OAPR v1 as revised in December 2026. Attribute lists are abridged to the fields that carry the design.</em></p>
 <p>What OAPR v1 changes from GPR v1:</p>
 <div class="table-wrap"><table>
@@ -1397,7 +1397,7 @@
 <h2 id="5.-deployment%2Fphysical-viewpoint-(iso-42010)" tabindex="-1">5. Deployment/Physical Viewpoint (ISO 42010)</h2>
 <p><em>Addresses: How the logical components are mapped onto physical hardware, cloud instances, or container networks.</em></p>
 <h3 id="5.1-infrastructure-architecture" tabindex="-1">5.1 Infrastructure Architecture</h3>
-<pre><code class="language-mermaid">graph TB
+<pre class="mermaid">graph TB
     subgraph InstNet[&quot;Institution network&quot;]
         Workstation[&quot;Archivist workstation&lt;br/&gt;gami-hash, browser, gami-local&quot;]
         Storage[(&quot;Archive storage&lt;br/&gt;originals stay here&quot;)]
@@ -1466,7 +1466,7 @@
     classDef risk fill:#F2EFE6,stroke:#D7261E,stroke-width:3px,color:#111111
     class TSAs,TL progress
     class K3s risk
-</code></pre>
+</pre>
 <p><em>Figure 5. Deployment. Production runs as a Docker Compose stack behind Caddy on one server, deployed by a manual GitHub workflow. A k3s and ArgoCD path also exists and was promoted to production on the same day; the red outline marks that unresolved conflict. Dashed elements are in progress. No IP addresses are given; gami-infra keeps them out of its public repository.</em></p>
 <div class="table-wrap"><table>
 <thead>
@@ -1527,7 +1527,7 @@
 <p><em>Addresses: Threat vectors, authentication boundaries, and data protection mechanisms.</em></p>
 <h3 id="6.1-authentication-flow" tabindex="-1">6.1 Authentication Flow</h3>
 <p>Two things are authenticated and they are kept apart: the person signing in, and the institution signing a batch. A stolen session cannot produce an institutional signature, because signing needs the hardware key, its PIN and a touch.</p>
-<pre><code class="language-mermaid">sequenceDiagram
+<pre class="mermaid">sequenceDiagram
     autonumber
     actor Officer as Signing officer
     participant Key as Hardware key
@@ -1566,12 +1566,12 @@
     App-&gt;&gt;DB: Enqueue anchoring for the batch
     App--&gt;&gt;Browser: Batch signed
     end
-</code></pre>
+</pre>
 <p><em>Figure 6. Sign-in and batch signing. The Merkle root of the batch is the WebAuthn challenge, so one touch covers every record in the batch. Anchoring is queued, not done in the request.</em></p>
 <p><img src="assets/fig-06a-two-authentications.svg" alt="Figure 6a: A person signing in to get a session, and a hardware key producing a signature, kept apart by a dashed line"></p>
 <p><em>Figure 6a. The two authentications of Figure 6, reduced to their credentials and results.</em></p>
 <p>Verification needs no authentication. With two anchors, it runs one check per anchor and reports each on its own line.</p>
-<pre><code class="language-mermaid">sequenceDiagram
+<pre class="mermaid">sequenceDiagram
     autonumber
     actor Reader as Reader
     participant RB as Reader browser
@@ -1610,7 +1610,7 @@
     end
 
     Note over Reader,TL: Direct mode. gami-verify runs the same checks with no Authentic Memory service.&lt;br/&gt;For a v1 record it reads the second anchor from an anchor-set file.
-</code></pre>
+</pre>
 <p><em>Figure 7. Verification with two anchors. Checks 6a and 6b are independent; one failing does not hide the other, and their times are never merged.</em></p>
 <p><img src="assets/fig-07a-six-checks.svg" alt="Figure 7a: Six numbered checks in a row, coloured by what each needs"></p>
 <p><em>Figure 7a. The checks of Figure 7 and what each one needs (drawn for one anchor; check 6 now runs once per anchor).</em></p>
@@ -1707,7 +1707,7 @@
 <h2 id="7.-performance-%26-concurrency-viewpoint-(iso-42010)" tabindex="-1">7. Performance &amp; Concurrency Viewpoint (ISO 42010)</h2>
 <p><em>Addresses: Scalability, error handling, rate limiting, and system observation mechanisms.</em></p>
 <p>A record has two kinds of state: where it is in the build (unsigned, signed), and how far each anchor has got. The dual-anchor profile combines them into <strong>issued</strong> and <strong>complete</strong>.</p>
-<pre><code class="language-mermaid">stateDiagram-v2
+<pre class="mermaid">stateDiagram-v2
     [*] --&gt; Unsigned: import job builds record
     Unsigned --&gt; Signed: batch-sign, one key touch per batch
     Signed --&gt; Anchoring: worker sends batch root to each anchor
@@ -1736,11 +1736,11 @@
         one complete anchor that does not rely on Bitcoin.
         Only anchoring may change from here.
     end note
-</code></pre>
+</pre>
 <p><em>Figure 8. Record and anchor states under OAPR v1. As built today, a record moves Unsigned, Signed, Stamped (OTS pending), Upgraded (OTS complete); the token leg, the issued state and the states below Complete are in progress or proposed.</em></p>
 <p><img src="assets/fig-08a-record-states.svg" alt="Figure 8a: Four built record states in a row, leading to four dashed states that are not built"></p>
 <p><em>Figure 8a. The states as built in v1, with the time each step takes.</em></p>
-<pre><code class="language-mermaid">sequenceDiagram
+<pre class="mermaid">sequenceDiagram
     autonumber
     participant API as gami-app web
     participant Q as pg-boss
@@ -1785,7 +1785,7 @@
         end
     end
     W-&gt;&gt;DB: Batch issued when token complete, complete when both are
-</code></pre>
+</pre>
 <p><em>Figure 9. Anchoring with two legs. The two legs run independently: a failing authority does not hold up Bitcoin, and a slow block does not hold up the token. <code>anchorRoot()</code> replaces <code>stampHash()</code> at its three call sites on the RFC 3161 branch.</em></p>
 <h3 id="7.1-scalability-constraints" tabindex="-1">7.1 Scalability Constraints</h3>
 <ul>
@@ -2247,5 +2247,7 @@
 <script defer src="../assets/lunr.min.js"></script>
 <script defer src="../assets/search-index.js"></script>
 <script defer src="../assets/app.js"></script>
+<script defer src="../assets/mermaid.min.js"></script>
+<script defer src="../assets/diagrams.js"></script>
 </body>
 </html>
