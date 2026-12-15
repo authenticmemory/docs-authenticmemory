@@ -1,17 +1,9 @@
----
-type: Architecture Description
-title: Authentic Memory stack — System Architecture Document, version 2.1
-description: ISO/IEC/IEEE 42010 architecture description of the whole Authentic Memory (GAMI) stack, updated for the Open Archival Proof Record (OAPR) v1 and the second time anchor.
-standard: ISO/IEC/IEEE 42010
----
-
 # Architectural design
 
 ## About
 Authentic Memory is a software-intensive system interacting with a variety of user types to deliver specific functions.
 
 This document provides several viewpoints from which to understand how the system is designed.
-
 
 # System Architecture Document
 
