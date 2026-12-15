@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSON Schema and JSON-LD for the Open Archival Proof Record · Authentic Memory Docs</title>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('theme');if(localStorage.getItem('nav-collapsed')==='1')d.classList.add('nav-collapsed')}catch(e){}if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t)})()</script>
+</head>
+<body data-root="../../">
+<header class="topbar">
+  <button type="button" id="sidebar-toggle" class="icon-btn" aria-label="Toggle navigation" aria-controls="sidebar">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="https://authenticmemory.org">
+    <img class="logo-light" src="../../assets/AuthenticMemory_Logo.svg" alt="Authentic Memory">
+    <img class="logo-dark" src="../../assets/AuthenticMemory_Logo_white.svg" alt="Authentic Memory">
+  </a>
+  <div class="search" role="search">
+    <input id="search-input" type="search" placeholder="Search…" autocomplete="off" spellcheck="false" aria-label="Search the manual">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch between light and dark mode" title="Light / dark mode">
+    <svg class="icon-moon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    <svg class="icon-sun" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="3.4"/><path d="M10 2.5v1.8M10 15.7v1.8M2.5 10h1.8M15.7 10h1.8M4.7 4.7l1.3 1.3M14 14l1.3 1.3M4.7 15.3 6 14M14 6l1.3-1.3"/></g></svg>
+  </button>
+  <a class="icon-btn" href="https://github.com/authenticmemory" aria-label="Authentic Memory on GitHub" title="GitHub">
+    <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+  </a>
+</header>
+<div id="backdrop" class="backdrop"></div>
+<nav id="sidebar" class="sidebar" aria-label="Table of contents">
+<a class="nav-home" href="../../index.html">Introduction</a>
+<ul class="nav-list"><li data-nav-id="decisions"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Architectural decisions"></button><a href="../index.html">Architectural decisions</a></div><ul hidden><li data-nav-id="decisions/anchoring"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Timestamp anchoring"></button><a href="../anchoring/index.html">Timestamp anchoring</a></div><ul hidden><li><div class="nav-row"><a href="../anchoring/ADR-010-bitcoin-blockchain-time-anchor.html">Bitcoin blockchain time anchor</a></div></li><li><div class="nav-row"><a href="../anchoring/ADR-020-opentimestamps-time-anchor.html">Opentimestamps time anchor</a></div></li><li><div class="nav-row"><a href="../anchoring/ADR-030-eidas-rfc-3161-time-anchor.html">eIDAS RFC 3161 time anchor</a></div></li></ul></li><li data-nav-id="decisions/cryptography"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Cryptography"></button><a href="../cryptography/index.html">Cryptography</a></div><ul hidden><li><div class="nav-row"><a href="../cryptography/ADR-100-sha256-file-fingerprint.html">SHA-256 file fingerprint</a></div></li><li><div class="nav-row"><a href="../cryptography/ADR-110-ed25519-institutional-signatures.html">Ed25519 institutional signatures</a></div></li><li><div class="nav-row"><a href="../cryptography/ADR-120-hardware-key-webauthn-signing.html">WebAuthn signing</a></div></li><li><div class="nav-row"><a href="../cryptography/ADR-130-did-web-institutional-identity.html">did:webvh institutional identity</a></div></li></ul></li><li data-nav-id="decisions/proof-record"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Proof record"></button><a href="../proof-record/index.html">Proof record</a></div><ul hidden><li><div class="nav-row"><a href="../proof-record/OAPR-v1-.html">Open Proof Record v2: working draft 2.0.2</a></div></li></ul></li><li data-nav-id="decisions/tech-stack"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Tech stack"></button><a href="index.html">Tech stack</a></div><ul hidden><li><div class="nav-row"><a href="ADR-300-nextjs-single-web-application.html">One Next.js application for portal and verifier</a></div></li><li><div class="nav-row"><a href="ADR-310-app-native-passwordless-authentication.html">App-native passwordless authentication</a></div></li><li><div class="nav-row"><a href="ADR-315-postgresql-drizzle-system-of-record.html">PostgreSQL with Drizzle as the system of record</a></div></li><li><div class="nav-row"><a href="ADR-320-worker-process-pg-boss-queue.html">Separate worker process with a pg-boss queue</a></div></li><li><div class="nav-row"><a href="ADR-325-object-storage-presigned-bulk-upload.html">Presigned uploads to object storage for bulk imports</a></div></li><li><div class="nav-row"><a href="ADR-335-smtp-outbound-email.html">Outbound email over SMTP</a></div></li><li><div class="nav-row"><a href="ADR-340-hetzner-european-hosting.html">Hetzner hosting in Germany</a></div></li><li><div class="nav-row"><a href="ADR-350-cloudflare-galileo-edge.html">Cloudflare edge under Project Galileo</a></div></li><li><div class="nav-row"><a href="ADR-365-go-offline-hashing-engine.html">Go engine for the offline hashing tool</a></div></li><li><div class="nav-row"><a href="ADR-380-independent-typescript-cli-verifier.html">Independent TypeScript command-line verifier</a></div></li><li><div class="nav-row"><a href="ADR-395-public-website-and-docs-static-sites.html">Public website and documentation as static sites</a></div></li><li><div class="nav-row"><a href="ADR-399-json-schema-linked-data.html" aria-current="page">JSON Schema and JSON-LD for the Open Archival Proof Record</a></div></li></ul></li></ul></li><li><div class="nav-row"><a href="../../architecture/index.html">Architectural design</a></div></li><li data-nav-id="requirements"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Software requirements"></button><a href="../../requirements/index.html">Software requirements</a></div><ul hidden><li><div class="nav-row"><a href="../../requirements/functional/index.html">Functional requirements</a></div></li><li><div class="nav-row"><a href="../../requirements/user/index.html">User requirements</a></div></li><li><div class="nav-row"><a href="../../requirements/data/index.html">Data requirements</a></div></li><li><div class="nav-row"><a href="../../requirements/security/index.html">Security requirements</a></div></li><li><div class="nav-row"><a href="../../requirements/performance/index.html">Performance requirements</a></div></li><li><div class="nav-row"><a href="../../requirements/scalability/index.html">Scalability requirements</a></div></li></ul></li><li data-nav-id="software"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Software components"></button><a href="../../software/index.html">Software components</a></div><ul hidden><li><div class="nav-row"><a href="../../software/gami-hash/index.html">gami-hash</a></div></li><li><div class="nav-row"><a href="../../software/gami-app/index.html">gami-app</a></div></li><li><div class="nav-row"><a href="../../software/gami-verify/index.html">gami-verify</a></div></li></ul></li><li data-nav-id="references"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle References"></button><button type="button" class="nav-label" data-nav-toggle>References</button></div><ul hidden><li><div class="nav-row"><a href="../../references/theory/index.html">Theory and research</a></div></li><li><div class="nav-row"><a href="../../references/standards/index.html">Standards</a></div></li><li><div class="nav-row"><a href="../../references/citations/index.html">Citations</a></div></li></ul></li></ul>
+</nav>
+<script>try{JSON.parse(sessionStorage.getItem('nav-open')||'[]').forEach(function(id){var li=document.querySelector('#sidebar li[data-nav-id="'+id+'"]');if(li){li.querySelector('.nav-toggle').setAttribute('aria-expanded','true');li.querySelector('ul').hidden=false}})}catch(e){}</script>
+<main class="content">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Introduction</a></li><li><a href="../index.html">Architectural decisions</a></li><li><a href="index.html">Tech stack</a></li><li aria-current="page">JSON Schema and JSON-LD for the Open Archival Proof Record</li></ol></nav>
+<article>
+<h1 id="json-schema-and-json-ld-for-the-open-archival-proof-record" tabindex="-1">JSON Schema and JSON-LD for the Open Archival Proof Record</h1>
+<p>Architectural Decision Record (ADR) <strong>399</strong></p>
+<h2 id="description" tabindex="-1">Description</h2>
+<p>Define the shape of the Open Archival Proof Record (OAPR) with a JSON Schema (2020-12) and its meaning with a JSON-LD 1.1 context. Sign and verify the record as plain short-key JSON, so that neither standard is ever on the verification path.</p>
+<h2 id="status" tabindex="-1">Status</h2>
+<p>Proposed</p>
+<p class="page-meta"><span>Version 0.1</span><span><a href="https://github.com/authenticmemory/docs-authenticmemory/commits/main/content/01-decisions/300-tech-stack/ADR-399-json-schema-linked-data.md" title="Change history of this page on GitHub">Last modified <time datetime="2026-12-14">2026-12-14</time></a></span></p>
+<h2 id="context-%2F-requirement-reference" tabindex="-1">Context / Requirement Reference</h2>
+<p>OAPR v1 replaces GPR v1, the record the service writes today (<a href="../../architecture/index.html">architecture, section 4</a>). Its working draft is the <a href="../proof-record/OAPR-v1-.html">Open Proof Record 2.0.2 draft</a> of 26 November 2026. The draft comes with a <a href="../proof-record/OAPR-v1-context.jsonld">JSON-LD context</a>, a <a href="../proof-record/OAPR-v1-schema.json">JSON Schema</a>, an <a href="../proof-record/OAPR-v1-example.json">example record</a> and a <a href="../proof-record/OAPR-v1-withdrawal-example.json">withdrawal notice</a>. It already uses both standards and already signs the short-key form (draft, section 7). What it lacks is a recorded decision, and evidence of how far each standard can be relied on.</p>
+<p>Two groups of readers need two different things from the record:</p>
+<ul>
+<li><strong>Independent verifiers and auditors</strong> need a frozen specification and a published JSON Schema so they can reproduce every check with open tools.</li>
+<li><strong>Linked-data consumers</strong> (catalogues, aggregators, PREMIS and PROV tools) need a context that resolves and is accurate, so a record expands to the same facts its JSON states.</li>
+</ul>
+<p>Neither is met today:</p>
+<ul>
+<li><strong>GPR v1’s context has drifted from the code.</strong> The live context at <code>/schema/v1</code> defines 25 terms, and only 10 match keys the code writes. Expanding a real v1 record as linked data keeps 6 of its 76 values.</li>
+<li><strong>The OAPR JSON Schema has fallen behind the format.</strong> On 26 November the 2.0.2 schema accepted the draft’s example, its withdrawal notice and a live v1 record, and rejected nine malformed variants. It chooses its branch from <code>type</code> and <code>schema</code> values that the December samples no longer carry, so it now rejects all six of them. A block in the December sample headed “OAPR JSON Schema” is in fact a JSON-LD context, and used as a schema it accepts anything, including <code>{}</code>.</li>
+<li><strong>The portal signs whatever its record builder produces.</strong> Nothing validates a record before signing.</li>
+</ul>
+<p>The JSON-LD and JSON Schema compliance analysis of 9 December 2026 tested both standards against ten deliberately damaged copies of a sample record. JSON-LD processing caught 1 of the 10. A trial JSON Schema caught 9.</p>
+<h2 id="decision" tabindex="-1">Decision</h2>
+<ul>
+<li>
+<p><strong>Two standards, two jobs.</strong> JSON Schema 2020-12 states what a valid record looks like: required and allowed keys, types, codes and value patterns. A JSON-LD 1.1 context states what each key means, by mapping it to a property in a shared vocabulary. Neither stands in for the other.</p>
+</li>
+<li>
+<p><strong>The short-key form is the record.</strong> It is the form that is written, canonicalised with JCS (RFC 8785), signed, anchored and verified. The namespaced form that the context produces is a derived view and is never signed. Verification never depends on JSON-LD processing.</p>
+</li>
+<li>
+<p><strong>The JSON Schema is normative for the short-key form:</strong></p>
+<ul>
+<li>one schema with a branch per document type: v1 record, OAPR v1 record, anchor set and withdrawal notice, as in the 2.0.2 schema, with the branch chosen from values the current records carry;</li>
+<li>every object closed (<code>additionalProperties: false</code>, or <code>unevaluatedProperties: false</code> where rules are combined), so a misspelt key is an error;</li>
+<li>a key that may repeat is always an array, even with one item;</li>
+<li>dates, hex digests, DIDs and base64 checked with <code>pattern</code>, not <code>format</code>, which validators do not enforce by default;</li>
+<li>sizes written as text, so that JCS sees no number formatting differences.</li>
+</ul>
+</li>
+<li>
+<p><strong>The JSON-LD context follows these rules:</strong></p>
+<ul>
+<li>it declares <code>&quot;@version&quot;: 1.1</code>, and its terms are scoped and <code>@protected</code>, so one record cannot redefine another’s keys. The 2.0.2 context already does this; every context generated from it must too;</li>
+<li>vocabularies are reused before any new term is coined, and each is used within its published definitions, as the draft’s vocabulary review (draft, section 3) checked. PROV-O covers entity, activity and agent. PREMIS 3 with the Library of Congress vocabularies covers file, event, fixity, identifier and format. DCMI, EBU Core, SKOS, FOAF and schema.org cover the rest, and the W3C Security vocabulary covers the proof;</li>
+<li>the record’s own namespace adds only record, proof, commitment and anchor terms. The draft names it <code>opr:</code> at <code>https://authenticmemory.org/ns/opr#</code>; the December samples use <code>oapr:</code>. The spelling follows the record’s name, which is still open (draft, section 7);</li>
+<li><code>@list</code> is used where order matters (Merkle paths, certificate chains) and <code>@set</code> elsewhere. <code>@json</code> keeps quoted source metadata byte-exact.</li>
+</ul>
+</li>
+<li>
+<p><strong>Published once, then frozen.</strong> The schema and the context each get a stable, versioned address under <code>authenticmemory.org</code>. That address must resolve before the first OAPR record is signed. A published version never changes, and its SHA-256 is recorded beside it. The record’s version is carried by its context address.</p>
+</li>
+<li>
+<p><strong>Bundled, never fetched.</strong> Every validator and verifier ships its own copy of the schema and the context, pinned by digest. An unknown context address means “format not recognised”. It is neither a failure nor a reason to fetch.</p>
+</li>
+<li>
+<p><strong>Four validation stages in one shared package,</strong> <code>@authenticmemory/oapr-validate</code>, written in TypeScript with Ajv (2020-12) and <code>jsonld</code>:</p>
+<ol>
+<li>JSON: the record parses, is UTF-8 and has no duplicate keys;</li>
+<li>JSON Schema: shape;</li>
+<li>consistency: values that must agree with each other, which JSON Schema cannot compare, such as <code>file_hash</code> and its SHA-256 fixity entry;</li>
+<li>JSON-LD: the record expands against the bundled context with no key dropped and every name known to the vocabulary.</li>
+</ol>
+<p>Every rule has a stable number (<code>OAPR-S-nnn</code> for schema rules, <code>OAPR-C-nnn</code> for consistency rules) and one passing and one failing test vector.</p>
+</li>
+<li>
+<p><strong>Where each stage runs:</strong></p>
+<ul>
+<li>stages 1 to 3 block signing: a batch that holds a record that fails is not offered to the hardware key;</li>
+<li>at verification the same stages are advisory: a finding is shown as a warning and never changes the signature or timestamp result;</li>
+<li>stage 4 runs in CI and in <code>gami-verify inspect</code>, outside the signing and verification paths.</li>
+</ul>
+</li>
+</ul>
+<h2 id="rationale" tabindex="-1">Rationale</h2>
+<ul>
+<li><strong>Each standard catches what the other cannot.</strong> JSON Schema knows nothing about meaning, and JSON-LD checks nothing about shape. In the namespaced form, a misspelt name such as <code>oapr:fileHsh</code> does not fail: it becomes a new property that looks valid. Only a closed schema rejects it.</li>
+<li><strong>The signed bytes are JSON, not a graph.</strong> Many different JSON files expand to the same statements. A record that puts one identifier in an array, or a size as a number, means the same thing as linked data but has different signed bytes. The schema governs the bytes, so it must be the rule that writers follow.</li>
+<li><strong>Verification stays small and durable.</strong> A JSON-LD processor is a large dependency, and a context fetched over the network could fail or change. Keeping both out of verification means a record stays checkable when the context address is gone. That fits the independent verifier’s threat model (ADR-380).</li>
+<li><strong>Shared vocabularies make records useful beyond Authentic Memory.</strong> Archives already describe files, events and fixity in PREMIS and provenance in PROV-O. A record that expands to those terms can be merged with an archive’s own catalogue without a custom crosswalk.</li>
+<li><strong>One package means one answer.</strong> The portal and the CLI verifier already each have their own canonicaliser with no shared test vectors. Validation would be a second instance of that risk, so it is written once.</li>
+<li><strong>Errors reach the writer early.</strong> A format error is the writer’s problem. It is shown at import and before signing, in the words of the writer’s own data. A reader who only wants to know whether a file is authentic never sees a schema error presented as a broken seal.</li>
+</ul>
+<h2 id="assumptions" tabindex="-1">Assumptions</h2>
+<ul>
+<li>Ajv and <code>jsonld</code> remain maintained, or can be replaced by another conforming 2020-12 validator and JSON-LD 1.1 processor without changing the rules.</li>
+<li>The vocabularies the context maps to (PROV-O, PREMIS 3, DCMI, EBU Core, SKOS, schema.org, W3C Security) keep their IRIs stable.</li>
+<li>Records already issued as GPR v1 are not re-signed. Repairing the v1 context at <code>/schema/v1</code> changes no signed byte, and that repair is a separate decision.</li>
+</ul>
+<h2 id="alternatives-considered" tabindex="-1">Alternatives Considered</h2>
+<ul>
+<li><strong>JSON-LD only, with no JSON Schema.</strong> Rejected: in testing it caught 1 of 10 damaged records, and it cannot express a required key, a pattern or a length.</li>
+<li><strong>JSON Schema only, with no context.</strong> Rejected: it leaves linked-data consumers with nothing to expand, which is the GPR v1 problem made permanent.</li>
+<li><strong>Signing the linked-data form,</strong> with RDF canonicalisation as in W3C Data Integrity proofs. Rejected: verification would then depend on a JSON-LD processor and on reaching or bundling every context. The 2.0.2 draft already states that verification must not depend on JSON-LD processing. The institution’s WebAuthn signature is also not a Data Integrity proof, so the draft types it <code>opr:AttestationProof</code>, a subclass of <code>sec:Proof</code> (draft, section 5). A registered cryptosuite for it, or a standard <code>eddsa-jcs-2022</code> signature beside it, remains a later question.</li>
+<li><strong>Fetching the context and schema at check time.</strong> Rejected: the draft context address returned 404 on 9 December 2026, and a fetched document could change after a record was signed.</li>
+<li><strong>Graph validation with SHACL or ShEx</strong> in place of JSON Schema. Not recorded as evaluated. It checks the statements and not the signed bytes, so it would miss the same shape errors that JSON-LD misses.</li>
+<li><strong>XML with PREMIS XML and an XSD schema.</strong> Not recorded as evaluated. The record, its canonical form and its tooling are JSON throughout.</li>
+</ul>
+
+</article>
+<nav class="pager" aria-label="Previous and next page"><a class="prev" href="ADR-395-public-website-and-docs-static-sites.html"><span>Previous</span>Public website and documentation as static sites</a><a class="next" href="../../architecture/index.html"><span>Next</span>Architectural design</a></nav>
+</main>
+<script defer src="../../assets/lunr.min.js"></script>
+<script defer src="../../assets/search-index.js"></script>
+<script defer src="../../assets/app.js"></script>
+</body>
+</html>

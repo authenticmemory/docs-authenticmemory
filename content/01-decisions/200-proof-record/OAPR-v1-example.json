@@ -1,0 +1,634 @@
+{
+  "@context": "https://authenticmemory.org/schema/v2",
+  "type": "gami-proof",
+  "schema": "v2",
+  "id": "urn:uuid:5b0c7f1e-2a43-4c9e-9d5f-7a61c0e4b212",
+  "custodian": "did:web:archive.example.org",
+  "subject": {
+    "file_hash": "sha256:76f28dd67bf455f8a9abd0984ca7c8cdb691112f1aac0026e60c01e6e2e63553",
+    "filename": "EMA-1945-0412_0007.tif",
+    "metadata": {
+      "relative_path": "objects/1945-0412/EMA-1945-0412_0007.tif",
+      "mtime_utc": "2014-05-12T09:31:07Z",
+      "manifest_row": "7"
+    },
+    "size_bytes": "48211904",
+    "format": "image/tiff",
+    "format_detail": {
+      "type": "FileFormat",
+      "label": "Tagged Image File Format",
+      "version": "6",
+      "registry": "http://www.nationalarchives.gov.uk/PRONOM/fmt/353"
+    },
+    "fixity": [
+      {
+        "checksum_type": "sha256",
+        "value": "76f28dd67bf455f8a9abd0984ca7c8cdb691112f1aac0026e60c01e6e2e63553",
+        "computed_by": {
+          "type": "SoftwareAgent",
+          "identifier": {
+            "scheme": "software",
+            "value": "gami-hash/1.3.0",
+            "origin": "generated"
+          },
+          "name": "gami-hash",
+          "version": "1.3.0"
+        }
+      },
+      {
+        "checksum_type": "sha3-256",
+        "value": "944057efbd4e881546b080b7226f056282d0774afe2c99853d9d6e043f522e00",
+        "computed_by": {
+          "type": "SoftwareAgent",
+          "identifier": {
+            "scheme": "software",
+            "value": "gami-hash/1.3.0",
+            "origin": "generated"
+          },
+          "name": "gami-hash",
+          "version": "1.3.0"
+        }
+      }
+    ],
+    "identifiers": [
+      {
+        "scheme": "archivematica-file-uuid",
+        "value": "f3b1c2d4-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+        "origin": "source"
+      },
+      {
+        "scheme": "reference-code",
+        "value": "EMA/1945-0412/7",
+        "origin": "source"
+      },
+      {
+        "scheme": "ark",
+        "value": "ark:/99999/fk4x07q2z",
+        "origin": "source"
+      }
+    ],
+    "custody": {
+      "collection": {
+        "type": "Collection",
+        "identifiers": [
+          {
+            "scheme": "reference-code",
+            "value": "EMA/1945-0412"
+          },
+          {
+            "scheme": "atom-slug",
+            "value": "registry-office-files-1942-1945"
+          }
+        ],
+        "title": "Registry office files, 1942-1945",
+        "level": "series"
+      },
+      "export": {
+        "source_system": {
+          "type": "SoftwareAgent",
+          "identifier": {
+            "scheme": "software",
+            "value": "Archivematica/1.17",
+            "origin": "generated"
+          },
+          "name": "Archivematica",
+          "version": "1.17",
+          "url": "https://preservation.archive.example.org"
+        },
+        "record_id": "AIP 2a1c9e04-77b0-4f6c-9d1e-5c0a8b7d6e3f",
+        "path": "METS.2a1c9e04-77b0-4f6c-9d1e-5c0a8b7d6e3f.xml",
+        "exported_at": "2026-11-25T08:00:00Z",
+        "export_checksum": {
+          "checksum_type": "sha256",
+          "value": "4cb5506b97404b2bb879d6138f8ed8a927a79fae622165c4d0dc901462845860"
+        }
+      },
+      "events": [
+        {
+          "id": "urn:uuid:7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "type": "accession",
+          "identifier": {
+            "scheme": "UUID",
+            "value": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+            "origin": "generated"
+          },
+          "ended_on": "2014-05-20",
+          "detail": "Transferred by the municipal archive; accession register entry 2014-031.",
+          "outcome": "success",
+          "source_system": {
+            "type": "SoftwareAgent",
+            "identifier": {
+              "scheme": "software",
+              "value": "AtoM/2.0",
+              "origin": "generated"
+            },
+            "name": "AtoM",
+            "version": "2.0"
+          },
+          "source_record": {
+            "record_id": "2014-031",
+            "location": "https://archive.example.org/accession/2014-031"
+          }
+        },
+        {
+          "id": "urn:uuid:5e0b7f3c-2a19-4d8e-b6c4-1f2a3b4c5d6e",
+          "type": "ingestion",
+          "identifier": {
+            "scheme": "UUID",
+            "value": "5e0b7f3c-2a19-4d8e-b6c4-1f2a3b4c5d6e",
+            "origin": "source"
+          },
+          "ended_at": "2014-05-20T14:10:12Z",
+          "outcome": "success",
+          "source_system": {
+            "type": "SoftwareAgent",
+            "identifier": {
+              "scheme": "software",
+              "value": "Archivematica/1.2",
+              "origin": "generated"
+            },
+            "name": "Archivematica",
+            "version": "1.2"
+          }
+        },
+        {
+          "id": "urn:uuid:3d6f4e2a-9b1c-4f7e-8a2d-5c0b9e1f7a63",
+          "type": "message_digest_calculation",
+          "identifier": {
+            "scheme": "UUID",
+            "value": "3d6f4e2a-9b1c-4f7e-8a2d-5c0b9e1f7a63",
+            "origin": "source"
+          },
+          "ended_at": "2014-05-20T14:11:00Z",
+          "outcome": "success",
+          "checksum": {
+            "checksum_type": "md5",
+            "value": "9be177234c106d08a5c14b6776950d0e"
+          },
+          "source_system": {
+            "type": "SoftwareAgent",
+            "identifier": {
+              "scheme": "software",
+              "value": "Archivematica/1.2",
+              "origin": "generated"
+            },
+            "name": "Archivematica",
+            "version": "1.2"
+          },
+          "executed_by": {
+            "type": "SoftwareAgent",
+            "identifier": {
+              "scheme": "software",
+              "value": "md5deep/4.3",
+              "origin": "generated"
+            },
+            "name": "md5deep",
+            "version": "4.3"
+          }
+        },
+        {
+          "id": "urn:uuid:9a2c4e6f-8b0d-4a1c-9e3f-5b7d9f1a3c5e",
+          "type": "message_digest_calculation",
+          "identifier": {
+            "scheme": "UUID",
+            "value": "9a2c4e6f-8b0d-4a1c-9e3f-5b7d9f1a3c5e",
+            "origin": "source"
+          },
+          "ended_at": "2021-09-03T02:14:00Z",
+          "outcome": "success",
+          "outcome_note": "SHA-256 added beside the MD5 value during storage migration.",
+          "checksum": {
+            "checksum_type": "sha256",
+            "value": "76f28dd67bf455f8a9abd0984ca7c8cdb691112f1aac0026e60c01e6e2e63553"
+          },
+          "source_system": {
+            "type": "SoftwareAgent",
+            "identifier": {
+              "scheme": "software",
+              "value": "Archivematica/1.12",
+              "origin": "generated"
+            },
+            "name": "Archivematica",
+            "version": "1.12"
+          },
+          "executed_by": {
+            "type": "SoftwareAgent",
+            "identifier": {
+              "scheme": "software",
+              "value": "Python hashlib/3.6",
+              "origin": "generated"
+            },
+            "name": "Python hashlib",
+            "version": "3.6"
+          }
+        },
+        {
+          "id": "urn:uuid:c1d2e3f4-a5b6-4c7d-8e9f-0a1b2c3d4e5f",
+          "type": "fixity_check",
+          "identifier": {
+            "scheme": "UUID",
+            "value": "c1d2e3f4-a5b6-4c7d-8e9f-0a1b2c3d4e5f",
+            "origin": "source"
+          },
+          "ended_at": "2021-09-03T02:15:00Z",
+          "outcome": "success",
+          "checksum": {
+            "checksum_type": "md5",
+            "value": "9be177234c106d08a5c14b6776950d0e"
+          },
+          "source_system": {
+            "type": "SoftwareAgent",
+            "identifier": {
+              "scheme": "software",
+              "value": "Archivematica Storage Service/0.18",
+              "origin": "generated"
+            },
+            "name": "Archivematica Storage Service",
+            "version": "0.18"
+          },
+          "executed_by": {
+            "type": "SoftwareAgent",
+            "identifier": {
+              "scheme": "software",
+              "value": "fixity/0.4",
+              "origin": "generated"
+            },
+            "name": "fixity",
+            "version": "0.4"
+          },
+          "source_record": {
+            "record_id": "fixity-2021-09-03/8841",
+            "location": "https://archive.example.org/logs/fixity-2021-09.csv",
+            "export_checksum": {
+              "checksum_type": "sha256",
+              "value": "8424fe30be44199c5a57c5161a4b7c4cd202290015f53aa7d1002ce00993288c"
+            }
+          }
+        },
+        {
+          "id": "urn:uuid:d4c3b2a1-f6e5-4b8a-9c7d-6e5f4a3b2c1d",
+          "type": "fixity_check",
+          "identifier": {
+            "scheme": "UUID",
+            "value": "d4c3b2a1-f6e5-4b8a-9c7d-6e5f4a3b2c1d",
+            "origin": "source"
+          },
+          "ended_at": "2024-03-11T02:15:09Z",
+          "outcome": "success",
+          "checksum": {
+            "checksum_type": "sha256",
+            "value": "76f28dd67bf455f8a9abd0984ca7c8cdb691112f1aac0026e60c01e6e2e63553"
+          },
+          "source_system": {
+            "type": "SoftwareAgent",
+            "identifier": {
+              "scheme": "software",
+              "value": "Archivematica Storage Service/0.21",
+              "origin": "generated"
+            },
+            "name": "Archivematica Storage Service",
+            "version": "0.21"
+          },
+          "executed_by": {
+            "type": "SoftwareAgent",
+            "identifier": {
+              "scheme": "software",
+              "value": "fixity/0.7",
+              "origin": "generated"
+            },
+            "name": "fixity",
+            "version": "0.7"
+          }
+        },
+        {
+          "id": "urn:uuid:b81e5a90-4c2f-4d3b-9e6a-0f1d2c3b4a59",
+          "type": "fixity_check",
+          "identifier": {
+            "scheme": "UUID",
+            "value": "b81e5a90-4c2f-4d3b-9e6a-0f1d2c3b4a59",
+            "origin": "source"
+          },
+          "ended_at": "2026-11-24T02:15:31Z",
+          "outcome": "success",
+          "outcome_note": "Computed SHA-256 matches the stored value.",
+          "checksum": {
+            "checksum_type": "sha256",
+            "value": "76f28dd67bf455f8a9abd0984ca7c8cdb691112f1aac0026e60c01e6e2e63553"
+          },
+          "source_system": {
+            "type": "SoftwareAgent",
+            "identifier": {
+              "scheme": "software",
+              "value": "Archivematica Storage Service/0.23",
+              "origin": "generated"
+            },
+            "name": "Archivematica Storage Service",
+            "version": "0.23"
+          },
+          "executed_by": {
+            "type": "SoftwareAgent",
+            "identifier": {
+              "scheme": "software",
+              "value": "fixity/0.9",
+              "origin": "generated"
+            },
+            "name": "fixity",
+            "version": "0.9"
+          },
+          "source_record": {
+            "record_id": "fixity-2026-11-24/8841",
+            "location": "https://archive.example.org/logs/fixity-2026-11.csv",
+            "export_checksum": {
+              "checksum_type": "sha256",
+              "value": "a20baa2a971b88c6f28ec1f781171e2cf78d137b45c848d8adb17b9939985a71"
+            }
+          }
+        }
+      ]
+    },
+    "descriptions": [
+      {
+        "label": "Dublin Core description from the public catalogue",
+        "format": "application/ld+json",
+        "conforms_to": "http://purl.org/dc/terms/",
+        "export": {
+          "source_system": {
+            "type": "SoftwareAgent",
+            "identifier": {
+              "scheme": "software",
+              "value": "AtoM/2.8",
+              "origin": "generated"
+            },
+            "name": "AtoM",
+            "version": "2.8"
+          },
+          "record_id": "2014-031/7",
+          "location": "https://archive.example.org/item/2014-031-7",
+          "exported_at": "2026-11-25T08:02:11Z"
+        },
+        "content": {
+          "@context": {
+            "dcterms": "http://purl.org/dc/terms/"
+          },
+          "@id": "https://archive.example.org/item/2014-031-7",
+          "dcterms:title": "Prisoner registration card, front",
+          "dcterms:creator": "Camp registry office",
+          "dcterms:created": "1944-03",
+          "dcterms:description": "Registration card recording arrival and transfer.",
+          "dcterms:extent": "1 card, 2 images",
+          "dcterms:language": "de",
+          "dcterms:subject": [
+            "registration",
+            "transfer"
+          ],
+          "dcterms:rights": "No known copyright. Personal data: access on request.",
+          "dcterms:isPartOf": "https://archive.example.org/series/registry-office-files-1942-1945"
+        }
+      },
+      {
+        "label": "ISAD(G) fields as held in the archival management system",
+        "format": "application/json",
+        "conforms_to": "https://www.ica.org/standards/isad-g",
+        "export": {
+          "source_system": {
+            "type": "SoftwareAgent",
+            "identifier": {
+              "scheme": "software",
+              "value": "AtoM/2.8",
+              "origin": "generated"
+            },
+            "name": "AtoM",
+            "version": "2.8"
+          },
+          "record_id": "2014-031/7",
+          "exported_at": "2026-11-25T08:02:11Z"
+        },
+        "content": {
+          "3.1.1_reference_code": "EMA/1945-0412/7",
+          "3.1.4_level_of_description": "Item",
+          "3.2.1_name_of_creator": "Camp registry office",
+          "3.2.4_immediate_source_of_acquisition": "Transferred by the municipal archive, 2014.",
+          "3.4.1_conditions_governing_access": "Restricted: contains personal data of named individuals.",
+          "3.5.1_existence_and_location_of_originals": "Paper original held on site, box 12.",
+          "3.7.3_dates_of_description": [
+            "2014-06-02",
+            "2023-01-17"
+          ]
+        }
+      },
+      {
+        "label": "Restricted index of named persons (encrypted)",
+        "format": "application/json",
+        "content_commitment": {
+          "method": "hmac-sha256",
+          "canonicalization": "jcs",
+          "value": "7900acf3c58e6dcc8be24d0568408d984ed92f7edc72961851280c60b506ceaa"
+        },
+        "content_encrypted": {
+          "aad": "dXJuOnV1aWQ6NWIwYzdmMWUtMmE0My00YzllLTlkNWYtN2E2MWMwZTRiMjEy",
+          "ciphertext": "1In7axmbEw8vcnhmRkd6zbdLnifPH_U8CUH5H2FUyxkLWvSDMUHnszFFUPAolhQ2ZYUqLUSZg-aaJsQXZX-0hJJe-fAuo2MqsA7AdG3KQEFjym1oWzL7oOQ6FWlj6gmrEw-77reSCEu2zWm7l_3CHfG60GiZPJ8JKCVJyjlJWyveKemIl_kasd7a0DE_4tftXqgAeTNjXJuvupNpMAX9DjoEhMgg93g5BVH1YbCpshQWZdOsZvaMwqh0HFvVQlOcoWp2iVguJHVLP8irHUvXSJlNZi8",
+          "iv": "U3DzFlun_umUaxtj",
+          "protected": "eyJlbmMiOiAiQTI1NkdDTSIsICJ0eXAiOiAib3ByLWJsb2NrK2p3ZSJ9",
+          "recipients": [
+            {
+              "encrypted_key": "_fK_WikOCsOU49D4IlcTBl9LVgUn6hG8Gxk59IE0Ocl9IZ7pzzK4ig",
+              "header": {
+                "alg": "ECDH-ES+A256KW",
+                "epk": {
+                  "crv": "X25519",
+                  "kty": "OKP",
+                  "x": "cRZcswScdgVXRazIZ8YcLYBTzyShUyjGszo0kzTjoGY"
+                },
+                "kid": "did:web:archive.example.org#key-agreement-1"
+              }
+            },
+            {
+              "encrypted_key": "RR5Hmkn-9TN0ZmmVOW8JDQgsdeG_LB8XMBJowmLXdOziMuqpCTGDKw",
+              "header": {
+                "alg": "ECDH-ES+A256KW",
+                "epk": {
+                  "crv": "X25519",
+                  "kty": "OKP",
+                  "x": "lnVb_zqXtTdzR6vJclv8oxnxhdqn0uLlLx-Z8pvOFCA"
+                },
+                "kid": "did:web:successor.example.net#key-agreement-1"
+              }
+            }
+          ],
+          "tag": "DD2KrrpWu9tS7tu3Op68uA"
+        }
+      },
+      {
+        "label": "Donor correspondence (content withheld)",
+        "format": "application/pdf",
+        "content_commitment": {
+          "method": "hmac-sha256",
+          "canonicalization": "bytes",
+          "value": "59a39700194e3efad2134e331893e5fd8a28a813dca8e96bc1b65945e7f4ad68"
+        }
+      }
+    ]
+  },
+  "proof": {
+    "type": "AttestationProof",
+    "created": "2026-11-26T21:57:03Z",
+    "key_id": "did:web:archive.example.org#key-1",
+    "public_key_hex": "b13b5083ffdc750c8f51eaafda8f75944076f5234b3cfbed300916ee45b77dd7",
+    "signature": "ed25519:8e65b411646162e5c92e0245010f8d973b53eb4af85061e5b1561f7843c82a760afe86ea1ded0de52311150bec8735aee52308a818242777ac39908365c03211",
+    "authenticator_data": "JHRcZ0NJln1PJ3gSO45UKkjAFAVqonbcpfE74MPesYgFAAAAFw==",
+    "client_data_json": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoid091WlpUWmNJQVJ0MVJqeF92eFVDUlJ6UGkwaVpyV0RFcjQ4OE5GblY4QSIsIm9yaWdpbiI6Imh0dHBzOi8vcG9ydGFsLmFyY2hpdmUuZXhhbXBsZS5vcmciLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+    "batch_id": "urn:uuid:08653897-9945-4d29-abb9-0375b88415c7",
+    "merkle_root": "c0eb9965365c20046dd518f1fefc540914733e2d2266b58312be3cf0d16757c0",
+    "merkle_path": [
+      {
+        "hash": "4ec244bec773d0a24cb5db4f5304d94050ea886f38978ba8b0a33cea7c96d9c8",
+        "position": "right"
+      },
+      {
+        "hash": "3ad7110f6f46b1d15bb764c7eac1c2270dffc787a067d9b0404b83a45958cf5f",
+        "position": "left"
+      },
+      {
+        "hash": "d16485c8e09fc6a5ca135f8c82008e2abb4a3fc8467e3414646df8af99255cc6",
+        "position": "left"
+      }
+    ]
+  },
+  "parent": null,
+  "anchoring": {
+    "commitment": {
+      "document_hash": "sha256:11cef18e2b08e2471670999fc028e9133066f494cd13f4efb61038df8056daf8",
+      "merkle_root": "fb1784f685ef7ca19fe8f69c259921ad1bd001f976c62d79ab46848d65442eeb",
+      "merkle_path": [
+        {
+          "hash": "46cc71424e3939412bfba0861389bd874ae09e0c6039eee9d1d0a7379a4b0180",
+          "position": "right"
+        },
+        {
+          "hash": "fabafe9c589a8e3a69717e51603a55fae1d8f238e1bae6561620a62f181ac16b",
+          "position": "left"
+        },
+        {
+          "hash": "bd18451b1719be9c25c9acdfa8ec7243c2b0d0f9c63195493d774dbccae91048",
+          "position": "right"
+        }
+      ]
+    },
+    "timestamps": [
+      {
+        "type": "OpenTimestamps",
+        "id": "urn:uuid:0d1f1a52-7c5e-4f0e-8a51-3f6c2d9b7a01",
+        "trust_basis": "public-blockchain",
+        "relies_on": [
+          "bitcoin"
+        ],
+        "status": "complete",
+        "submitted_at": "2026-11-26T22:01:03Z",
+        "attested_time": "2026-11-26T23:38:03Z",
+        "accuracy": "PT2H",
+        "calendars": [
+          "https://alice.btc.calendar.opentimestamps.org",
+          "https://finney.calendar.eternitywall.com"
+        ],
+        "block_height": 977690,
+        "ots_data": "t79iOsfQwUcUJCNJDFTnEJx8AfL4a716PZ78VCX2wmYjgSxs31P6680L1EvXk1yt1XROnGDZOrYPfyMdOrjHPxxlk8z5c2Nepj8IR9vDidRryIboF6QeiMYT5GOMoESp1itzfSXSdj2+LfRZJpT5BUfF57A0WajCRaaFIrsWnBWIeJrxLl3T/wsIwfai1ChtVhO5YrCAP/UnRiUMo+TEcqQO6JxcFu8q3QFTAqUsYfWp0TBRT37jqzDsVGZs1EpyY+KwKE/KLba06kQBoeAoUXM/Af9LPfmQiu/E4iLA7nVnBQTmzVKvUnYMGbAOG/XraoGNK9tgLqHB2UtAn3rP7cARPq3FxaSNESDRJXoHoz4Qya/oA96ozTaGYTfktmPfEja2+EolBerNEBDCsueF4W6LaIWDJvpE7DqQWDAxQcNfF2c2MPFfCQ1OpRRTDqLzN7O1et9xZHpQQQZSxL8lkQBgp0VJZajCndf7pSR6uHHpjmaZMbUQdHmeaL0A+8brgDtvxzQU/QSL7tnlhrR/Ab7LZqF3V+jHS1oQ2VKrpFifSx1e"
+      },
+      {
+        "type": "RFC3161",
+        "id": "urn:uuid:8e7b6c11-93d4-4b7a-b0de-52a3a4f0c902",
+        "trust_basis": "qualified-trust-service",
+        "relies_on": [
+          "x509-pki",
+          "eu-trusted-list"
+        ],
+        "status": "complete",
+        "submitted_at": "2026-11-26T22:01:03Z",
+        "attested_time": "2026-11-26T22:01:03Z",
+        "accuracy": "PT1S",
+        "message_imprint": {
+          "algorithm": "sha256",
+          "value": "fb1784f685ef7ca19fe8f69c259921ad1bd001f976c62d79ab46848d65442eeb"
+        },
+        "tsa": {
+          "identifier": {
+            "scheme": "url",
+            "value": "http://timestamp.sectigo.com/qualified",
+            "origin": "source"
+          },
+          "name": "Sectigo Qualified Time Stamping Signer #3",
+          "operator": {
+            "type": "Organization",
+            "name": "Sectigo (Europe) SL",
+            "country": "ES"
+          },
+          "url": "http://timestamp.sectigo.com/qualified",
+          "policy_oid": "0.4.0.2023.1.1",
+          "qualified_claim": true,
+          "trusted_list": {
+            "url": "https://tsl.digital.gob.es/TSL.xml",
+            "sequence_number": 190,
+            "digest": "sha256:3657d6efcf9f1b1d926cd4b3b17d6e2de4edb4a50f924577972960929865d0a6",
+            "checked_at": "2026-11-26T22:01:03Z"
+          }
+        },
+        "token": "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",
+        "validation_data": {
+          "revocation": [
+            {
+              "type": "crl",
+              "issued_at": "2026-11-26T20:42:57Z",
+              "location": "http://crl.sectigo.com/SectigoQualifiedTimeStampingCAR35.crl",
+              "digest": "sha256:e5b11b43f2c313be892048e22908c4efbab8b97d4edc7c5302406d1156ce48a5"
+            }
+          ]
+        },
+        "renewals": []
+      },
+      {
+        "type": "RFC3161",
+        "id": "urn:uuid:3a9d4f77-1b2e-4c68-9f0a-6d5e4c3b2a10",
+        "trust_basis": "qualified-trust-service",
+        "relies_on": [
+          "x509-pki",
+          "eu-trusted-list"
+        ],
+        "status": "complete",
+        "submitted_at": "2026-11-26T22:01:03Z",
+        "attested_time": "2026-11-26T22:01:03Z",
+        "accuracy": "PT0.997S",
+        "message_imprint": {
+          "algorithm": "sha256",
+          "value": "fb1784f685ef7ca19fe8f69c259921ad1bd001f976c62d79ab46848d65442eeb"
+        },
+        "tsa": {
+          "identifier": {
+            "scheme": "url",
+            "value": "http://ts.quovadisglobal.com/eu",
+            "origin": "source"
+          },
+          "name": "tsaeu2025rsa3.digicert.eu",
+          "operator": {
+            "type": "Organization",
+            "name": "DigiCert Europe Netherlands B.V.",
+            "country": "NL"
+          },
+          "url": "http://ts.quovadisglobal.com/eu",
+          "policy_oid": "1.3.6.1.4.1.8024.0.2000.6",
+          "qualified_claim": true
+        },
+        "token": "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",
+        "validation_data": {
+          "revocation": [
+            {
+              "type": "crl",
+              "issued_at": "2026-11-26T10:51:00Z",
+              "location": "http://crl.digicert.eu/DigiCertQVG3TSEuropeRSA4096SHA2562025CA1.crl",
+              "digest": "sha256:2a4f36dce433178deb7676ab978e4b3c309cd0f2fbbad457ced393e5754aba12"
+            }
+          ]
+        },
+        "renewals": []
+      }
+    ]
+  }
+}

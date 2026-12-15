@@ -32,18 +32,2297 @@
 <div id="backdrop" class="backdrop"></div>
 <nav id="sidebar" class="sidebar" aria-label="Table of contents">
 <a class="nav-home" href="../index.html">Introduction</a>
-<ul class="nav-list"><li data-nav-id="decisions"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Architectural decisions"></button><a href="../decisions/index.html">Architectural decisions</a></div><ul hidden><li data-nav-id="decisions/anchoring"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Timestamp anchoring"></button><a href="../decisions/anchoring/index.html">Timestamp anchoring</a></div><ul hidden><li><div class="nav-row"><a href="../decisions/anchoring/ADR-010-bitcoin-blockchain-time-anchor.html">Bitcoin blockchain time anchor</a></div></li><li><div class="nav-row"><a href="../decisions/anchoring/ADR-020-opentimestamps-time-anchor.html">Opentimestamps time anchor</a></div></li><li><div class="nav-row"><a href="../decisions/anchoring/ADR-030-eidas-rfc-3161-time-anchor.html">eIDAS RFC 3161 time anchor</a></div></li></ul></li><li data-nav-id="decisions/cryptography"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Cryptography"></button><a href="../decisions/cryptography/index.html">Cryptography</a></div><ul hidden><li><div class="nav-row"><a href="../decisions/cryptography/ADR-100-sha256-file-fingerprint.html">SHA-256 file fingerprint</a></div></li><li><div class="nav-row"><a href="../decisions/cryptography/ADR-110-ed25519-institutional-signatures.html">Ed25519 institutional signatures</a></div></li><li><div class="nav-row"><a href="../decisions/cryptography/ADR-120-hardware-key-webauthn-signing.html">WebAuthn signing</a></div></li><li><div class="nav-row"><a href="../decisions/cryptography/ADR-130-did-web-institutional-identity.html">did:webvh institutional identity</a></div></li></ul></li><li><div class="nav-row"><a href="../decisions/proof-record/index.html">Proof record</a></div></li><li><div class="nav-row"><a href="../decisions/tech-stack/index.html">Tech stack</a></div></li></ul></li><li><div class="nav-row"><a href="index.html" aria-current="page">Architectural design</a></div></li><li data-nav-id="requirements"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Software requirements"></button><a href="../requirements/index.html">Software requirements</a></div><ul hidden><li><div class="nav-row"><a href="../requirements/functional/index.html">Functional requirements</a></div></li><li><div class="nav-row"><a href="../requirements/user/index.html">User requirements</a></div></li><li><div class="nav-row"><a href="../requirements/data/index.html">Data requirements</a></div></li><li><div class="nav-row"><a href="../requirements/security/index.html">Security requirements</a></div></li><li><div class="nav-row"><a href="../requirements/performance/index.html">Performance requirements</a></div></li><li><div class="nav-row"><a href="../requirements/scalability/index.html">Scalability requirements</a></div></li></ul></li><li data-nav-id="software"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Software components"></button><a href="../software/index.html">Software components</a></div><ul hidden><li><div class="nav-row"><a href="../software/gami-hash/index.html">gami-hash</a></div></li><li><div class="nav-row"><a href="../software/gami-app/index.html">gami-app</a></div></li><li><div class="nav-row"><a href="../software/gami-verify/index.html">gami-verify</a></div></li></ul></li><li data-nav-id="references"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle References"></button><button type="button" class="nav-label" data-nav-toggle>References</button></div><ul hidden><li><div class="nav-row"><a href="../references/theory/index.html">Theory and research</a></div></li><li><div class="nav-row"><a href="../references/standards/index.html">Standards</a></div></li><li><div class="nav-row"><a href="../references/citations/index.html">Citations</a></div></li></ul></li></ul>
+<ul class="nav-list"><li data-nav-id="decisions"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Architectural decisions"></button><a href="../decisions/index.html">Architectural decisions</a></div><ul hidden><li data-nav-id="decisions/anchoring"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Timestamp anchoring"></button><a href="../decisions/anchoring/index.html">Timestamp anchoring</a></div><ul hidden><li><div class="nav-row"><a href="../decisions/anchoring/ADR-010-bitcoin-blockchain-time-anchor.html">Bitcoin blockchain time anchor</a></div></li><li><div class="nav-row"><a href="../decisions/anchoring/ADR-020-opentimestamps-time-anchor.html">Opentimestamps time anchor</a></div></li><li><div class="nav-row"><a href="../decisions/anchoring/ADR-030-eidas-rfc-3161-time-anchor.html">eIDAS RFC 3161 time anchor</a></div></li></ul></li><li data-nav-id="decisions/cryptography"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Cryptography"></button><a href="../decisions/cryptography/index.html">Cryptography</a></div><ul hidden><li><div class="nav-row"><a href="../decisions/cryptography/ADR-100-sha256-file-fingerprint.html">SHA-256 file fingerprint</a></div></li><li><div class="nav-row"><a href="../decisions/cryptography/ADR-110-ed25519-institutional-signatures.html">Ed25519 institutional signatures</a></div></li><li><div class="nav-row"><a href="../decisions/cryptography/ADR-120-hardware-key-webauthn-signing.html">WebAuthn signing</a></div></li><li><div class="nav-row"><a href="../decisions/cryptography/ADR-130-did-web-institutional-identity.html">did:webvh institutional identity</a></div></li></ul></li><li data-nav-id="decisions/proof-record"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Proof record"></button><a href="../decisions/proof-record/index.html">Proof record</a></div><ul hidden><li><div class="nav-row"><a href="../decisions/proof-record/OAPR-v1-.html">Open Proof Record v2: working draft 2.0.2</a></div></li></ul></li><li data-nav-id="decisions/tech-stack"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Tech stack"></button><a href="../decisions/tech-stack/index.html">Tech stack</a></div><ul hidden><li><div class="nav-row"><a href="../decisions/tech-stack/ADR-300-nextjs-single-web-application.html">One Next.js application for portal and verifier</a></div></li><li><div class="nav-row"><a href="../decisions/tech-stack/ADR-310-app-native-passwordless-authentication.html">App-native passwordless authentication</a></div></li><li><div class="nav-row"><a href="../decisions/tech-stack/ADR-315-postgresql-drizzle-system-of-record.html">PostgreSQL with Drizzle as the system of record</a></div></li><li><div class="nav-row"><a href="../decisions/tech-stack/ADR-320-worker-process-pg-boss-queue.html">Separate worker process with a pg-boss queue</a></div></li><li><div class="nav-row"><a href="../decisions/tech-stack/ADR-325-object-storage-presigned-bulk-upload.html">Presigned uploads to object storage for bulk imports</a></div></li><li><div class="nav-row"><a href="../decisions/tech-stack/ADR-335-smtp-outbound-email.html">Outbound email over SMTP</a></div></li><li><div class="nav-row"><a href="../decisions/tech-stack/ADR-340-hetzner-european-hosting.html">Hetzner hosting in Germany</a></div></li><li><div class="nav-row"><a href="../decisions/tech-stack/ADR-350-cloudflare-galileo-edge.html">Cloudflare edge under Project Galileo</a></div></li><li><div class="nav-row"><a href="../decisions/tech-stack/ADR-365-go-offline-hashing-engine.html">Go engine for the offline hashing tool</a></div></li><li><div class="nav-row"><a href="../decisions/tech-stack/ADR-380-independent-typescript-cli-verifier.html">Independent TypeScript command-line verifier</a></div></li><li><div class="nav-row"><a href="../decisions/tech-stack/ADR-395-public-website-and-docs-static-sites.html">Public website and documentation as static sites</a></div></li><li><div class="nav-row"><a href="../decisions/tech-stack/ADR-399-json-schema-linked-data.html">JSON Schema and JSON-LD for the Open Archival Proof Record</a></div></li></ul></li></ul></li><li><div class="nav-row"><a href="index.html" aria-current="page">Architectural design</a></div></li><li data-nav-id="requirements"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Software requirements"></button><a href="../requirements/index.html">Software requirements</a></div><ul hidden><li><div class="nav-row"><a href="../requirements/functional/index.html">Functional requirements</a></div></li><li><div class="nav-row"><a href="../requirements/user/index.html">User requirements</a></div></li><li><div class="nav-row"><a href="../requirements/data/index.html">Data requirements</a></div></li><li><div class="nav-row"><a href="../requirements/security/index.html">Security requirements</a></div></li><li><div class="nav-row"><a href="../requirements/performance/index.html">Performance requirements</a></div></li><li><div class="nav-row"><a href="../requirements/scalability/index.html">Scalability requirements</a></div></li></ul></li><li data-nav-id="software"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Software components"></button><a href="../software/index.html">Software components</a></div><ul hidden><li><div class="nav-row"><a href="../software/gami-hash/index.html">gami-hash</a></div></li><li><div class="nav-row"><a href="../software/gami-app/index.html">gami-app</a></div></li><li><div class="nav-row"><a href="../software/gami-verify/index.html">gami-verify</a></div></li></ul></li><li data-nav-id="references"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle References"></button><button type="button" class="nav-label" data-nav-toggle>References</button></div><ul hidden><li><div class="nav-row"><a href="../references/theory/index.html">Theory and research</a></div></li><li><div class="nav-row"><a href="../references/standards/index.html">Standards</a></div></li><li><div class="nav-row"><a href="../references/citations/index.html">Citations</a></div></li></ul></li></ul>
 </nav>
 <script>try{JSON.parse(sessionStorage.getItem('nav-open')||'[]').forEach(function(id){var li=document.querySelector('#sidebar li[data-nav-id="'+id+'"]');if(li){li.querySelector('.nav-toggle').setAttribute('aria-expanded','true');li.querySelector('ul').hidden=false}})}catch(e){}</script>
 <main class="content">
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Introduction</a></li><li aria-current="page">Architectural design</li></ol></nav>
 <article>
 <h1 id="architectural-design" tabindex="-1">Architectural design</h1>
+<h2 id="about" tabindex="-1">About</h2>
 <p>Authentic Memory is a software-intensive system interacting with a variety of user types to deliver specific functions.</p>
-<p>This section provides several viewpoints from which to understand how the system is designed.</p>
+<p>This document provides several viewpoints from which to understand how the system is designed.</p>
+<h1 id="system-architecture-document" tabindex="-1">System Architecture Document</h1>
+<p>Version 2.1 · 14 December 2026</p>
+<h2 id="1.-introduction" tabindex="-1">1. Introduction</h2>
+<h3 id="1.1-purpose" tabindex="-1">1.1 Purpose</h3>
+<p>This document describes the whole Authentic Memory stack as one system: the tools an institution runs, the hosted services, the independent verifier, the deployment code and the proof record format that ties them together. It gives developers, partner institutions’ IT staff, reviewers and funders one map of what exists, what is being built and what is only proposed.</p>
+<p>It follows ISO/IEC/IEEE 42010. Each viewpoint section names the concerns it addresses and carries its diagram as Mermaid format source.</p>
+<h3 id="1.2-scope" tabindex="-1">1.2 Scope</h3>
+<p><strong>System of interest.</strong> Everything that delivers the Authentic Memory service:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Repository</th>
+<th>Version</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GAMI Hash, offline hashing tool</td>
+<td><code>authenticmemory/gami-hash</code></td>
+<td>1.6.0</td>
+<td>Built, released</td>
+</tr>
+<tr>
+<td>GAMI Submit, submission format and validator</td>
+<td><code>authenticmemory/submission-format</code></td>
+<td>gami-submit-1.0</td>
+<td>Built, released</td>
+</tr>
+<tr>
+<td>Institutional portal, public verifier and worker</td>
+<td><code>authenticmemory/gami-app</code> (code root <code>gami-webapp/</code>)</td>
+<td>Next.js 16, React 19, TypeScript 6</td>
+<td>Built, live</td>
+</tr>
+<tr>
+<td>Versioned Submission and Read API (<code>/api/v1</code>)</td>
+<td><code>gami-app</code>, <code>dev</code> branch</td>
+<td>OpenAPI described</td>
+<td>In progress: on <code>dev</code>, not on <code>main</code></td>
+</tr>
+<tr>
+<td>RFC 3161 anchor worker</td>
+<td><code>gami-app</code>, branch <code>feat/rfc3161-worker-292</code></td>
+<td>Phases rfc3161-01 to -04</td>
+<td>In progress: on a branch</td>
+</tr>
+<tr>
+<td>Verifiable seal, badge for catalogue pages</td>
+<td><code>authenticmemory/gami-verifiable-seal</code></td>
+<td>not stated</td>
+<td>Built; widget release due 31 Dec 2026</td>
+</tr>
+<tr>
+<td>GAMI Verify, independent CLI verifier</td>
+<td><code>authenticmemory/gami-cli-verifier</code></td>
+<td>0.4.3</td>
+<td>Built, released</td>
+</tr>
+<tr>
+<td>Deployment code</td>
+<td><code>authenticmemory/gami-infra</code></td>
+<td>not stated</td>
+<td>Built; production path disputed</td>
+</tr>
+<tr>
+<td>GAMI Local, workstation app for the sovereign path</td>
+<td><code>authenticmemory/gami-local</code></td>
+<td>0.1.0</td>
+<td>In development, not production-ready</td>
+</tr>
+<tr>
+<td>Proof record format</td>
+<td>GPR v1 in code; <strong>OAPR v1</strong> as draft</td>
+<td>v1 / OAPR v1 draft</td>
+<td>v1 built; OAPR v1 not implemented</td>
+</tr>
+<tr>
+<td>Public website and documentation</td>
+<td>Astro site on Netlify; static docs on GitHub Pages</td>
+<td>—</td>
+<td>Built, live</td>
+</tr>
+</tbody>
+</table></div>
+<p>Out of scope: the institutions’ own preservation systems, the OpenTimestamps calendars, Bitcoin, the time-stamping authorities and the EU trusted lists. They appear as external actors.</p>
+<p>Every element carries one of five states:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>State</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Built</strong></td>
+<td>On the main branch</td>
+</tr>
+<tr>
+<td><strong>Partial</strong></td>
+<td>On the main branch, with a stated gap</td>
+</tr>
+<tr>
+<td><strong>In progress</strong></td>
+<td>Being built on <code>dev</code> or a feature branch; not released</td>
+</tr>
+<tr>
+<td><strong>Proposed</strong></td>
+<td>A draft decision or specification exists</td>
+</tr>
+<tr>
+<td><strong>Planned</strong></td>
+<td>On the roadmap only</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="1.3-architectural-principles" tabindex="-1">1.3 Architectural Principles</h3>
+<p>These are the principles the stack is built on. Each comes from the product vision, an ADR or the theory reports.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Principle</th>
+<th>What it constrains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Files never leave the institution.</strong> Only hashes, identifiers and chosen metadata are sent.</td>
+<td>No upload path for content exists anywhere in the stack.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Read-only towards preservation systems.</strong></td>
+<td>Integration is by exported manifest. Write-back is an institution-side act.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Authentic Memory is not on the validity path.</strong> A proof must verify with the file, the record, the institution’s key and public anchor data.</td>
+<td>Discovery (the index) is kept apart from validity (the record). An independent verifier must exist.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>The institution is its own trust root.</strong> Keys live on hardware it holds; identity is published on its own domain.</td>
+<td>Authentic Memory never holds a private key. OAPR v1 makes <code>custodian</code> a required DID.</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Authority from the institution, time from the anchors.</strong></td>
+<td>Anchors sit in <code>anchoring</code>, outside both canonical forms, and can be added without re-signing.</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>A proof record attests conformity, not truth.</strong> It proves integrity, attestation, inclusion and existence in time, and nothing about content or authorship.</td>
+<td>Verifier output separates what is proven from what the custodian declares.</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Independent witnesses, each named with its trust basis.</strong> Copies of one trace are one witness.</td>
+<td>Every anchor entry names <code>trust_basis</code> and <code>relies_on</code>. The verifier reports each anchor on its own line and never merges them.</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Evidence outranks the fields that describe it.</strong></td>
+<td>Where a token or <code>.ots</code> proof and its descriptive fields disagree, the verifier believes the evidence.</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Append-only evidence.</strong> A signed form is never changed.</td>
+<td>Corrections are new records that name their predecessor in <code>parent</code>; withdrawal is a separate signed notice.</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Every digest and signature names its algorithm.</strong></td>
+<td>One digest shape, <code>{algorithm, value}</code>, plus <code>tree_algorithm</code> for Merkle trees, so algorithms can be renewed without a format break.</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Verification never depends on JSON-LD.</strong></td>
+<td>The short-key JSON is what is signed and checked. The namespaced form is a linked-data view.</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Open standards, open source.</strong></td>
+<td>Published specification, portable per-file proof, permissive licences.</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>Procedure over technology.</strong> A digital signature alone is not enough over the long term.</td>
+<td>The record carries identity and custody as signed data and is evidence toward the InterPARES requirements, not a certificate of authenticity.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="1.4-the-architecture-at-a-glance" tabindex="-1">1.4 The Architecture at a Glance</h3>
+<p>Three infographics explain the whole architecture, each from one angle: the steps a proof goes through, who runs each part, and what a record proves.</p>
+<p><img src="assets/infographic-01-life-of-a-proof.svg" alt="Infographic 1: six numbered steps from hash to verify, with what leaves each step and four headline numbers"></p>
+<p><em>Infographic 1. The life of a proof. Six steps turn an archival file into a record anyone can check. Each step is coloured by who performs it, and the boxes below show what it hands to the next step. The file stays on the left of the red line.</em></p>
+<p><img src="assets/infographic-02-who-runs-what.svg" alt="Infographic 2: four zones for the institution, Authentic Memory, public infrastructure and verifiers, joined by seven numbered flows"></p>
+<p><em>Infographic 2. Who runs what. Every component of the stack, grouped by who operates it. Dashed tiles are in progress. The seven numbered flows are the only things that cross between zones.</em></p>
+<p><img src="assets/infographic-03-what-a-record-proves.svg" alt="Infographic 3: an OAPR v1 record as stacked bands beside four numbered proofs and a list of what is only declared"></p>
+<p><em>Infographic 3. What a record proves. The parts of an OAPR v1 record, what the signature and the anchors cover, the four proofs the record carries, and what it only declares.</em></p>
+<h2 id="2.-context-%26-stakeholder-viewpoint-(iso-42010)" tabindex="-1">2. Context &amp; Stakeholder Viewpoint (ISO 42010)</h2>
+<p><em>Addresses: Who interacts with the system, external dependencies, and what the key stakeholder concerns are.</em></p>
+<h3 id="2.1-stakeholders-%26-concerns" tabindex="-1">2.1 Stakeholders &amp; Concerns</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stakeholder</th>
+<th>Concerns</th>
+<th>Addressed in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Custodian institutions</strong>: archives, memorial sites, museums. Live pilots include Dachau and Flossenbürg.</td>
+<td>Keep custody and authority. Masters untouched. Proofs that outlive Authentic Memory. Little IT capacity.</td>
+<td>Sections 3, 4, 6</td>
+</tr>
+<tr>
+<td><strong>Signing officers and key custodians</strong></td>
+<td>A signing act they can inspect. Key custody that works in practice.</td>
+<td>Section 6</td>
+</tr>
+<tr>
+<td><strong>Archivists and metadata preparers</strong></td>
+<td>Hash without changing files. Know which description blocks become public, encrypted or withheld before signing.</td>
+<td>Sections 3, 4</td>
+</tr>
+<tr>
+<td><strong>Institutional IT and security staff</strong></td>
+<td>Every network connection, permission and dependency of installed tools is documented.</td>
+<td>Sections 5, 6</td>
+</tr>
+<tr>
+<td><strong>National archives with a sovereignty mandate</strong></td>
+<td>Run assembly, anchoring and verification on their own systems.</td>
+<td>Sections 3, 5</td>
+</tr>
+<tr>
+<td><strong>Readers, journalists, researchers, courts</strong></td>
+<td>Check a file without an account. See which claims are proven and which are declared. Legal weight of the time evidence.</td>
+<td>Sections 4.4, 6</td>
+</tr>
+<tr>
+<td><strong>Independent verifiers and auditors</strong></td>
+<td>Reproduce every check with open tools, a frozen specification and a published JSON Schema.</td>
+<td>Sections 4, 6</td>
+</tr>
+<tr>
+<td><strong>Linked-data consumers</strong>: catalogues, aggregators, PREMIS and PROV tools</td>
+<td>A context that resolves and is accurate, so a record expands to the same facts the JSON states.</td>
+<td>Section 4.3</td>
+</tr>
+<tr>
+<td><strong>Trust-list steward</strong> (a new role under ADR-030)</td>
+<td>Keep the record of which authorities are qualified, archive trusted-list snapshots, act when an authority loses its status.</td>
+<td>Sections 5, 6</td>
+</tr>
+<tr>
+<td><strong>Data subjects and rights holders</strong></td>
+<td>Personal data in public metadata cannot be recalled once published.</td>
+<td>Sections 4, 6</td>
+</tr>
+<tr>
+<td><strong>Authentic Memory operators and maintainers</strong></td>
+<td>Operability by a small team. Backup and restore. One codebase to secure.</td>
+<td>Sections 5, 7</td>
+</tr>
+<tr>
+<td><strong>Funders</strong>: Stiftung EVZ, BKM, Google.org</td>
+<td>Dated commitments on 31 Dec 2026, 31 Jan 2027 and 30 Apr 2027.</td>
+<td>Section 10</td>
+</tr>
+<tr>
+<td><strong>Operators of infrastructure the stack depends on</strong>: OpenTimestamps calendars, Bitcoin, time-stamping authorities, EU trusted lists, GitHub, Hetzner, Cloudflare</td>
+<td>None is controlled by Authentic Memory.</td>
+<td>Sections 5, 7</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="2.2-context-diagram" tabindex="-1">2.2 Context Diagram</h3>
+<pre><code class="language-mermaid">graph TB
+    subgraph Institution[&quot;Memory institution: custodian of the files&quot;]
+        Preparer((&quot;Archivist /&lt;br/&gt;metadata preparer&quot;))
+        Officer((&quot;Signing officer /&lt;br/&gt;key custodian&quot;))
+        InstIT((&quot;Institutional IT&quot;))
+        PresSys[(&quot;Preservation or collection system&lt;br/&gt;Archivematica, Preservica, AtoM, file share&quot;)]
+        HwKey[&quot;Hardware security key&lt;br/&gt;Ed25519 via WebAuthn&quot;]
+        InstDomain[&quot;Institution web domain&lt;br/&gt;/.well-known/did.jsonl&quot;]
+        Catalogue[&quot;Catalogue website&lt;br/&gt;embeds proof seal&quot;]
+    end
+
+    subgraph Verifiers[&quot;Verifying parties: no account needed&quot;]
+        Reader((&quot;Reader, journalist,&lt;br/&gt;researcher, court&quot;))
+        Auditor((&quot;Independent verifier /&lt;br/&gt;auditor&quot;))
+    end
+
+    AMStack[[&quot;AUTHENTIC MEMORY STACK&lt;br/&gt;gami-hash, submission-format, gami-local,&lt;br/&gt;gami-app portal, verifier and worker,&lt;br/&gt;gami-verifiable-seal, gami-cli-verifier,&lt;br/&gt;gami-infra, OAPR v1 specification&quot;]]
+
+    Operator((&quot;Authentic Memory operator&lt;br/&gt;and trust-list steward&quot;))
+
+    subgraph PublicInfra[&quot;Public and third-party infrastructure&quot;]
+        Edge[&quot;Cloudflare edge&lt;br/&gt;Project Galileo&quot;]
+        OTS[&quot;OpenTimestamps calendars&quot;]
+        BTC[(&quot;Bitcoin blockchain&quot;)]
+        TSA[&quot;RFC 3161 time-stamping authority&lt;br/&gt;FreeTSA now, qualified EU next&quot;]
+        EUTL[&quot;EU trusted lists&quot;]
+        GitHub[&quot;GitHub&lt;br/&gt;source, CI, images, releases&quot;]
+        SMTP[&quot;SMTP provider&quot;]
+    end
+
+    Preparer --&gt;|&quot;hashes and chosen metadata only&quot;| AMStack
+    PresSys -.-&gt;|&quot;files read locally,&lt;br/&gt;never sent&quot;| Preparer
+    Officer --&gt;|&quot;approves batch with one key touch&quot;| AMStack
+    HwKey --&gt;|&quot;WebAuthn assertion over Merkle root&quot;| AMStack
+    InstIT --&gt;|&quot;publishes DID log&quot;| InstDomain
+    AMStack --&gt;|&quot;resolves signing key history&quot;| InstDomain
+    AMStack --&gt;|&quot;OAPR records, .ots, tokens&quot;| Preparer
+    Catalogue --&gt;|&quot;loads badge script&quot;| AMStack
+
+    Reader --&gt;|&quot;hash only&quot;| Edge
+    Edge --&gt; AMStack
+    Auditor --&gt;|&quot;file + record,&lt;br/&gt;checked offline&quot;| BTC
+    Auditor --&gt;|&quot;key resolution&quot;| InstDomain
+    Auditor --&gt;|&quot;token chain&quot;| EUTL
+
+    Operator --&gt;|&quot;admits institutions,&lt;br/&gt;keeps trust-list record&quot;| AMStack
+
+    AMStack --&gt;|&quot;batch root&quot;| OTS
+    OTS --&gt;|&quot;aggregated root in a transaction&quot;| BTC
+    AMStack -.-&gt;|&quot;same batch root&quot;| TSA
+    AMStack -.-&gt;|&quot;qualified status snapshot&quot;| EUTL
+    AMStack --&gt;|&quot;magic links, notices&quot;| SMTP
+    GitHub --&gt;|&quot;images, releases&quot;| AMStack
+
+    classDef system fill:#1F4E9C,stroke:#111111,color:#F2EFE6,stroke-width:2px
+    classDef progress fill:#F2EFE6,stroke:#111111,stroke-dasharray: 5 5,color:#111111
+    class AMStack system
+    class TSA,EUTL progress
+</code></pre>
+<p><em>Figure 1. System context. The stack sits between institutions that hold files, parties that verify them, and public infrastructure that supplies time evidence. Dashed elements are in progress. Cloudflare, shown dashed in version 2.0.1, has been live since September 2026.</em></p>
+<p>What crosses each boundary:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Boundary</th>
+<th>Crosses it</th>
+<th>Never crosses it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Institution to hosted services</td>
+<td>SHA-256 hashes, identifiers, filenames, chosen metadata, a WebAuthn assertion</td>
+<td>Original files, private keys</td>
+</tr>
+<tr>
+<td>Hosted services to anchors</td>
+<td>The anchored value of a batch: its stamping-tree root</td>
+<td>File hashes, metadata, institution names</td>
+</tr>
+<tr>
+<td>Verifier to hosted services</td>
+<td>A 64-character hash</td>
+<td>The file being checked</td>
+</tr>
+<tr>
+<td>Hosted services to verifier</td>
+<td>The proof record, its anchor evidence and per-check results</td>
+<td>Nothing private; records are public, and encrypted or withheld blocks stay so</td>
+</tr>
+</tbody>
+</table></div>
+<p><img src="assets/fig-01a-boundaries.svg" alt="Figure 1a: What crosses each boundary: an institution holding a file and a key, hosted services, anchors and a verifier"></p>
+<p><em>Figure 1a. What crosses each boundary. Only a batch root reaches the anchors. This holds for the RFC 3161 authority as for the OpenTimestamps calendars.</em></p>
+<h2 id="3.-functional%2Flogical-viewpoint-(iso-42010)" tabindex="-1">3. Functional/Logical Viewpoint (ISO 42010)</h2>
+<p><em>Addresses: How the system is subdivided into modules, their responsibilities, and how they interact logically.</em></p>
+<h3 id="3.1-logical-architecture" tabindex="-1">3.1 Logical Architecture</h3>
+<pre><code class="language-mermaid">graph TB
+    subgraph InstSide[&quot;Institution side&quot;]
+        Hash[&quot;gami-hash 1.6.0&lt;br/&gt;Go engine, WPF on Windows,&lt;br/&gt;Wails on Linux and macOS&quot;]
+        Submit[&quot;submission-format&lt;br/&gt;gami-submit-1.0 + validator&quot;]
+        LocalApp[&quot;gami-local 0.1.0&lt;br/&gt;TypeScript workspace + PostgreSQL&lt;br/&gt;IN DEVELOPMENT&quot;]
+        Browser[&quot;Officer browser&lt;br/&gt;WebAuthn + SHA-256 worker&quot;]
+    end
+
+    subgraph Hosted[&quot;Hosted services&quot;]
+        subgraph Web[&quot;gami-app web process: Next.js 16&quot;]
+            Accounts[&quot;Accounts and sign-in&lt;br/&gt;NextAuth, passkey, magic link&quot;]
+            Identity[&quot;Identity&lt;br/&gt;did:webvh log, key enrolment&quot;]
+            Import[&quot;Import pipeline&lt;br/&gt;CSV/XLSX, presigned upload&quot;]
+            Builder[&quot;Record builder&lt;br/&gt;GPR v1 today, OAPR v1 next&quot;]
+            Signing[&quot;Signing&lt;br/&gt;Merkle tree, assertion check&quot;]
+            Engine[&quot;Verification engine&lt;br/&gt;per-check results&quot;]
+            PubVerifier[&quot;Public verifier&lt;br/&gt;verify. host and public API&quot;]
+            ApiV1[&quot;API v1 + OpenAPI&lt;br/&gt;submissions, events, status&lt;br/&gt;ON DEV&quot;]
+        end
+        subgraph Worker[&quot;gami-app worker process: same image&quot;]
+            Jobs[&quot;pg-boss queues&lt;br/&gt;import, sign fan-out, sweeps&quot;]
+            OtsLeg[&quot;OTS leg&lt;br/&gt;stamp and hourly upgrade&quot;]
+            TsaLeg[&quot;TSA leg: tsa-anchor queue&lt;br/&gt;anchorRoot, intake, lease&lt;br/&gt;ON BRANCH&quot;]
+        end
+        Validate[&quot;oapr-validate&lt;br/&gt;JSON, Schema, consistency, JSON-LD&lt;br/&gt;PROPOSED&quot;]
+        Seal[&quot;gami-verifiable-seal&lt;br/&gt;Hono + badge.js&quot;]
+        DB[(&quot;PostgreSQL 18&lt;br/&gt;records, DID logs, jobs,&lt;br/&gt;batch anchors and evidence&quot;)]
+        Bucket[(&quot;Object storage&lt;br/&gt;bulk uploads, backups&quot;)]
+    end
+
+    subgraph VerSide[&quot;Verifier side&quot;]
+        ReaderBrowser[&quot;Reader browser&lt;br/&gt;hashes file locally&quot;]
+        CLI[&quot;gami-verify 0.4.3&lt;br/&gt;--anchor-set ON BRANCH&quot;]
+        CatalogueSite[&quot;Institution catalogue page&quot;]
+    end
+
+    subgraph External[&quot;External&quot;]
+        OTS[&quot;OpenTimestamps calendars&quot;]
+        BTC[(&quot;Bitcoin&quot;)]
+        TSA[&quot;RFC 3161 authority&quot;]
+        EUTL[&quot;EU trusted lists&quot;]
+        DIDDocs[&quot;Institution DID logs&quot;]
+    end
+
+    Hash --&gt;|&quot;CSV manifest&quot;| Browser
+    Submit --&gt;|&quot;validated package&quot;| Browser
+    Hash -.-&gt;|&quot;CSV/XLSX&quot;| LocalApp
+    Browser --&gt;|&quot;presigned upload&quot;| Bucket
+    Browser --&gt;|&quot;start import&quot;| Import
+    Browser --&gt;|&quot;assertion over batch root&quot;| Signing
+    Import --&gt; Jobs
+    Jobs --&gt; Builder
+    Builder -.-&gt;|&quot;before signing&quot;| Validate
+    Builder --&gt;|&quot;unsigned records&quot;| DB
+    Identity --&gt;|&quot;key must be published and current&quot;| Signing
+    Signing --&gt;|&quot;signed records&quot;| DB
+    Signing --&gt; Jobs
+    Jobs --&gt; OtsLeg
+    Jobs -.-&gt; TsaLeg
+    OtsLeg --&gt;|&quot;batch root&quot;| OTS
+    TsaLeg -.-&gt;|&quot;same batch root&quot;| TSA
+    TsaLeg -.-&gt;|&quot;qualified status&quot;| EUTL
+    OtsLeg --&gt;|&quot;pending, then complete&quot;| DB
+    TsaLeg -.-&gt;|&quot;batch_anchors, evidence&quot;| DB
+    OTS --&gt; BTC
+    ApiV1 -.-&gt; DB
+
+    ReaderBrowser --&gt;|&quot;64-character hash&quot;| PubVerifier
+    PubVerifier --&gt; Engine
+    Engine --&gt; DB
+    Engine --&gt;|&quot;key resolution&quot;| DIDDocs
+    Engine --&gt;|&quot;block headers&quot;| BTC
+    CatalogueSite --&gt;|&quot;badge.js, Origin allow-list&quot;| Seal
+    Seal --&gt;|&quot;read-only role&quot;| DB
+    CLI --&gt;|&quot;key resolution&quot;| DIDDocs
+    CLI --&gt;|&quot;local node or two explorers&quot;| BTC
+    CLI -.-&gt;|&quot;token chain check&quot;| EUTL
+
+    classDef progress fill:#F2EFE6,stroke:#111111,stroke-dasharray: 5 5,color:#111111
+    class LocalApp,ApiV1,TsaLeg,Validate progress
+</code></pre>
+<p><em>Figure 2. Logical components grouped by where they run. Since July 2026 the portal and the worker are two processes built from one TypeScript image; there is no Go backend. Dashed components are on <code>dev</code>, on a branch, or proposed.</em></p>
+<p><strong>Functions.</strong> The functional classification analysis defines nine functions with 40 sub-functions.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Function</th>
+<th>Components</th>
+<th>Implemented</th>
+<th>Partial</th>
+<th>Not in code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Admit and register partner institutions</td>
+<td>Accounts, operator admin</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Establish institutional identity</td>
+<td>Identity, hardware key, institution domain</td>
+<td>3</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Prepare collections for anchoring</td>
+<td>gami-hash, submission-format, import pipeline</td>
+<td>1</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Create proof records</td>
+<td>Record builder</td>
+<td>2</td>
+<td>3</td>
+<td>0</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Sign proof records</td>
+<td>Signing, hardware key</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Timestamp proof records</td>
+<td>OTS leg; TSA leg on a branch</td>
+<td>0</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Publish, index and retain</td>
+<td>PostgreSQL, export, seal, API v1 on <code>dev</code></td>
+<td>0</td>
+<td>3</td>
+<td>1</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Verify proof records</td>
+<td>Verification engine, public verifier, gami-verify</td>
+<td>1</td>
+<td>3</td>
+<td>0</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Maintain proof records over time</td>
+<td>Operator scripts only</td>
+<td>0</td>
+<td>3</td>
+<td>5</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Total</strong></td>
+<td></td>
+<td><strong>9</strong></td>
+<td><strong>20</strong></td>
+<td><strong>11</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><img src="assets/fig-02a-function-coverage.svg" alt="Figure 2a: Coverage of the nine functions, one square per sub-function"></p>
+<p><em>Figure 2a. Coverage of the 40 sub-functions at 25 November 2026, one square each.</em></p>
+<p><strong>Three operating paths.</strong> An institution can mix them.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Who assembles and anchors</th>
+<th>Components used</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Managed</td>
+<td>The institution uploads a manifest; the portal builds, anchors and publishes.</td>
+<td>gami-hash, gami-app</td>
+<td>Built</td>
+</tr>
+<tr>
+<td>Assisted</td>
+<td>As managed, with Authentic Memory staff helping with preparation.</td>
+<td>gami-hash, gami-app</td>
+<td>Built</td>
+</tr>
+<tr>
+<td>Sovereign</td>
+<td>The institution builds, signs and anchors on its own machine and may push finished records.</td>
+<td>gami-local, API v1</td>
+<td>In progress</td>
+</tr>
+</tbody>
+</table></div>
+<p><img src="assets/fig-02b-operating-paths.svg" alt="Figure 2b: The three operating paths as a grid of who does each step"></p>
+<p><em>Figure 2b. Who does each step on each path. Blue is the institution and black is Authentic Memory. The sovereign path is dashed because it is not released.</em></p>
+<h3 id="3.2-frontend-architecture" tabindex="-1">3.2 Frontend Architecture</h3>
+<ul>
+<li><strong>Framework &amp; Technologies:</strong> React 19 inside Next.js 16, in TypeScript 6 (<a href="ADRs-tech-stack/index.html">ADR-300</a>). One build serves several hostnames: <code>app.</code> for the portal, <code>verify.</code> for the verifier and, on <code>dev</code>, <code>developers.</code> for the API documentation. Middleware routes by the <code>Host</code> header.</li>
+<li><strong>Key Design Patterns:</strong>
+<ul>
+<li><strong>Cryptography in the browser where the secret or the file is.</strong> The portal calls WebAuthn for signing. The verifier hashes the file in a Web Worker and sends only the hash.</li>
+<li><strong>Ceremonies as guided components</strong> for adding and revoking devices and for the did:webvh identity.</li>
+<li><strong>Bulk work as panels over jobs.</strong> The browser uploads bulk files straight to object storage through presigned URLs (<a href="ADRs-tech-stack/index.html">ADR-325</a>).</li>
+</ul>
+</li>
+<li><strong>Other user interfaces:</strong>
+<ul>
+<li>gami-hash has a native WPF interface on Windows over a Go worker, and a Wails interface on Linux and macOS (<a href="ADRs-tech-stack/index.html">ADR-370</a>).</li>
+<li>The seal is an embed script, <code>badge.js</code>, loaded by an institution’s catalogue page (<a href="ADRs-tech-stack/index.html">ADR-385</a>).</li>
+<li>gami-verify prints one line per check and returns one of three exit codes: success, failed or indeterminate.</li>
+<li>The public website is an Astro site on Netlify; the documentation is a static build on GitHub Pages (<a href="ADRs-tech-stack/index.html">ADR-395</a>).</li>
+</ul>
+</li>
+</ul>
+<h3 id="3.3-backend-architecture" tabindex="-1">3.3 Backend Architecture</h3>
+<ul>
+<li><strong>Framework &amp; Technologies:</strong>
+<ul>
+<li>gami-app: Next.js route handlers in TypeScript on Node 22. All server cryptography is TypeScript; the Go backend was removed on 7 July 2026 (<a href="ADRs-tech-stack/index.html">ADR-305</a>). Keycloak was replaced by app-native NextAuth sessions on 16 June 2026 (<a href="ADRs-tech-stack/index.html">ADR-310</a>).</li>
+<li>Worker: a separate Node process from the same image, fed by pg-boss 12 queues kept in the same PostgreSQL (<a href="ADRs-tech-stack/index.html">ADR-320</a>). It can run on its own server.</li>
+<li>Data access: Drizzle ORM over PostgreSQL 18 (<a href="ADRs-tech-stack/index.html">ADR-315</a>).</li>
+<li>Mail: Nodemailer over SMTP (<a href="ADRs-tech-stack/index.html">ADR-335</a>).</li>
+<li>gami-verifiable-seal: a Hono service with its own read-only database role, <code>gami_seal_ro</code>.</li>
+<li>gami-hash: a Go engine (<a href="ADRs-tech-stack/index.html">ADR-365</a>).</li>
+<li>gami-cli-verifier: TypeScript, published on npm and as standalone executables (<a href="ADRs-tech-stack/index.html">ADR-380</a>).</li>
+<li>gami-local: a pnpm TypeScript workspace with web, worker, CLI and verifier packages, PostgreSQL, and a .NET Windows service host (<a href="ADRs-tech-stack/index.html">ADR-390</a>).</li>
+</ul>
+</li>
+<li><strong>API Style:</strong> JSON over HTTPS. Two generations exist:</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>API</th>
+<th>Routes</th>
+<th>Access</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Portal routes</td>
+<td><code>app/api/gprs/*</code>, bulk import and sign, downloads, identity, admin</td>
+<td>Portal session, step-up for signing</td>
+<td>Built</td>
+</tr>
+<tr>
+<td>Public routes</td>
+<td><code>public/verify</code>, <code>public/verify/chain</code>, <code>public/registry/record</code>, <code>public/stats</code></td>
+<td>No account</td>
+<td>Built</td>
+</tr>
+<tr>
+<td><strong>API v1</strong></td>
+<td><code>/api/v1/</code> submissions, events, institution status, summary, verification; OpenAPI description; served on <code>developers.</code></td>
+<td>API keys</td>
+<td>In progress, on <code>dev</code></td>
+</tr>
+<tr>
+<td>Anchor sets</td>
+<td><code>/api/public/anchor-sets/[anchoredValue]</code></td>
+<td>No account</td>
+<td>In progress, on the RFC 3161 branch</td>
+</tr>
+<tr>
+<td>Outbound</td>
+<td>Events to a Slack webhook; a DID health check every 15 minutes</td>
+<td>—</td>
+<td>In progress, on <code>dev</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Directory Structure Overview:</strong></li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Repository</th>
+<th>Layout</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>gami-app</td>
+<td><code>gami-webapp/src/app/</code> holds pages and API routes. <code>src/lib/</code> holds one folder per concern: <code>identity/</code>, <code>didwebvh/</code>, <code>bulk-import/</code>, <code>bulk-sign/</code>, <code>ots/</code>, <code>jobs/</code>, <code>verify/</code>, <code>db/</code>. The RFC 3161 branch adds <code>src/lib/tsa/</code> (client, protocol, intake, lease, attempt, offline validator, policy snapshot, trusted-list assessment, operator) and <code>src/lib/anchor/</code> (membership, record, seal).</td>
+</tr>
+<tr>
+<td>gami-hash</td>
+<td><code>internal/engine/</code> (walk, hash, resume, CSV contract), the Wails <code>frontend/</code>, and the Windows WPF project.</td>
+</tr>
+<tr>
+<td>gami-cli-verifier</td>
+<td><code>src/commands/</code> (verify, inspect), <code>src/domain/</code> (canonical form, Merkle, signature, DID, timestamp, Bitcoin), <code>src/adapters/</code>.</td>
+</tr>
+<tr>
+<td>gami-verifiable-seal</td>
+<td><code>src/routes/</code> (script, badge), <code>src/lib/</code> (origin allow-list, read-only query).</td>
+</tr>
+<tr>
+<td>gami-infra</td>
+<td>Terraform, Ansible, k3s manifests with Kustomize overlays and ArgoCD, and the Compose files.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="3.4-component-responsibilities-and-state" tabindex="-1">3.4 Component Responsibilities and State</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Responsibility</th>
+<th>State and stated gaps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>gami-hash</strong></td>
+<td>Walk a folder tree in a fixed order, SHA-256 every file, write one CSV manifest. No network, read-only.</td>
+<td>Built, 1.6.0, Apache-2.0.</td>
+</tr>
+<tr>
+<td><strong>submission-format</strong></td>
+<td>Define the package; ship templates and a dependency-free validator.</td>
+<td>Built. The portal does not validate packages.</td>
+</tr>
+<tr>
+<td><strong>Accounts and sign-in</strong></td>
+<td>Passkey or magic-link sign-in; roles <code>realm-admin</code>, <code>gami-operator</code>, <code>signing-officer</code>.</td>
+<td>Built. Session revocation on disable was an open finding.</td>
+</tr>
+<tr>
+<td><strong>Identity</strong></td>
+<td>did:webvh log with pre-rotation; enrol and revoke device keys; check hosting.</td>
+<td>Built. No recovery or witnesses.</td>
+</tr>
+<tr>
+<td><strong>Import pipeline</strong></td>
+<td>Parse CSV and XLSX, build chunks through a resumable job.</td>
+<td>Partial. All metadata becomes public; no disclosure step yet.</td>
+</tr>
+<tr>
+<td><strong>Record builder</strong></td>
+<td>Build one unsigned record per file hash and its canonical forms.</td>
+<td>Partial. Writes GPR v1. No schema validation before signing. OAPR v1 writer not started (ADR-030 stage B).</td>
+</tr>
+<tr>
+<td><strong>Signing</strong></td>
+<td>Build the signing tree, bind the WebAuthn assertion to its root.</td>
+<td>Built.</td>
+</tr>
+<tr>
+<td><strong>Worker and queues</strong></td>
+<td>Run imports, signing fan-out, the hourly OTS sweep and, on the branch, the <code>tsa-anchor</code> queue.</td>
+<td>Built for OTS; TSA leg in progress.</td>
+</tr>
+<tr>
+<td><strong>OTS leg</strong></td>
+<td>Submit the batch root to calendars, upgrade pending proofs.</td>
+<td>Partial. No overdue alert, no automatic resubmission.</td>
+</tr>
+<tr>
+<td><strong>TSA leg</strong></td>
+<td>Send the same root to the RFC 3161 authority; check nonce and imprint; store token, chain, revocation data and trusted-list assessment once per batch.</td>
+<td>In progress on <code>feat/rfc3161-worker-292</code>; demonstrated on staging on 10 and 11 December 2026.</td>
+</tr>
+<tr>
+<td><strong>oapr-validate</strong></td>
+<td>One shared package for four validation stages, used by the builder, the portal verifier and gami-verify.</td>
+<td>Proposed by the compliance report.</td>
+</tr>
+<tr>
+<td><strong>Verification engine</strong></td>
+<td>Check file hash, Merkle inclusion, signature, key status and each anchor.</td>
+<td>Built for one anchor. A top-level <code>valid</code> that ignored key status was rated critical (T-02).</td>
+</tr>
+<tr>
+<td><strong>Public verifier</strong></td>
+<td>Account-free pages and API for lookup by hash.</td>
+<td>Built. Edge rate limits since 23 September 2026.</td>
+</tr>
+<tr>
+<td><strong>API v1</strong></td>
+<td>Submissions, events, status and verification for machine clients.</td>
+<td>In progress, on <code>dev</code>.</td>
+</tr>
+<tr>
+<td><strong>gami-verifiable-seal</strong></td>
+<td>Serve a badge to allow-listed origins.</td>
+<td>Built.</td>
+</tr>
+<tr>
+<td><strong>gami-cli-verifier</strong></td>
+<td>Verify a file and its record with no Authentic Memory service.</td>
+<td>Built, 0.4.3. <code>--anchor-set</code> in progress.</td>
+</tr>
+<tr>
+<td><strong>gami-local</strong></td>
+<td>Build, sign, timestamp, export and verify on one workstation.</td>
+<td>In progress.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4.-information%2Fdata-viewpoint-(iso-42010)" tabindex="-1">4. Information/Data Viewpoint (ISO 42010)</h2>
+<p><em>Addresses: Data structures, database systems, permanence, caching, and data flow.</em></p>
+<h3 id="4.1-data-architecture" tabindex="-1">4.1 Data Architecture</h3>
+<p>Three models matter: the hosted store, the record the service writes today (GPR v1), and the record it is to write (OAPR v1).</p>
+<p><strong>As built: the hosted store, with the second-anchor tables</strong></p>
+<pre><code class="language-mermaid">erDiagram
+    INSTITUTIONS ||--o{ INSTITUTION_DOMAINS : &quot;has&quot;
+    INSTITUTIONS ||--o{ INSTITUTION_DID : &quot;has identity versions&quot;
+    INSTITUTION_DID ||--o{ DID_LOG_ENTRIES : &quot;hash-chained log&quot;
+    INSTITUTIONS ||--o{ GPRS : &quot;issues&quot;
+    INSTITUTIONS ||--o{ API_KEYS : &quot;holds, on dev&quot;
+    GPRS ||--|| RECORD_JSON : &quot;data column holds&quot;
+    GPRS }o--o| BATCH_ANCHORS : &quot;anchored_value, on branch&quot;
+    BATCH_ANCHORS ||--o{ ANCHOR_EVIDENCE : &quot;token, chain, CRL&quot;
+    ANCHOR_EVIDENCE }o--|| EVIDENCE_BLOBS : &quot;stored once by digest&quot;
+    BATCH_ANCHORS ||--o{ ANCHOR_ATTEMPTS : &quot;each request&quot;
+    PGBOSS_JOBS }o--o| GPRS : &quot;work on&quot;
+
+    INSTITUTIONS {
+        string embed_domains &quot;seal allow-list&quot;
+        boolean signing_test_mode
+    }
+    GPRS {
+        json data &quot;the record, source of truth&quot;
+        string status &quot;unsigned signed stamped upgraded&quot;
+        string anchored_value &quot;batch stamping root, on branch&quot;
+        string ots_error
+    }
+    RECORD_JSON {
+        string type &quot;gami-proof today&quot;
+        string schema &quot;v1&quot;
+    }
+    BATCH_ANCHORS {
+        string anchored_value &quot;64 hex&quot;
+        string type &quot;Rfc3161TimeStampToken&quot;
+        string status &quot;pending complete failed&quot;
+        datetime attested_time
+        string trust_basis
+    }
+    ANCHOR_EVIDENCE {
+        string role &quot;token chain crl ocsp trusted-list&quot;
+        string blob_digest
+    }
+    EVIDENCE_BLOBS {
+        string digest &quot;sha256&quot;
+        bytes der
+    }
+    ANCHOR_ATTEMPTS {
+        datetime at
+        string outcome
+        int http_status
+    }
+    PGBOSS_JOBS {
+        string queue &quot;import sign ots-upgrade tsa-anchor&quot;
+        string state
+    }
+</code></pre>
+<p><em>Figure 3. The hosted store. <code>gprs.data</code> holds each record as JSON and is the source of truth. The four anchor tables and <code>gprs.anchored_value</code> come from the ADR-030 technical design and exist only on the RFC 3161 branch. Tables for users, credentials and download tokens exist but are not drawn.</em></p>
+<ul>
+<li><strong>Why the token is stored per batch, not per record.</strong> One RFC 3161 token covers a whole batch root. Embedding it with its chain and revocation data in every record would cost 3.3 to 4.6 GB at the 552,897 records already signed in one test institution. The design stores evidence once in <code>evidence_blobs</code> and joins it to records by <code>anchored_value</code>. Records and anchor-set files carry the evidence when they are exported.</li>
+<li><strong>Schema management.</strong> Drizzle schema plus SQL migrations. Migrations 0001 and 0002 are on <code>dev</code> only.</li>
+</ul>
+<p><strong>As built: GPR v1, the record the code writes</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@context</code></td>
+<td><code>https://authenticmemory.org/schema/v1</code></td>
+</tr>
+<tr>
+<td><code>type</code>, <code>schema</code>, <code>id</code></td>
+<td><code>gami-proof</code>, <code>v1</code>, a <code>urn:uuid</code></td>
+</tr>
+<tr>
+<td><code>subject</code></td>
+<td><code>file_hash</code> (<code>sha256:</code> plus 64 hex), optional <code>filename</code>, a flat <code>metadata</code> map, all public</td>
+</tr>
+<tr>
+<td><code>proof</code></td>
+<td><code>created</code>, <code>key_id</code>, <code>public_key_hex</code>, <code>signature</code>, WebAuthn data, <code>batch_id</code>, signing <code>merkle_root</code> and <code>merkle_path</code>, and one <code>timestamp</code></td>
+</tr>
+<tr>
+<td><code>proof.timestamp</code></td>
+<td>One OpenTimestamps proof: <code>document_hash</code>, <code>submitted_at</code>, <code>upgraded</code>, <code>ots_data</code>, stamping <code>merkle_root</code> and <code>merkle_path</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The v1 context has drifted from the code.</strong> The live context at <code>/schema/v1</code> defines 25 terms, of which 10 match keys the code writes. Expanding a real v1 record as linked data keeps 6 of its 76 values (<a href="GPRv2-analysis/gpr-v1-context-drift-and-oapr-timestamps.html">context drift report</a>). Verification is unaffected, because nothing that is checked passes through JSON-LD. The proposed repair replaces the context at <code>/schema/v1</code> with an accurate, frozen one. That changes no signed byte.</p>
+<p><strong>Target: OAPR v1</strong></p>
+<pre><code class="language-mermaid">erDiagram
+    PROOF_RECORD ||--|| FILE : &quot;subject&quot;
+    PROOF_RECORD ||--|| ATTESTATION_PROOF : &quot;proof&quot;
+    PROOF_RECORD ||--o| ANCHORING : &quot;anchoring, outside both forms&quot;
+    PROOF_RECORD |o--o| PROOF_RECORD : &quot;parent replaces&quot;
+    WITHDRAWAL_NOTICE }o--|| PROOF_RECORD : &quot;withdraws&quot;
+    ANCHOR_SET }o..o{ PROOF_RECORD : &quot;matches by anchored value&quot;
+
+    FILE ||--|{ IDENTIFIER : &quot;identifiers&quot;
+    FILE ||--|{ FIXITY_ENTRY : &quot;fixity, one equals file_hash&quot;
+    FILE ||--o| FORMAT_DETAIL : &quot;format_detail&quot;
+    FILE ||--o| CUSTODY : &quot;custody&quot;
+    CUSTODY ||--o| COLLECTION : &quot;collection&quot;
+    CUSTODY ||--o| EXPORT : &quot;export&quot;
+    CUSTODY ||--o{ EVENT : &quot;events&quot;
+    FILE ||--o{ DESCRIPTION_BLOCK : &quot;descriptions&quot;
+
+    EVENT ||--|| IDENTIFIER : &quot;identifier&quot;
+    EVENT }o--o| SOFTWARE_AGENT : &quot;source_system&quot;
+    FIXITY_ENTRY }o--o| SOFTWARE_AGENT : &quot;computed_by&quot;
+    DESCRIPTION_BLOCK ||--o| CONTENT_COMMITMENT : &quot;encrypted or withheld&quot;
+
+    ANCHORING ||--|| COMMITMENT : &quot;commitment&quot;
+    ANCHORING ||--|{ ANCHOR_ENTRY : &quot;timestamps&quot;
+    ANCHOR_SET ||--|{ ANCHOR_ENTRY : &quot;timestamps&quot;
+    ANCHOR_ENTRY ||--o{ RENEWAL : &quot;renewals&quot;
+
+    PROOF_RECORD {
+        uri context &quot;versioned, frozen&quot;
+        string id &quot;urn:uuid&quot;
+        string type &quot;ProofRecord&quot;
+        string custodian &quot;DID, required&quot;
+        string parent &quot;nullable&quot;
+    }
+    FILE {
+        string file_hash &quot;sha256 + 64 hex&quot;
+        string filename
+        int size_bytes
+        string format &quot;MIME type&quot;
+        map metadata &quot;declared&quot;
+    }
+    IDENTIFIER {
+        string scheme
+        string value
+        string origin &quot;source or generated&quot;
+    }
+    FIXITY_ENTRY {
+        string checksum_type &quot;sha256 sha3-256 md5&quot;
+        string value
+    }
+    FORMAT_DETAIL {
+        string label
+        string version
+        uri registry &quot;PRONOM&quot;
+    }
+    EVENT {
+        string id &quot;urn:uuid&quot;
+        string type &quot;accession ingestion fixity_check&quot;
+        datetime ended_at &quot;or ended_on&quot;
+        string outcome &quot;success fail&quot;
+    }
+    DESCRIPTION_BLOCK {
+        string label &quot;always public&quot;
+        string format
+        uri conforms_to
+        json content &quot;public only&quot;
+        string content_encrypted &quot;JWE&quot;
+    }
+    CONTENT_COMMITMENT {
+        string method &quot;hmac-sha256&quot;
+        string value
+    }
+    ATTESTATION_PROOF {
+        datetime created
+        string key_id &quot;DID URL&quot;
+        string signature &quot;ed25519&quot;
+        string batch_id
+        string tree_algorithm &quot;sha256&quot;
+        string merkle_root &quot;signing tree&quot;
+    }
+    COMMITMENT {
+        digest document_digest &quot;algorithm + value&quot;
+        string tree_algorithm &quot;sha256&quot;
+        string merkle_root &quot;anchored value&quot;
+        list merkle_path
+    }
+    ANCHOR_ENTRY {
+        string id &quot;urn:uuid&quot;
+        string type &quot;OpenTimestampsProof or Rfc3161TimeStampToken&quot;
+        string status &quot;pending or complete&quot;
+        string trust_basis &quot;public-blockchain, trusted-third-party, qualified&quot;
+        list relies_on &quot;bitcoin, x509-pki, eu-trusted-list&quot;
+        datetime submitted_at
+        datetime attested_time
+        duration accuracy
+        bytes ots_proof &quot;detached .ots&quot;
+        bytes token &quot;DER TimeStampToken&quot;
+    }
+    RENEWAL {
+        string covers
+        datetime attested_time
+    }
+    WITHDRAWAL_NOTICE {
+        string type &quot;opr-withdrawal&quot;
+        string withdraws &quot;urn:uuid&quot;
+        string withdrawal_reason
+    }
+    ANCHOR_SET {
+        string type &quot;gami-anchor-set&quot;
+        string anchored_value
+        string batch_id
+    }
+</code></pre>
+<p><em>Figure 4. Entities of OAPR v1 as revised in December 2026. Attribute lists are abridged to the fields that carry the design.</em></p>
+<p>What OAPR v1 changes from GPR v1:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>GPR v1 as built</th>
+<th>OAPR v1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identity of the record</td>
+<td><code>type: gami-proof</code>, <code>schema: v1</code></td>
+<td><code>type: ProofRecord</code>; the version is carried by the context address</td>
+</tr>
+<tr>
+<td>Custodian</td>
+<td>Only inside <code>proof.key_id</code></td>
+<td><code>custodian</code>, a DID, required</td>
+</tr>
+<tr>
+<td>Fixity</td>
+<td>One <code>file_hash</code></td>
+<td><code>file_hash</code> kept, plus a PREMIS <code>fixity</code> list that must contain one entry equal to it and may add SHA3-256 and others</td>
+</tr>
+<tr>
+<td>File</td>
+<td>Hash and filename</td>
+<td>Required <code>identifiers</code> (each with <code>origin</code>: source or generated), <code>size_bytes</code>, <code>format</code>, <code>format_detail</code> linking PRONOM</td>
+</tr>
+<tr>
+<td>Custody</td>
+<td>None</td>
+<td>Optional <code>collection</code>, <code>export</code> and <code>events</code> imported from the source system, each event with an identifier</td>
+</tr>
+<tr>
+<td>Description</td>
+<td>Flat map, all public</td>
+<td>Description blocks, each public, encrypted (JWE, with a mandatory <code>content_commitment</code>) or withheld (HMAC commitment)</td>
+</tr>
+<tr>
+<td>Signature</td>
+<td><code>proof</code> holds signature and timestamp</td>
+<td><code>proof</code> is an <code>AttestationProof</code> and holds the signature only, with <code>tree_algorithm</code></td>
+</tr>
+<tr>
+<td>Anchors</td>
+<td>One <code>proof.timestamp</code>, OpenTimestamps only</td>
+<td>Top-level <code>anchoring</code>: one <code>commitment</code> and a <code>timestamps</code> list of typed entries</td>
+</tr>
+<tr>
+<td>Anchor evidence</td>
+<td>Base64 <code>ots_data</code></td>
+<td>Ecosystem-native evidence: <code>ots_proof</code> holds the detached <code>.ots</code> bytes, <code>token</code> holds the DER TimeStampToken</td>
+</tr>
+<tr>
+<td>Digests</td>
+<td>Prefixed strings</td>
+<td>One shape, <code>{algorithm, value}</code>, for every new digest</td>
+</tr>
+<tr>
+<td>Correction</td>
+<td><code>parent</code> written, never read</td>
+<td><code>parent</code> names the replaced record; a separate signed withdrawal notice with a reason from six values</td>
+</tr>
+<tr>
+<td>Old records</td>
+<td>—</td>
+<td>A v1 batch gets its second anchor in a separate anchor-set file that names the batch’s anchored value</td>
+</tr>
+<tr>
+<td>Vocabulary</td>
+<td>A context that matches 10 of 25 terms</td>
+<td>A JSON-LD 1.1 context with scoped, protected terms, mapping 91 properties to 12 vocabularies</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The two canonical forms and the anchored value.</strong> This is the part of the format most often misread.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Bytes</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Signed form</td>
+<td>The record without <code>anchoring</code>, without the signature and WebAuthn fields and without the batch fields, serialised with JCS (RFC 8785)</td>
+<td>SHA-256 gives the signing leaf</td>
+</tr>
+<tr>
+<td>Signing tree</td>
+<td>Leaves of one signing batch</td>
+<td>Root is <code>proof.merkle_root</code> and is the WebAuthn challenge</td>
+</tr>
+<tr>
+<td>Timestamp form</td>
+<td>The whole record without <code>anchoring</code>, serialised with JCS</td>
+<td>SHA-256 gives <code>commitment.document_digest</code></td>
+</tr>
+<tr>
+<td>Stamping tree</td>
+<td>Document digests of one stamping batch</td>
+<td>Root is <code>commitment.merkle_root</code>, the <strong>anchored value</strong></td>
+</tr>
+<tr>
+<td>Anchors</td>
+<td>Each entry in <code>timestamps</code></td>
+<td>Each attests the anchored value on its own. For a record stamped alone, the anchored value is the document digest.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The timestamp form covers the signature; the signature does not cover the anchors. That is what lets a second anchor, or a renewal, be added to records already signed.</p>
+<p><img src="assets/fig-03a-what-each-layer-covers.svg" alt="Figure 3a: Three nested boxes: signed form, signature, anchors"></p>
+<p><em>Figure 3a. What each layer covers. The signed form is fixed, the signature covers it, and the anchors cover both and can be added to.</em></p>
+<h3 id="4.2-anchor-entries-and-the-dual-anchor-profile" tabindex="-1">4.2 Anchor Entries and the Dual-Anchor Profile</h3>
+<p>Every anchor entry names what it is, how far along it is, and what it relies on:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>A <code>urn:uuid</code>, so other entries and renewals can refer to it</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td><code>OpenTimestampsProof</code> or <code>Rfc3161TimeStampToken</code>; an entry of an unknown type carries its own <code>@context</code></td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td><code>pending</code> or <code>complete</code></td>
+</tr>
+<tr>
+<td><code>trust_basis</code></td>
+<td><code>public-blockchain</code>, <code>trusted-third-party</code> or, for an eIDAS-qualified token, a qualified basis</td>
+</tr>
+<tr>
+<td><code>relies_on</code></td>
+<td>What must hold for the entry to count: <code>bitcoin</code>, <code>x509-pki</code>, <code>eu-trusted-list</code></td>
+</tr>
+<tr>
+<td><code>submitted_at</code>, <code>attested_time</code>, <code>accuracy</code></td>
+<td>When it was sent, the time it attests, and the stated precision (Bitcoin: <code>PT2H</code>)</td>
+</tr>
+<tr>
+<td><code>ots_proof</code> or <code>token</code></td>
+<td>The evidence itself, in the form its own ecosystem’s tools read</td>
+</tr>
+<tr>
+<td><code>qualified_claim</code></td>
+<td><code>false</code> for FreeTSA tokens; the verifier labels them “trusted third party”</td>
+</tr>
+<tr>
+<td><code>renewals</code></td>
+<td>Later anchors over the same value with stronger algorithms</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The dual-anchor profile.</strong> A record is <strong>complete</strong> when it has at least one complete Bitcoin anchor and at least one complete anchor that does not rely on Bitcoin. A record whose token is complete and whose Bitcoin proof is still pending is <strong>issued</strong>: it can be published, and it states a time, but it is not yet complete. The profile is a rule over the record, not part of the record’s syntax, so records that hold only one anchor remain valid OAPR.</p>
+<p><strong>Two releases of the second anchor</strong> (<a href="Anchoring-alternatives/ADR-030-eidas-qualified-rfc-3161-time-anchor.html">ADR-030</a>, <a href="Anchoring-alternatives/adr-030-freetsa-interim-plan.html">interim plan</a>):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Release</th>
+<th>Authority</th>
+<th>Entry</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RFC 3161 v1</td>
+<td>FreeTSA, rate-limited to 1 request per second, revocation by CRL</td>
+<td><code>trust_basis: trusted-third-party</code>, <code>qualified_claim: false</code></td>
+<td>In progress on a branch. FreeTSA answered every request with HTTP 500 on 9 December 2026.</td>
+</tr>
+<tr>
+<td>RFC 3161 v2</td>
+<td>An eIDAS-qualified authority: Disig primary, Izenpe standby (proposed)</td>
+<td>Qualified, with a trusted-list snapshot digest</td>
+<td>Planned; committed for 31 December 2026</td>
+</tr>
+</tbody>
+</table></div>
+<p>ADR-030 delivers this in two stages. <strong>Stage A</strong> writes anchor-set files beside the v1 records the service still issues. <strong>Stage B</strong> adds the OAPR v1 writer, which puts the entries into the record itself.</p>
+<h3 id="4.3-vocabulary%2C-context-and-validation" tabindex="-1">4.3 Vocabulary, Context and Validation</h3>
+<p><strong>Vocabulary layers.</strong> PROV-O supplies entity, activity and agent. PREMIS 3 with the Library of Congress vocabularies supplies file, event, fixity, identifier and format. DCMI, EBU Core (<code>ebucore:hasMimeType</code>), SKOS and schema.org fill the rest, and the W3C Security vocabulary covers the proof. The <code>oapr:</code> namespace adds only record, proof, commitment and anchor terms. In the 2.0.2 draft it was <code>opr:</code>. C2PA is not a layer: a manifest is evidence a record may refer to by hash.</p>
+<p><img src="assets/fig-04a-vocabulary-layers.svg" alt="Figure 4a: Three stacked vocabulary layers with C2PA beside them"></p>
+<p><em>Figure 4a. The vocabulary layers. C2PA stands beside the stack and is not part of it.</em></p>
+<p><strong>Short keys are signed; namespaced keys are a view.</strong> The record is signed and checked in its short-key JSON form. The context maps each key to its namespaced property, so a linked-data consumer can expand it. The <a href="GPRv2-analysis/oapr-jsonld-and-json-schema-compliance.html">compliance report</a> found the December sample to be sound JSON-LD (393 statements). It also found that the namespaced form hides typos and that the draft context needs four repairs. The context’s placeholder address, <code>https://authenticmemory.org/ns/oapr/draft-2026-12</code>, returns 404.</p>
+<p><strong>Context rules</strong> (from the <a href="GPRv2-analysis/gpr-v1-context-drift-and-oapr-timestamps.html">context drift report</a>):</p>
+<ul>
+<li>Terms are scoped and protected, so one record cannot redefine another’s keys.</li>
+<li>Contexts are immutable and versioned, and verifiers bundle them instead of fetching them at check time.</li>
+<li>Every entry in a list carries an <code>id</code>. A <code>timestamps</code> list may hold a reference to an entry stored elsewhere, such as an anchor set.</li>
+<li>Mutation rules are exact: only <code>anchoring</code> may change after signing, and only by adding entries, completing a pending entry or adding renewals.</li>
+</ul>
+<p><strong>Validation in four stages.</strong> There is no real OAPR JSON Schema yet. The 2.0.2 schema rejects all six December samples. In the compliance test, JSON-LD processing caught 1 of 10 damaged copies of a record, and a trial JSON Schema caught 9. The report proposes:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Checks</th>
+<th>At signing</th>
+<th>At verification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. JSON</td>
+<td>Parses, UTF-8, no duplicate keys</td>
+<td>Blocks</td>
+<td>Advisory</td>
+</tr>
+<tr>
+<td>2. JSON Schema</td>
+<td>Required members, types, enumerations</td>
+<td>Blocks</td>
+<td>Advisory</td>
+</tr>
+<tr>
+<td>3. Consistency</td>
+<td>Fixity contains <code>file_hash</code>; digests agree; entry ids unique; profile rules</td>
+<td>Blocks</td>
+<td>Advisory</td>
+</tr>
+<tr>
+<td>4. JSON-LD</td>
+<td>Expands without loss against the bundled context</td>
+<td>Blocks</td>
+<td>Advisory</td>
+</tr>
+</tbody>
+</table></div>
+<p>Rules have stable IDs (<code>OAPR-S-nnn</code> for schema, <code>OAPR-C-nnn</code> for consistency) and ship as one package, <code>@authenticmemory/oapr-validate</code>, shared by the builder, the portal verifier and gami-verify. At verification the stages are advisory, because a record that fails a schema rule may still carry a valid signature and valid anchors, and the verifier must report those.</p>
+<p><strong>Other data objects</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Form</th>
+<th>Holder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hash manifest</td>
+<td>CSV from gami-hash</td>
+<td>Institution</td>
+</tr>
+<tr>
+<td>Submission package</td>
+<td><code>manifest.json</code> plus <code>records.csv</code> or <code>records.xlsx</code></td>
+<td>Institution, then portal</td>
+</tr>
+<tr>
+<td>DID log</td>
+<td><code>did.jsonl</code>, hash-chained, with pre-rotation</td>
+<td>Institution domain; a copy in <code>did_log_entries</code></td>
+</tr>
+<tr>
+<td>Detached timestamp</td>
+<td><code>.ots</code> file</td>
+<td>Portal, institution</td>
+</tr>
+<tr>
+<td>Time-stamp token</td>
+<td>DER <code>.tsr</code> or the <code>token</code> member</td>
+<td>Portal (once per batch), institution, record</td>
+</tr>
+<tr>
+<td>Anchor-set file</td>
+<td><code>gami-anchor-set</code> JSON for a v1 batch</td>
+<td>Portal, <code>/api/public/anchor-sets/…</code></td>
+</tr>
+<tr>
+<td>Withdrawal notice</td>
+<td>Signed and anchored <code>opr-withdrawal</code> JSON</td>
+<td>Institution, portal</td>
+</tr>
+<tr>
+<td>Trusted-list snapshot</td>
+<td>Archived XML and its digest</td>
+<td>Portal, trust-list steward</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="4.4-database-decisions" tabindex="-1">4.4 Database Decisions</h3>
+<ul>
+<li><strong>Primary Database:</strong> PostgreSQL 18 through Drizzle (<a href="ADRs-tech-stack/index.html">ADR-315</a>), keyed for lookup by the 64-character file hash. It is the system of record and the only durable copy of the records Authentic Memory holds.</li>
+<li><strong>Queue:</strong> pg-boss in the same database (<a href="ADRs-tech-stack/index.html">ADR-320</a>), so a job and the rows it changes can be committed together.</li>
+<li><strong>Object storage:</strong> a private S3-compatible bucket at Hetzner (Falkenstein) for bulk uploads and backups (<a href="ADRs-tech-stack/index.html">ADR-325</a>).</li>
+<li><strong>Caching Strategy:</strong> no cache layer. DID resolution is cached inside the verification engine. Contexts are to be bundled with verifiers.</li>
+<li><strong>Retention:</strong> records are meant to be permanent. Withdrawal does not delete; it adds a notice.</li>
+<li><strong>Sizing (design estimates):</strong> 1 to 3 KB per v1 record. An OAPR record with a full custody history is larger; token evidence is stored once per batch, not per record.</li>
+</ul>
+<h3 id="4.5-what-a-record-proves" tabindex="-1">4.5 What a Record Proves</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Evidence in the record</th>
+<th>Limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Integrity</td>
+<td>SHA-256 of the file, repeated in <code>fixity</code></td>
+<td>Exact bytes only</td>
+</tr>
+<tr>
+<td>Attestation</td>
+<td>Ed25519 signature by a key in the custodian’s DID log</td>
+<td>The link from key to institution rests on control of a domain</td>
+</tr>
+<tr>
+<td>Inclusion</td>
+<td>The two Merkle paths</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Existence in time</td>
+<td>Each anchor entry, checked on its own</td>
+<td>A bound: no later than the attested time. Bitcoin to about two hours; a token to its stated accuracy.</td>
+</tr>
+<tr>
+<td>Custody history and description</td>
+<td>Declared by the custodian and signed</td>
+<td>Declared, not verified</td>
+</tr>
+</tbody>
+</table></div>
+<p><img src="assets/fig-04b-what-a-record-proves.svg" alt="Figure 4b: Five claims in a row, four proven and one declared"></p>
+<p><em>Figure 4b. What a record proves, with its evidence and its limit.</em></p>
+<p>With a qualified token, eIDAS Article 41(2) gives a rebuttable presumption of the time and integrity of the stamped data, which is the batch root. The step from file to root is the Merkle path, which a court weighs as ordinary evidence. The Bitcoin anchor has at most Article 41(1). This reading is in <a href="Anchoring-alternatives/adr-030-implementation.html">ADR-030 implementation</a> and needs review by counsel.</p>
+<h2 id="5.-deployment%2Fphysical-viewpoint-(iso-42010)" tabindex="-1">5. Deployment/Physical Viewpoint (ISO 42010)</h2>
+<p><em>Addresses: How the logical components are mapped onto physical hardware, cloud instances, or container networks.</em></p>
+<h3 id="5.1-infrastructure-architecture" tabindex="-1">5.1 Infrastructure Architecture</h3>
+<pre><code class="language-mermaid">graph TB
+    subgraph InstNet[&quot;Institution network&quot;]
+        Workstation[&quot;Archivist workstation&lt;br/&gt;gami-hash, browser, gami-local&quot;]
+        Storage[(&quot;Archive storage&lt;br/&gt;originals stay here&quot;)]
+        YubiKey[&quot;Hardware keys&lt;br/&gt;primary + backup&quot;]
+        WebServer[&quot;Institution web server&lt;br/&gt;/.well-known/did.jsonl&quot;]
+    end
+
+    subgraph Internet[&quot;Public internet&quot;]
+        VerifierDevice[&quot;Verifier device&lt;br/&gt;browser or gami-verify&quot;]
+        Cloudflare[&quot;Cloudflare edge, Project Galileo&lt;br/&gt;DNSSEC, WAF, rate limits&quot;]
+    end
+
+    subgraph Hetzner[&quot;Hetzner, Germany&quot;]
+        subgraph ProdHost[&quot;Production server&quot;]
+            Caddy[&quot;Caddy&lt;br/&gt;TLS, host routing&quot;]
+            WebApp[&quot;gami-webapp container&lt;br/&gt;portal, verifier, API&quot;]
+            WorkerC[&quot;gami-worker container&lt;br/&gt;pg-boss queues, OTS, TSA&quot;]
+            SealProd[&quot;gami-verifiable-seal&quot;]
+            Pg[(&quot;PostgreSQL 18&lt;br/&gt;system of record&quot;)]
+        end
+        K3s[&quot;k3s + ArgoCD path&lt;br/&gt;also promoted to production 27 Nov&quot;]
+        subgraph StgHost[&quot;Staging server, own host since July 2026&quot;]
+            Stg[&quot;Staging stack under ArgoCD&lt;br/&gt;RFC 3161 demo 10 and 11 Dec&quot;]
+        end
+        ObjStore[(&quot;Object storage, Falkenstein&lt;br/&gt;bulk uploads, backups&quot;)]
+    end
+
+    subgraph ThirdParty[&quot;Third-party services&quot;]
+        Calendars[&quot;OpenTimestamps calendars&quot;]
+        Bitcoin[(&quot;Bitcoin network&quot;)]
+        TSAs[&quot;RFC 3161 authority&lt;br/&gt;FreeTSA, then a qualified EU authority&quot;]
+        TL[&quot;EU trusted lists&quot;]
+        Smtp[&quot;SMTP provider&quot;]
+        GitHubRel[&quot;GitHub: source, Actions,&lt;br/&gt;container registry, releases&quot;]
+        Sites[&quot;Netlify website,&lt;br/&gt;GitHub Pages docs&quot;]
+    end
+
+    Storage --- Workstation
+    YubiKey --- Workstation
+    Workstation --&gt;|&quot;HTTPS&quot;| Cloudflare
+    VerifierDevice --&gt;|&quot;HTTPS&quot;| Cloudflare
+    Cloudflare --&gt;|&quot;origin locked to Cloudflare ranges&quot;| Caddy
+    Caddy --&gt; WebApp
+    Caddy --&gt; SealProd
+    WebApp --&gt; Pg
+    WorkerC --&gt; Pg
+    SealProd --&gt;|&quot;read-only role&quot;| Pg
+    Workstation --&gt;|&quot;presigned PUT&quot;| ObjStore
+    WorkerC --&gt; ObjStore
+    Pg --&gt;|&quot;backup&quot;| ObjStore
+    WorkerC --&gt;|&quot;HTTPS&quot;| Calendars
+    Calendars --&gt; Bitcoin
+    WorkerC -.-&gt;|&quot;timestamp-query, 1 per second&quot;| TSAs
+    WorkerC -.-&gt;|&quot;snapshot&quot;| TL
+    WebApp --&gt;|&quot;SMTP&quot;| Smtp
+    WebApp --&gt;|&quot;HTTPS GET did.jsonl&quot;| WebServer
+    VerifierDevice --&gt;|&quot;HTTPS&quot;| WebServer
+    VerifierDevice --&gt;|&quot;headers or explorers&quot;| Bitcoin
+    GitHubRel --&gt;|&quot;images, manual deploy&quot;| ProdHost
+    GitHubRel -.-&gt;|&quot;ArgoCD sync&quot;| K3s
+    GitHubRel --&gt;|&quot;ArgoCD sync&quot;| Stg
+    GitHubRel --&gt; Sites
+    Sites --&gt;|&quot;signed binaries&quot;| Workstation
+
+    classDef progress fill:#F2EFE6,stroke:#111111,stroke-dasharray: 5 5,color:#111111
+    classDef risk fill:#F2EFE6,stroke:#D7261E,stroke-width:3px,color:#111111
+    class TSAs,TL progress
+    class K3s risk
+</code></pre>
+<p><em>Figure 5. Deployment. Production runs as a Docker Compose stack behind Caddy on one server, deployed by a manual GitHub workflow. A k3s and ArgoCD path also exists and was promoted to production on the same day; the red outline marks that unresolved conflict. Dashed elements are in progress. No IP addresses are given; gami-infra keeps them out of its public repository.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Node</th>
+<th>Runs</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Institution workstation</td>
+<td>gami-hash, a browser, later gami-local</td>
+<td>gami-hash builds for Windows, Linux and macOS.</td>
+</tr>
+<tr>
+<td>Institution web server</td>
+<td><code>/.well-known/did.jsonl</code></td>
+<td>Publishing depends on the institution’s IT.</td>
+</tr>
+<tr>
+<td>Cloudflare edge</td>
+<td>DNSSEC and WAF since 22 September 2026; edge rate limits since 23 September 2026</td>
+<td>Under Project Galileo (<a href="ADRs-tech-stack/index.html">ADR-350</a>). The origin accepts traffic only from Cloudflare’s address ranges.</td>
+</tr>
+<tr>
+<td>Production server</td>
+<td>Caddy, the web container, the worker container, the seal, PostgreSQL</td>
+<td>Hetzner, Germany (<a href="ADRs-tech-stack/index.html">ADR-340</a>); Compose and Caddy (<a href="ADRs-tech-stack/index.html">ADR-345</a>). The worker can move to its own server.</td>
+</tr>
+<tr>
+<td>Staging server</td>
+<td>The same stack under k3s and ArgoCD</td>
+<td>Separate server since 13 July 2026 (<a href="ADRs-tech-stack/index.html">ADR-355</a>). Ran the RFC 3161 demonstration on 10 and 11 December 2026.</td>
+</tr>
+<tr>
+<td>Object storage</td>
+<td>Bulk uploads; backups</td>
+<td>Hetzner Object Storage, Falkenstein. A restore has not been tested.</td>
+</tr>
+<tr>
+<td>Third parties</td>
+<td>Calendars, Bitcoin, an RFC 3161 authority, the EU trusted lists, SMTP, GitHub, Netlify</td>
+<td>Authentic Memory runs no calendar, no Bitcoin node and no time-stamping authority.</td>
+</tr>
+</tbody>
+</table></div>
+<p><img src="assets/fig-05b-two-deployment-stories.svg" alt="Figure 5b: Two deployments side by side: Caddy and docker-compose on one host, and ArgoCD with Kustomize overlays"></p>
+<p><em>Figure 5b. The two deployment paths. On 27 November 2026 both deployed production; which one serves traffic must be settled (see section 10).</em></p>
+<h3 id="5.2-ci%2Fcd-pipeline" tabindex="-1">5.2 CI/CD Pipeline</h3>
+<ul>
+<li><strong>Orchestration / Tooling:</strong> GitHub for source, review, Actions, the container registry and releases (<a href="ADRs-tech-stack/index.html">ADR-360</a>). Production is deployed by a manually triggered workflow over SSH. Staging is synced by ArgoCD from gami-infra. Hosts are provisioned with Terraform and Ansible.</li>
+<li><strong>Supply chain:</strong> cryptographic and authentication dependencies are pinned exactly, and only releases at least two weeks old are taken (<a href="ADRs-tech-stack/index.html">ADR-330</a>). The <code>dev</code> branch of gami-app has no lockfile, so its installs are not reproducible.</li>
+<li><strong>Releases:</strong> tool binaries are signed, with published checksums and provenance (<a href="ADRs-tech-stack/index.html">ADR-375</a>). gami-verify also publishes to npm.</li>
+<li><strong>Validation in CI:</strong> the proposed <code>oapr-validate</code> package would run the four stages against every sample and fixture. It is not built.</li>
+</ul>
+<h2 id="6.-security-viewpoint-(iso-42010)" tabindex="-1">6. Security Viewpoint (ISO 42010)</h2>
+<p><em>Addresses: Threat vectors, authentication boundaries, and data protection mechanisms.</em></p>
+<h3 id="6.1-authentication-flow" tabindex="-1">6.1 Authentication Flow</h3>
+<p>Two things are authenticated and they are kept apart: the person signing in, and the institution signing a batch. A stolen session cannot produce an institutional signature, because signing needs the hardware key, its PIN and a touch.</p>
+<pre><code class="language-mermaid">sequenceDiagram
+    autonumber
+    actor Officer as Signing officer
+    participant Key as Hardware key
+    participant Browser as Portal in browser
+    participant App as gami-app web
+    participant DB as PostgreSQL
+    participant Domain as Institution domain
+
+    rect rgb(242, 239, 230)
+    Note over Officer,DB: Sign-in, no password, no external identity provider
+    Officer-&gt;&gt;Browser: Open the portal
+    alt Passkey
+        Browser-&gt;&gt;App: WebAuthn sign-in assertion
+    else Magic link
+        App--&gt;&gt;Officer: Email with single-use token
+        Officer-&gt;&gt;App: Follow link
+    end
+    App--&gt;&gt;Browser: NextAuth session with role
+    end
+
+    rect rgb(230, 236, 245)
+    Note over Officer,Domain: Signing a batch: the signing key never leaves the hardware
+    Officer-&gt;&gt;Browser: Review batch and its description blocks, choose Sign
+    Browser-&gt;&gt;App: Request step-up challenge
+    App-&gt;&gt;Domain: Fetch did.jsonl
+    Domain--&gt;&gt;App: Hosted log
+    App-&gt;&gt;App: Refuse unpublished, retired or&lt;br/&gt;mismatched key, or stale hosting
+    App-&gt;&gt;DB: Load unsigned records, build signing tree
+    App--&gt;&gt;Browser: Challenge = signing Merkle root
+    Browser-&gt;&gt;Key: WebAuthn get, PIN and touch
+    Officer-&gt;&gt;Key: Enter PIN, touch
+    Key--&gt;&gt;Browser: Ed25519 signature
+    Browser-&gt;&gt;App: Assertion
+    App-&gt;&gt;DB: Rebuild tree, check the assertion&lt;br/&gt;covers exactly this root
+    App-&gt;&gt;DB: Write signature and per-record path, status = signed
+    App-&gt;&gt;DB: Enqueue anchoring for the batch
+    App--&gt;&gt;Browser: Batch signed
+    end
+</code></pre>
+<p><em>Figure 6. Sign-in and batch signing. The Merkle root of the batch is the WebAuthn challenge, so one touch covers every record in the batch. Anchoring is queued, not done in the request.</em></p>
+<p><img src="assets/fig-06a-two-authentications.svg" alt="Figure 6a: A person signing in to get a session, and a hardware key producing a signature, kept apart by a dashed line"></p>
+<p><em>Figure 6a. The two authentications of Figure 6, reduced to their credentials and results.</em></p>
+<p>Verification needs no authentication. With two anchors, it runs one check per anchor and reports each on its own line.</p>
+<pre><code class="language-mermaid">sequenceDiagram
+    autonumber
+    actor Reader as Reader
+    participant RB as Reader browser
+    participant Pub as Public verifier
+    participant Eng as Verification engine
+    participant DB as Record index
+    participant Domain as Institution domain
+    participant BTC as Bitcoin headers
+    participant TL as Trust store and EU lists
+
+    Note over Reader,TL: Lookup mode, hosted. The file never leaves the device.
+    Reader-&gt;&gt;RB: Drop file on the verifier
+    RB-&gt;&gt;RB: SHA-256 in a Web Worker
+    RB-&gt;&gt;Pub: Hash only
+    Pub-&gt;&gt;DB: Look up record by file hash
+    alt No record
+        Pub--&gt;&gt;RB: Not found, which is not a verdict of fake
+    else Record found
+        DB--&gt;&gt;Eng: Record and anchor evidence
+        Eng-&gt;&gt;Eng: 0. Validate: JSON, schema, consistency (advisory)
+        Eng-&gt;&gt;Eng: 1. File hash equals subject.file_hash
+        Eng-&gt;&gt;Eng: 2. Signed form, leaf, signing path to root
+        Eng-&gt;&gt;Eng: 3. Root equals WebAuthn challenge, verify Ed25519
+        Eng-&gt;&gt;Domain: 4. Resolve key_id, check key status
+        Domain--&gt;&gt;Eng: did.jsonl
+        Eng-&gt;&gt;Eng: 5. Timestamp form, document digest, stamping path to anchored value
+        par Each anchor on its own
+            Eng-&gt;&gt;BTC: 6a. OTS proof over anchored value against a block header
+            BTC--&gt;&gt;Eng: Header and height
+        and
+            Eng-&gt;&gt;TL: 6b. Token signature, imprint equals anchored value,&lt;br/&gt;chain, revocation, qualified status at issuance
+            TL--&gt;&gt;Eng: Chain and status
+        end
+        Eng--&gt;&gt;Pub: Per-check results, one line per anchor
+        Pub--&gt;&gt;RB: Institution, key status, each anchor with its time,&lt;br/&gt;precision and trust basis, declared metadata labelled as declared
+    end
+
+    Note over Reader,TL: Direct mode. gami-verify runs the same checks with no Authentic Memory service.&lt;br/&gt;For a v1 record it reads the second anchor from an anchor-set file.
+</code></pre>
+<p><em>Figure 7. Verification with two anchors. Checks 6a and 6b are independent; one failing does not hide the other, and their times are never merged.</em></p>
+<p><img src="assets/fig-07a-six-checks.svg" alt="Figure 7a: Six numbered checks in a row, coloured by what each needs"></p>
+<p><em>Figure 7a. The checks of Figure 7 and what each one needs (drawn for one anchor; check 6 now runs once per anchor).</em></p>
+<h3 id="6.2-security-measures" tabindex="-1">6.2 Security Measures</h3>
+<ul>
+<li><strong>Secrets Management:</strong>
+<ul>
+<li>Institutional signing keys are Ed25519 WebAuthn credentials on hardware keys, primary and backup. Authentic Memory never holds them (<a href="ADRs-cryptography/ADR-120-hardware-key-webauthn-signing.html">ADR-120</a>).</li>
+<li>The did:webvh update key is wrapped with the hardware key’s PRF secret, one ciphertext per device.</li>
+<li>Encrypted description blocks use JWE. Key wrapping with X25519 is an open decision.</li>
+<li>Release signing keys protect tool downloads (<a href="ADRs-tech-stack/index.html">ADR-375</a>).</li>
+</ul>
+</li>
+<li><strong>Network Boundaries:</strong>
+<ul>
+<li>Every public host sits behind Cloudflare, and the origin accepts only Cloudflare’s ranges (<a href="ADRs-tech-stack/index.html">ADR-350</a>).</li>
+<li>gami-hash makes no network connections. gami-local listens on loopback only.</li>
+<li>The portal and the public verifier are one application on two hostnames; they share a failure domain.</li>
+<li>The seal checks the browser’s <code>Origin</code> against each institution’s allow-list and reads through a read-only role.</li>
+<li>The worker makes the only outbound calls to anchors, and sends only a 32-byte root.</li>
+</ul>
+</li>
+<li><strong>Trust boundaries and what protects each:</strong></li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Boundary</th>
+<th>Control</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Person to portal</td>
+<td>Passkey or single-use magic link; roles; step-up with PIN and touch</td>
+<td>Built</td>
+</tr>
+<tr>
+<td>Institution to record</td>
+<td>Signature bound to the exact batch root; signing refused for unpublished or retired keys</td>
+<td>Built</td>
+</tr>
+<tr>
+<td>Key to institution</td>
+<td>did:webvh log on the institution’s domain, with pre-rotation</td>
+<td>Built. Witnesses and recovery not built.</td>
+</tr>
+<tr>
+<td>Record to time, Bitcoin</td>
+<td>OpenTimestamps proof against block headers</td>
+<td>Built</td>
+</tr>
+<tr>
+<td>Record to time, authority</td>
+<td>RFC 3161 token: nonce, imprint, chain, revocation, trusted-list status at issuance</td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>Authority to qualified status</td>
+<td>Trusted-list snapshot archived and its digest stored; a trust-list steward</td>
+<td>Planned for RFC 3161 v2</td>
+</tr>
+<tr>
+<td>Verifier result to reader</td>
+<td>Per-check results, proven and declared kept apart</td>
+<td>Partial. Gating the top-level result on key status was rated critical (T-02).</td>
+</tr>
+<tr>
+<td>Record to linked-data consumer</td>
+<td>Frozen, bundled, protected contexts</td>
+<td>Proposed. The v1 context is inaccurate; the OAPR context address returns 404.</td>
+</tr>
+</tbody>
+</table></div>
+<p><img src="assets/fig-07b-four-links-of-trust.svg" alt="Figure 7b: Institution, key, record and time joined in a row, with a red link from the record down to the reader"></p>
+<p><em>Figure 7b. Four trust boundaries drawn as links. The red link from the verifier result to the reader is risk T-02.</em></p>
+<ul>
+<li><strong>Privacy:</strong>
+<ul>
+<li>No content is stored. Public records still disclose holdings.</li>
+<li>OAPR v1 lets each description block be public, encrypted or withheld. Labels are always public, so the label itself must not carry personal data.</li>
+<li>A withdrawal notice with reason <code>published-in-error</code> or <code>no-longer-held</code> stops a record being shown as current. It cannot recall copies already made.</li>
+</ul>
+</li>
+<li><strong>Cryptographic lifetime:</strong>
+<ul>
+<li>Ed25519 is not quantum-safe. Each anchor bounds the damage, because a later forgery cannot be placed before the attested time.</li>
+<li><code>renewals</code> hold later anchors with stronger algorithms; SHA3-256 can already appear in <code>fixity</code> (<a href="ADRs-cryptography/ADR-100-sha256-file-fingerprint-v2.html">ADR-100</a>).</li>
+<li>A qualified token’s presumption lasts while it can be validated, so chain, revocation and trusted-list evidence are kept and renewal is planned.</li>
+</ul>
+</li>
+</ul>
+<h2 id="7.-performance-%26-concurrency-viewpoint-(iso-42010)" tabindex="-1">7. Performance &amp; Concurrency Viewpoint (ISO 42010)</h2>
+<p><em>Addresses: Scalability, error handling, rate limiting, and system observation mechanisms.</em></p>
+<p>A record has two kinds of state: where it is in the build (unsigned, signed), and how far each anchor has got. The dual-anchor profile combines them into <strong>issued</strong> and <strong>complete</strong>.</p>
+<pre><code class="language-mermaid">stateDiagram-v2
+    [*] --&gt; Unsigned: import job builds record
+    Unsigned --&gt; Signed: batch-sign, one key touch per batch
+    Signed --&gt; Anchoring: worker sends batch root to each anchor
+
+    state Anchoring {
+        [*] --&gt; BothPending
+        BothPending --&gt; TokenComplete: token returned in seconds
+        BothPending --&gt; BitcoinComplete: block confirmed in hours
+        TokenComplete --&gt; BothComplete: block confirmed
+        BitcoinComplete --&gt; BothComplete: token returned
+    }
+
+    Anchoring --&gt; Issued: token complete, Bitcoin pending
+    Issued --&gt; Complete: Bitcoin complete
+    Anchoring --&gt; Complete: both complete
+    Complete --&gt; Renewed: renewal added (PLANNED)
+    Complete --&gt; Replaced: successor names it in parent
+    Complete --&gt; Withdrawn: signed withdrawal notice
+
+    note right of Issued
+        Publishable, with a time.
+        Not yet dual-anchored.
+    end note
+    note right of Complete
+        At least one complete Bitcoin anchor and
+        one complete anchor that does not rely on Bitcoin.
+        Only anchoring may change from here.
+    end note
+</code></pre>
+<p><em>Figure 8. Record and anchor states under OAPR v1. As built today, a record moves Unsigned, Signed, Stamped (OTS pending), Upgraded (OTS complete); the token leg, the issued state and the states below Complete are in progress or proposed.</em></p>
+<p><img src="assets/fig-08a-record-states.svg" alt="Figure 8a: Four built record states in a row, leading to four dashed states that are not built"></p>
+<p><em>Figure 8a. The states as built in v1, with the time each step takes.</em></p>
+<pre><code class="language-mermaid">sequenceDiagram
+    autonumber
+    participant API as gami-app web
+    participant Q as pg-boss
+    participant W as Worker
+    participant DB as PostgreSQL
+    participant Cal as OTS calendars
+    participant BTC as Bitcoin
+    participant TSA as RFC 3161 authority
+
+    API-&gt;&gt;Q: Batch signed: enqueue anchoring
+    Q-&gt;&gt;W: Job for batch
+    W-&gt;&gt;W: anchorRoot: stamping tree over document digests
+
+    par OpenTimestamps leg
+        W-&gt;&gt;Cal: Submit anchored value
+        alt a calendar accepts
+            Cal--&gt;&gt;W: Pending attestation
+            W-&gt;&gt;DB: OTS entry pending
+        else all unreachable
+            W-&gt;&gt;DB: Record error, retry later
+        end
+    and RFC 3161 leg, tsa-anchor queue
+        W-&gt;&gt;DB: Take lease on the batch, write attempt
+        W-&gt;&gt;TSA: TimeStampReq: SHA-256 of anchored value, nonce, cert requested
+        alt Granted
+            TSA--&gt;&gt;W: TimeStampResp with token
+            W-&gt;&gt;W: Check status, nonce, imprint, chain, revocation
+            W-&gt;&gt;DB: batch_anchors complete, token, chain and CRL to evidence_blobs
+        else Error or HTTP 500
+            W-&gt;&gt;DB: anchor_attempts failed, back off and retry
+        end
+    end
+
+    Cal-&gt;&gt;BTC: Aggregated root in one transaction
+    loop hourly sweep
+        W-&gt;&gt;Cal: Upgrade pending proofs
+        alt block confirmed
+            Cal--&gt;&gt;W: Complete proof and height
+            W-&gt;&gt;DB: OTS entry complete
+        else not yet
+            Cal--&gt;&gt;W: Still pending
+        end
+    end
+    W-&gt;&gt;DB: Batch issued when token complete, complete when both are
+</code></pre>
+<p><em>Figure 9. Anchoring with two legs. The two legs run independently: a failing authority does not hold up Bitcoin, and a slow block does not hold up the token. <code>anchorRoot()</code> replaces <code>stampHash()</code> at its three call sites on the RFC 3161 branch.</em></p>
+<h3 id="7.1-scalability-constraints" tabindex="-1">7.1 Scalability Constraints</h3>
+<ul>
+<li><strong>Known Bottlenecks:</strong></li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bottleneck</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One application serves portal, verifier and API</td>
+<td>Load on the public verifier reaches the portal. Edge rate limits now absorb most of it.</td>
+</tr>
+<tr>
+<td>FreeTSA allows 1 request per second and has failed for whole periods</td>
+<td>Fine for a few roots a day; a backlog must queue, and the record stays at “Bitcoin only” until a token arrives.</td>
+</tr>
+<tr>
+<td>Pending OTS proofs depend on the calendars that received them</td>
+<td>If all fail before upgrade, the batch must be stamped again later.</td>
+</tr>
+<tr>
+<td>Token evidence per record</td>
+<td>Avoided by storing it once per batch; exports must assemble it.</td>
+</tr>
+<tr>
+<td>Hardware-key signing needs a person</td>
+<td>Throughput per institution is bounded by batches, not records.</td>
+</tr>
+<tr>
+<td>Bulk download capped at 500 records</td>
+<td>Large exports must be chunked.</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Mitigation:</strong>
+<ul>
+<li><strong>Built:</strong> Merkle batching makes signing and anchoring cost independent of batch size. The worker is a separate process that can move to its own server. Imports are chunked and resumable. One test institution has 552,897 signed records.</li>
+<li><strong>In progress:</strong> leases and attempt records for the TSA leg; a standby authority for RFC 3161 v2.</li>
+<li><strong>Committed:</strong> a 1,000,000-record load test by 31 January 2027; a redundant public verifier by 30 April 2027.</li>
+</ul>
+</li>
+<li><strong>Timing of each anchor type:</strong></li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Anchor</th>
+<th>Latency</th>
+<th>Precision</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenTimestamps and Bitcoin</td>
+<td>Seconds to submit, hours to confirm</td>
+<td>About two hours (<code>PT2H</code>)</td>
+<td>Built</td>
+</tr>
+<tr>
+<td>RFC 3161, FreeTSA</td>
+<td>One request per batch, seconds</td>
+<td>Not stated by FreeTSA</td>
+<td>In progress</td>
+</tr>
+<tr>
+<td>RFC 3161, qualified</td>
+<td>One request per batch, seconds</td>
+<td>One second or better</td>
+<td>Planned</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="7.2-observability-%26-monitoring" tabindex="-1">7.2 Observability &amp; Monitoring</h3>
+<ul>
+<li><strong>Logging Subsystems:</strong> Caddy access logs; Cloudflare analytics; per-record <code>ots_error</code>; <code>anchor_attempts</code> for every authority request (on the branch); an operator page for bulk jobs.</li>
+<li><strong>Tracing / Alerting:</strong> on <code>dev</code>, events go to a Slack webhook and a DID health check runs every 15 minutes, and verification counts are kept. There is still no alert for overdue pending proofs and no completeness audit that everything submitted was signed, anchored and published.</li>
+</ul>
+<h2 id="8.-technology-decisions-summary" tabindex="-1">8. Technology Decisions Summary</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Technology</th>
+<th>Rationale (Driven by ADRs)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Architecture style</td>
+<td>Post-ingestion, read-only layer; one hosted TypeScript application plus offline tools</td>
+<td><a href="ADRs-tech-stack/index.html">ADR-300</a>, <a href="ADRs-tech-stack/index.html">ADR-305</a></td>
+</tr>
+<tr>
+<td>File fingerprint</td>
+<td>SHA-256, with SHA3-256 as an optional second fixity value</td>
+<td><a href="ADRs-cryptography/ADR-100-sha256-file-fingerprint-v2.html">ADR-100</a></td>
+</tr>
+<tr>
+<td>Signature</td>
+<td>Ed25519</td>
+<td><a href="ADRs-cryptography/ADR-110-ed25519-institutional-signatures.html">ADR-110</a></td>
+</tr>
+<tr>
+<td>Signing mechanism</td>
+<td>WebAuthn on institution-held hardware keys; Merkle-root batch signing</td>
+<td><a href="ADRs-cryptography/ADR-120-hardware-key-webauthn-signing.html">ADR-120</a></td>
+</tr>
+<tr>
+<td>Identity</td>
+<td>did:webvh on the institution’s domain</td>
+<td><a href="ADRs-cryptography/ADR-130-did-web-institutional-identity.html">ADR-130</a></td>
+</tr>
+<tr>
+<td>Time anchor 1</td>
+<td>Bitcoin through OpenTimestamps</td>
+<td><a href="https://docs.authenticmemory.org/decisions/anchoring/ADR-010-bitcoin-blockchain-time-anchor.html">ADR-010</a>, <a href="https://docs.authenticmemory.org/decisions/anchoring/ADR-020-opentimestamps-time-anchor.html">ADR-020</a></td>
+</tr>
+<tr>
+<td>Time anchor 2</td>
+<td>RFC 3161 token; FreeTSA in the interim, an eIDAS-qualified authority next</td>
+<td><a href="Anchoring-alternatives/ADR-030-eidas-qualified-rfc-3161-time-anchor.html">ADR-030</a></td>
+</tr>
+<tr>
+<td>Proof record</td>
+<td>GPR v1 today; OAPR v1 next</td>
+<td><strong>No ADR.</strong> The proof-record section of the decisions is empty.</td>
+</tr>
+<tr>
+<td>Canonical form</td>
+<td>JCS, RFC 8785</td>
+<td><a href="Software-dev/V1/V1%20ADRs/ADR-007-jcs-canonicalization.html">ADR-007 (V1)</a></td>
+</tr>
+<tr>
+<td>Linked data</td>
+<td>JSON-LD 1.1 context over PROV-O, PREMIS 3, DCMI and others</td>
+<td><strong>No ADR</strong></td>
+</tr>
+<tr>
+<td>Frontend and backend</td>
+<td>Next.js 16, React 19, TypeScript 6</td>
+<td><a href="ADRs-tech-stack/index.html">ADR-300</a>, <a href="ADRs-tech-stack/index.html">ADR-305</a></td>
+</tr>
+<tr>
+<td>Authentication</td>
+<td>App-native NextAuth, passkeys, magic links</td>
+<td><a href="ADRs-tech-stack/index.html">ADR-310</a></td>
+</tr>
+<tr>
+<td>Database</td>
+<td>PostgreSQL 18 with Drizzle</td>
+<td><a href="ADRs-tech-stack/index.html">ADR-315</a></td>
+</tr>
+<tr>
+<td>Background work</td>
+<td>Separate worker, pg-boss queues</td>
+<td><a href="ADRs-tech-stack/index.html">ADR-320</a></td>
+</tr>
+<tr>
+<td>Bulk upload</td>
+<td>Presigned upload to object storage</td>
+<td><a href="ADRs-tech-stack/index.html">ADR-325</a></td>
+</tr>
+<tr>
+<td>Supply chain</td>
+<td>Exact pins and a two-week delay</td>
+<td><a href="ADRs-tech-stack/index.html">ADR-330</a></td>
+</tr>
+<tr>
+<td>Email</td>
+<td>SMTP through Nodemailer</td>
+<td><a href="ADRs-tech-stack/index.html">ADR-335</a></td>
+</tr>
+<tr>
+<td>Hosting</td>
+<td>Hetzner, Germany</td>
+<td><a href="ADRs-tech-stack/index.html">ADR-340</a></td>
+</tr>
+<tr>
+<td>Production runtime</td>
+<td>Docker Compose behind Caddy</td>
+<td><a href="ADRs-tech-stack/index.html">ADR-345</a></td>
+</tr>
+<tr>
+<td>Edge</td>
+<td>Cloudflare under Project Galileo</td>
+<td><a href="ADRs-tech-stack/index.html">ADR-350</a></td>
+</tr>
+<tr>
+<td>Environments as code</td>
+<td>Terraform, Ansible, k3s, ArgoCD</td>
+<td><a href="ADRs-tech-stack/index.html">ADR-355</a>; accepted for staging only</td>
+</tr>
+<tr>
+<td>Source and CI</td>
+<td>GitHub, Actions, registry, manual deploys</td>
+<td><a href="ADRs-tech-stack/index.html">ADR-360</a></td>
+</tr>
+<tr>
+<td>Hashing tool</td>
+<td>Go engine; WPF and Wails interfaces</td>
+<td><a href="ADRs-tech-stack/index.html">ADR-365</a>, <a href="ADRs-tech-stack/index.html">ADR-370</a></td>
+</tr>
+<tr>
+<td>Releases</td>
+<td>Signed binaries with provenance</td>
+<td><a href="ADRs-tech-stack/index.html">ADR-375</a></td>
+</tr>
+<tr>
+<td>Independent verifier</td>
+<td>gami-verify in TypeScript</td>
+<td><a href="ADRs-tech-stack/index.html">ADR-380</a></td>
+</tr>
+<tr>
+<td>Seal</td>
+<td>Hono service, read-only role</td>
+<td><a href="ADRs-tech-stack/index.html">ADR-385</a></td>
+</tr>
+<tr>
+<td>Sovereign path</td>
+<td>gami-local, TypeScript and PostgreSQL</td>
+<td><a href="ADRs-tech-stack/index.html">ADR-390</a></td>
+</tr>
+<tr>
+<td>Website and docs</td>
+<td>Astro on Netlify; static docs on GitHub Pages</td>
+<td><a href="ADRs-tech-stack/index.html">ADR-395</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9.-architecture-decision-records" tabindex="-1">9. Architecture Decision Records</h2>
+<p>The project rule in <a href="../.agents/kb/iso-42010-adr.html">iso-42010-adr.md</a> requires nine information items in every ADR.</p>
+<h3 id="9.1-state-of-the-records" tabindex="-1">9.1 State of the Records</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Range</th>
+<th>Topic</th>
+<th>Where</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>010–030</td>
+<td>Anchoring</td>
+<td>Documentation repository; 010 and 020 published</td>
+<td>010, 020 Accepted; 030 Accepted</td>
+</tr>
+<tr>
+<td>100–130</td>
+<td>Cryptography</td>
+<td><a href="ADRs-cryptography">ADRs-cryptography/</a>, mirrored in the documentation repository</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td>200s</td>
+<td>Proof record</td>
+<td>Documentation repository, section empty</td>
+<td><strong>None written</strong></td>
+</tr>
+<tr>
+<td>300–395</td>
+<td>Tech stack</td>
+<td>Documentation repository, <code>content/01-decisions/400-tech-stack/</code>; <a href="ADRs-tech-stack/index.html">index</a> here</td>
+<td>0.1, 14 December 2026; ADR-355 accepted for staging only</td>
+</tr>
+<tr>
+<td>001–020</td>
+<td>V1</td>
+<td><a href="Software-dev/V1/V1%20ADRs">V1 ADRs</a></td>
+<td>Superseded by the ranges above; ADR-007 (JCS), 009 (read-only integration) and 010 (submission format) have no successor yet</td>
+</tr>
+</tbody>
+</table></div>
+<p>All 20 tech-stack records were checked for the nine items when they were written. Defects that remain:</p>
+<ol>
+<li>The documentation repository is being reorganised (<code>01-anchoring</code> to <code>000-anchoring</code> and similar). Published URLs may change, so this document links the two published anchoring ADRs by URL and all others by their source location.</li>
+<li>The <a href="ADRs-tech-stack/index.html">tech-stack index</a> in this repository links to files that have moved to the documentation repository.</li>
+<li>ADR-030 cites tables, queues and routes that exist only on a branch.</li>
+</ol>
+<h3 id="9.2-decisions-in-use-or-pending-without-an-adr" tabindex="-1">9.2 Decisions in Use or Pending Without an ADR</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Where</th>
+<th>Why it needs a record</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OAPR v1 as the successor to GPR v1, and its name</td>
+<td><a href="../GPR/OAPR-v1-.html">OAPR v1 draft</a></td>
+<td>ADR-030 stage B depends on it; the proof-record section is empty</td>
+</tr>
+<tr>
+<td><code>anchoring</code> outside both canonical forms; the dual-anchor profile and the issued state</td>
+<td>OAPR v1, ADR-030</td>
+<td>Defines what “complete” means for every record</td>
+</tr>
+<tr>
+<td>Ecosystem-native evidence (<code>ots_proof</code>, <code>token</code>) and evidence over fields</td>
+<td>Context drift report</td>
+<td>Changes how verifiers read anchors</td>
+</tr>
+<tr>
+<td>One digest shape and <code>tree_algorithm</code></td>
+<td>Context drift report</td>
+<td>Affects every digest in the format</td>
+</tr>
+<tr>
+<td>JSON-LD context: hosting, versioning, protection, bundling; <code>oapr:</code> against <code>opr:</code></td>
+<td>Compliance report</td>
+<td>The address returns 404 and the namespace has two spellings</td>
+</tr>
+<tr>
+<td>Repairing the v1 context at <code>/schema/v1</code></td>
+<td>Context drift report</td>
+<td>Changes a published artefact without changing a signed byte</td>
+</tr>
+<tr>
+<td>Four-stage validation and <code>@authenticmemory/oapr-validate</code></td>
+<td>Compliance report</td>
+<td>Blocks signing; must be shared by three implementations</td>
+</tr>
+<tr>
+<td>Description-block privacy: encrypted and withheld, key wrapping</td>
+<td>OAPR v1</td>
+<td>Long-lived secrets and salts</td>
+</tr>
+<tr>
+<td>Who may withdraw a record</td>
+<td>OAPR v1 open decision</td>
+<td>Governance of the evidence</td>
+</tr>
+<tr>
+<td>Trust-list steward role and procedure</td>
+<td>ADR-030</td>
+<td>A new standing duty</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10.-conflicts%2C-gaps-and-risks" tabindex="-1">10. Conflicts, Gaps and Risks</h2>
+<h3 id="10.1-where-sources-disagree" tabindex="-1">10.1 Where Sources Disagree</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>One source says</th>
+<th>Another shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Production deployment</td>
+<td>Compose and Caddy, manual workflow (<a href="ADRs-tech-stack/index.html">ADR-345</a>)</td>
+<td>k3s and ArgoCD also promoted to production on 27 November 2026</td>
+</tr>
+<tr>
+<td>Record name</td>
+<td>The OAPR v1 draft’s title still reads “Open Proof Record v2: working draft 2.0.2”</td>
+<td>Renamed OAPR v1</td>
+</tr>
+<tr>
+<td>“The record the service writes today”</td>
+<td>The OAPR v1 draft uses this phrase for OAPR v1</td>
+<td>The code writes GPR v1 (<code>gami-proof</code>, <code>schema: v1</code>)</td>
+</tr>
+<tr>
+<td>Namespace</td>
+<td><code>opr:</code> in the draft</td>
+<td><code>oapr:</code> in the December samples</td>
+</tr>
+<tr>
+<td>Document digest</td>
+<td><code>document_hash</code> in the draft</td>
+<td><code>document_digest</code> as <code>{algorithm, value}</code> in the December samples</td>
+</tr>
+<tr>
+<td>JSON Schema</td>
+<td>The <a href="../GPR/OAPR-v1-schema.json">OAPR v1 schema</a></td>
+<td>Rejects all six December samples</td>
+</tr>
+<tr>
+<td>v1 context</td>
+<td><code>/schema/v1</code> describes v1</td>
+<td>10 of its 25 terms match the code</td>
+</tr>
+<tr>
+<td>API</td>
+<td>Submission API due 31 January 2027</td>
+<td><code>/api/v1</code> exists on <code>dev</code>, not on <code>main</code></td>
+</tr>
+<tr>
+<td>Lockfile</td>
+<td>ADR-330 requires exact pins</td>
+<td>No lockfile on <code>dev</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="10.2-risks" tabindex="-1">10.2 Risks</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Statement</th>
+<th>Architectural consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T-01</td>
+<td>The proof contract is not frozen</td>
+<td>OAPR v1 has open decisions, no valid schema and an unresolvable context. Independent implementations cannot be written yet.</td>
+</tr>
+<tr>
+<td>T-02</td>
+<td>The verifier’s top-level result did not depend on key authorisation</td>
+<td>A retired key can show as valid. Must hold for each anchor as well.</td>
+</tr>
+<tr>
+<td>T-08</td>
+<td>The second anchor is not in production</td>
+<td>All time evidence still shares Bitcoin’s failure modes. The work is on a branch; FreeTSA itself failed on 9 December. Committed for 31 December 2026.</td>
+</tr>
+<tr>
+<td>T-15</td>
+<td>Key custody fails in practice</td>
+<td>The trust model rests on a procedure institutions do not always follow.</td>
+</tr>
+<tr>
+<td>New</td>
+<td>Two production deploy paths</td>
+<td>An unreviewed path can change production.</td>
+</tr>
+<tr>
+<td>New</td>
+<td>Context address returns 404</td>
+<td>Linked-data consumers cannot expand records; verifiers must bundle contexts.</td>
+</tr>
+<tr>
+<td>New</td>
+<td>FreeTSA is a single, unsupervised, rate-limited service</td>
+<td>RFC 3161 v1 is evidence of time, not qualified evidence; it must not be presented as eIDAS-qualified.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="10.3-structural-gaps" tabindex="-1">10.3 Structural Gaps</h3>
+<ul>
+<li><strong>Function 9 has no component.</strong> Withdrawal and replacement now have a format, but no code writes them, and renewal, completeness audit and succession are still drafts.</li>
+<li><strong>One durable copy.</strong> PostgreSQL and its backup are the only copies Authentic Memory holds. Bitcoin and the authority hold only roots.</li>
+<li><strong>No specification, PRD or SRS</strong> for the whole stack.</li>
+<li><strong>Funding ends in April 2027</strong>, the month of the external audit, the renewal prototype and the redundant verifier.</li>
+</ul>
+<h3 id="10.4-committed-changes-to-the-architecture" tabindex="-1">10.4 Committed Changes to the Architecture</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Change</th>
+<th>Viewpoints affected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>31 Dec 2026</td>
+<td>Second anchor in production (RFC 3161 v1, then v2); widget released; open standard v1.0 (OAPR v1 frozen); metadata privacy; Apache 2.0 relicensing</td>
+<td>Data, Logical, Concurrency</td>
+</tr>
+<tr>
+<td>31 Jan 2027</td>
+<td>Submission API (<code>/api/v1</code>) released; connectors; 1,000,000-record load test</td>
+<td>Logical, Concurrency</td>
+</tr>
+<tr>
+<td>30 Apr 2027</td>
+<td>External audit; renewal prototype; redundant verifier with mirrors; C2PA export proof of concept</td>
+<td>Security, Deployment</td>
+</tr>
+<tr>
+<td>Not dated</td>
+<td>OAPR v1 writer (ADR-030 stage B); <code>oapr-validate</code>; sovereign toolchain; transparency log</td>
+<td>Data, Logical</td>
+</tr>
+</tbody>
+</table></div>
+<p><img src="assets/fig-09a-committed-changes.svg" alt="Figure 9a: A time line of four dated commitments, the last marked as the month the funding ends"></p>
+<p><em>Figure 9a. The committed changes on a time line, as drawn for version 2.0.1.</em></p>
+<h2 id="appendix-a.-source-coverage" tabindex="-1">Appendix A. Source Coverage</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>How it was read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="architecture_v2.0.1.html">architecture v2.0.1</a></td>
+<td>In full; the base of this version.</td>
+</tr>
+<tr>
+<td><a href="../GPR">GPR/</a></td>
+<td>The OAPR v1 draft, schema, context and examples in full.</td>
+</tr>
+<tr>
+<td><a href="GPRv2-analysis">GPRv2-analysis/</a></td>
+<td>The context drift, compliance and namespaced-properties reports in full; the December samples’ structure and README.</td>
+</tr>
+<tr>
+<td><a href="Anchoring-alternatives">Anchoring-alternatives/</a></td>
+<td>ADR-030, its interim plan, technical design, implementation note and the RFC 3161 example in full.</td>
+</tr>
+<tr>
+<td><a href="ADRs-cryptography">ADRs-cryptography/</a> and the tech-stack ADRs</td>
+<td>Read when they were written; the tech-stack ADRs were drafted from the code on 14 December 2026.</td>
+</tr>
+<tr>
+<td>Code repositories</td>
+<td>gami-app <code>main</code>, <code>dev</code> and <code>feat/rfc3161-worker-292</code>; gami-infra; gami-hash; gami-cli-verifier; gami-verifiable-seal; gami-local. Read, not run.</td>
+</tr>
+<tr>
+<td><code>reports/Software-dev/</code></td>
+<td>As for version 2.0.1. Function coverage counts were not recounted.</td>
+</tr>
+</tbody>
+</table></div>
 
 </article>
-<nav class="pager" aria-label="Previous and next page"><a class="prev" href="../decisions/tech-stack/index.html"><span>Previous</span>Tech stack</a><a class="next" href="../requirements/index.html"><span>Next</span>Software requirements</a></nav>
+<nav class="pager" aria-label="Previous and next page"><a class="prev" href="../decisions/tech-stack/ADR-399-json-schema-linked-data.html"><span>Previous</span>JSON Schema and JSON-LD for the Open Archival Proof Record</a><a class="next" href="../requirements/index.html"><span>Next</span>Software requirements</a></nav>
 </main>
 <script defer src="../assets/lunr.min.js"></script>
 <script defer src="../assets/search-index.js"></script>

@@ -1,0 +1,339 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "@protected": true,
+    "opr": "https://authenticmemory.org/ns/opr#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "premis": "http://www.loc.gov/premis/rdf/v3/",
+    "dcterms": "http://purl.org/dc/terms/",
+    "sec": "https://w3id.org/security#",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "sdo": "https://schema.org/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "evt": "http://id.loc.gov/vocabulary/preservation/eventType/",
+    "hashfn": "http://id.loc.gov/vocabulary/preservation/cryptographicHashFunctions/",
+    "evo": "http://id.loc.gov/vocabulary/preservation/eventOutcome/",
+    "arole": "http://id.loc.gov/vocabulary/preservation/eventRelatedAgentRole/",
+    "id": "@id",
+    "type": "@type",
+    "gami-proof": "opr:ProofRecord",
+    "gami-anchor-set": "opr:AnchorSet",
+    "anchored_value": "opr:anchoredValue",
+    "schema": {
+      "@id": "dcterms:conformsTo",
+      "@type": "@vocab"
+    },
+    "v1": "opr:schema-v1",
+    "v2": "opr:schema-v2",
+    "parent": {
+      "@id": "prov:wasRevisionOf",
+      "@type": "@id"
+    },
+    "subject": "opr:subject",
+    "file_hash": "opr:fileHash",
+    "filename": "premis:originalName",
+    "metadata": {
+      "@id": "opr:declaredMetadata",
+      "@type": "@json"
+    },
+    "size_bytes": {
+      "@id": "premis:size",
+      "@type": "xsd:nonNegativeInteger"
+    },
+    "format": "ebucore:hasMimeType",
+    "custody": "@nest",
+    "identifiers": {
+      "@id": "premis:identifier",
+      "@container": "@set"
+    },
+    "scheme": "sdo:propertyID",
+    "value": "rdf:value",
+    "collection": "dcterms:isPartOf",
+    "title": "dcterms:title",
+    "level": "opr:levelOfDescription",
+    "export": {
+      "@id": "dcterms:provenance",
+      "@context": {
+        "source_system": "prov:wasAttributedTo"
+      }
+    },
+    "exported_at": {
+      "@id": "prov:generatedAtTime",
+      "@type": "xsd:dateTime"
+    },
+    "events": {
+      "@reverse": "prov:used",
+      "@container": "@set"
+    },
+    "accession": "evt:acc",
+    "message_digest_calculation": "evt:mes",
+    "fixity_check": "evt:fix",
+    "ingestion": "evt:ing",
+    "transfer": "evt:tra",
+    "replication": "evt:rep",
+    "virus_check": "evt:vir",
+    "format_identification": "evt:for",
+    "validation": "evt:val",
+    "started_at": {
+      "@id": "prov:startedAtTime",
+      "@type": "xsd:dateTime"
+    },
+    "ended_at": {
+      "@id": "prov:endedAtTime",
+      "@type": "xsd:dateTime"
+    },
+    "outcome": {
+      "@id": "premis:outcome",
+      "@type": "@vocab"
+    },
+    "success": "evo:suc",
+    "fail": "evo:fai",
+    "warning": "evo:war",
+    "outcome_note": "premis:outcomeNote",
+    "checksum": "prov:generated",
+    "checksum_type": "@type",
+    "adler32": "hashfn:adler",
+    "crc32": "hashfn:crc32",
+    "haval": "hashfn:haval",
+    "md2": "hashfn:md2",
+    "md5": "hashfn:md5",
+    "mnp": "hashfn:mnp",
+    "sha1": "hashfn:sha1",
+    "sha256": "hashfn:sha256",
+    "sha384": "hashfn:sha384",
+    "sha512": "hashfn:sha512",
+    "tiger": "hashfn:tiger",
+    "whirlpool": "hashfn:whirl",
+    "unknown": "hashfn:unk",
+    "source_system": "prov:wasAssociatedWith",
+    "executed_by": "arole:exe",
+    "name": "foaf:name",
+    "version": "premis:version",
+    "url": {
+      "@id": "sdo:url",
+      "@type": "@id"
+    },
+    "source_record": "prov:generated",
+    "record_id": "dcterms:identifier",
+    "location": {
+      "@id": "prov:atLocation",
+      "@type": "@id"
+    },
+    "export_checksum": "premis:fixity",
+    "descriptions": {
+      "@id": "opr:description",
+      "@container": "@set",
+      "@context": {
+        "export": {
+          "@id": "prov:wasQuotedFrom",
+          "@context": {
+            "source_system": "prov:wasAttributedTo"
+          }
+        }
+      }
+    },
+    "label": "rdfs:label",
+    "conforms_to": {
+      "@id": "dcterms:conformsTo",
+      "@type": "@id"
+    },
+    "content": {
+      "@id": "opr:content",
+      "@type": "@json"
+    },
+    "content_text": "opr:contentText",
+    "content_commitment": "opr:contentCommitment",
+    "method": "opr:commitmentMethod",
+    "canonicalization": "opr:canonicalization",
+    "leaf_count": {
+      "@id": "opr:leafCount",
+      "@type": "xsd:integer"
+    },
+    "proof": {
+      "@id": "sec:proof",
+      "@container": "@graph"
+    },
+    "created": {
+      "@id": "sec:created",
+      "@type": "xsd:dateTime"
+    },
+    "key_id": {
+      "@id": "sec:verificationMethod",
+      "@type": "@id"
+    },
+    "public_key_hex": "opr:publicKeyHex",
+    "signature": "opr:signature",
+    "authenticator_data": "opr:authenticatorData",
+    "client_data_json": "opr:clientDataJSON",
+    "batch_id": "opr:batchId",
+    "merkle_root": "opr:merkleRoot",
+    "merkle_path": {
+      "@id": "opr:merklePath",
+      "@container": "@list"
+    },
+    "hash": "opr:siblingDigest",
+    "position": "opr:position",
+    "commitment": "opr:commitment",
+    "document_hash": "opr:documentDigest",
+    "timestamp": "opr:timestamp",
+    "upgraded": {
+      "@id": "opr:upgraded",
+      "@type": "xsd:boolean"
+    },
+    "calendar": {
+      "@id": "opr:calendar",
+      "@type": "@id"
+    },
+    "timestamps": {
+      "@id": "opr:timestamp",
+      "@container": "@set"
+    },
+    "OpenTimestamps": "opr:OpenTimestampsProof",
+    "RFC3161": "opr:Rfc3161TimeStampToken",
+    "trust_basis": {
+      "@id": "opr:trustBasis",
+      "@type": "@vocab"
+    },
+    "relies_on": {
+      "@id": "opr:reliesOn",
+      "@type": "@vocab",
+      "@container": "@set"
+    },
+    "public-blockchain": "opr:PublicBlockchain",
+    "qualified-trust-service": "opr:QualifiedTrustService",
+    "trusted-third-party": "opr:TrustedThirdParty",
+    "transparency-log": "opr:TransparencyLog",
+    "linked-hash-chain": "opr:LinkedHashChain",
+    "bitcoin": "opr:Bitcoin",
+    "x509-pki": "opr:X509Pki",
+    "eu-trusted-list": "opr:EuTrustedList",
+    "status": {
+      "@id": "opr:anchorStatus",
+      "@type": "@vocab"
+    },
+    "pending": "opr:Pending",
+    "complete": "opr:Complete",
+    "submitted_at": {
+      "@id": "dcterms:dateSubmitted",
+      "@type": "xsd:dateTime"
+    },
+    "attested_time": {
+      "@id": "opr:attestedTime",
+      "@type": "xsd:dateTime"
+    },
+    "accuracy": {
+      "@id": "opr:accuracy",
+      "@type": "xsd:duration"
+    },
+    "calendars": {
+      "@id": "opr:calendar",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "block_height": {
+      "@id": "opr:blockHeight",
+      "@type": "xsd:integer"
+    },
+    "ots_data": {
+      "@id": "opr:otsProof",
+      "@type": "xsd:base64Binary"
+    },
+    "message_imprint": "opr:messageImprint",
+    "algorithm": "@type",
+    "token": {
+      "@id": "opr:timeStampToken",
+      "@type": "xsd:base64Binary"
+    },
+    "tsa": "prov:wasAttributedTo",
+    "operator": "prov:actedOnBehalfOf",
+    "country": "sdo:addressCountry",
+    "policy_oid": "opr:policyOid",
+    "qualified_claim": {
+      "@id": "opr:qualifiedClaim",
+      "@type": "xsd:boolean"
+    },
+    "trusted_list": "opr:trustedListSnapshot",
+    "sequence_number": {
+      "@id": "opr:sequenceNumber",
+      "@type": "xsd:integer"
+    },
+    "digest": "opr:digest",
+    "checked_at": {
+      "@id": "opr:checkedAt",
+      "@type": "xsd:dateTime"
+    },
+    "validation_data": "opr:validationData",
+    "certificates": {
+      "@id": "opr:certificate",
+      "@type": "xsd:base64Binary",
+      "@container": "@list"
+    },
+    "revocation": {
+      "@id": "opr:revocationEvidence",
+      "@container": "@set"
+    },
+    "crl": "opr:Crl",
+    "ocsp": "opr:OcspResponse",
+    "issued_at": {
+      "@id": "opr:issuedAt",
+      "@type": "xsd:dateTime"
+    },
+    "renewals": {
+      "@id": "opr:renewedBy",
+      "@container": "@list"
+    },
+    "covers": "opr:coversDigest",
+    "reason": "opr:renewalReason",
+    "dcmitype": "http://purl.org/dc/dcmitype/",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "ebucore": "http://www.ebu.ch/metadata/ontologies/ebucore/ebucore#",
+    "custodian": {
+      "@id": "prov:wasAttributedTo",
+      "@type": "@id"
+    },
+    "opr-withdrawal": "opr:WithdrawalNotice",
+    "withdraws": {
+      "@id": "opr:withdraws",
+      "@type": "@id"
+    },
+    "withdrawal_reason": "opr:withdrawalReason",
+    "note": "rdfs:comment",
+    "format_detail": "dcterms:format",
+    "FileFormat": "dcterms:FileFormat",
+    "registry": {
+      "@id": "skos:exactMatch",
+      "@type": "@id"
+    },
+    "fixity": {
+      "@id": "premis:fixity",
+      "@container": "@set"
+    },
+    "computed_by": "dcterms:creator",
+    "sha3-256": "opr:sha3-256",
+    "sha3-512": "opr:sha3-512",
+    "identifier": "premis:identifier",
+    "origin": {
+      "@id": "opr:identifierOrigin",
+      "@type": "@vocab"
+    },
+    "source": "opr:FromSourceSystem",
+    "generated": "opr:GeneratedOnImport",
+    "ended_on": {
+      "@id": "dcterms:date",
+      "@type": "xsd:date"
+    },
+    "detail": "premis:note",
+    "path": "opr:sourcePath",
+    "Organization": "prov:Organization",
+    "SoftwareAgent": "premis:SoftwareAgent",
+    "Collection": "dcmitype:Collection",
+    "content_encrypted": {
+      "@id": "opr:contentEncrypted",
+      "@type": "@json"
+    },
+    "AttestationProof": "opr:AttestationProof",
+    "anchoring": "@nest"
+  }
+}

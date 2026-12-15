@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1000" width="1400" height="1000" role="img" aria-labelledby="t d" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title id="t">What A Record Proves</title>
+<desc id="d">Left, an OAPR v1 record drawn as stacked bands from its identity down to custodian, file, custody, descriptions, proof and anchoring, with brackets showing the signed form, the timestamp form, and anchoring outside both. Right, four numbered cards for integrity, attestation, inclusion and existence in time, and a red dashed card listing what is declared but not proven. A black band at the foot lists what a verifier needs.</desc>
+<defs><marker id="ak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker></defs>
+<rect width="1400" height="1000" fill="#F2EFE6"/>
+<text x="40" y="56" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" text-anchor="start" fill="#111111" letter-spacing="4">WHAT A RECORD PROVES</text>
+<text x="1360" y="56" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" text-anchor="end" fill="#111111" letter-spacing="1.5">INFOGRAPHIC 3 / 3</text>
+<text x="40" y="84" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">Inside an Open Archival Proof Record: what each part covers, what it proves, and what it only declares.</text>
+<line x1="40" y1="102" x2="1360" y2="102" stroke="#111111" stroke-width="4" stroke-linecap="butt"/>
+<circle cx="48" cy="132" r="8" fill="#1F4E9C" stroke="#111111" stroke-width="2"/>
+<text x="64" y="136" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="start" fill="#111111" letter-spacing="1.5">DATA ABOUT THE FILE</text>
+<circle cx="272.71000000000004" cy="132" r="8" fill="#111111" stroke="#111111" stroke-width="2"/>
+<text x="288.71000000000004" y="136" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="start" fill="#111111" letter-spacing="1.5">THE INSTITUTION'S SIGNATURE</text>
+<circle cx="570.1400000000001" cy="132" r="8" fill="#2E7D4F" stroke="#111111" stroke-width="2"/>
+<text x="586.1400000000001" y="136" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="start" fill="#111111" letter-spacing="1.5">TIME EVIDENCE</text>
+<circle cx="740.3100000000002" cy="132" r="8" fill="#D7261E" stroke="#111111" stroke-width="2"/>
+<text x="756.3100000000002" y="136" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="start" fill="#111111" letter-spacing="1.5">DECLARED, NOT PROVEN</text>
+<text x="40" y="180" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="800" text-anchor="start" fill="#111111" letter-spacing="2.5">ONE OAPR V1 RECORD</text>
+<rect x="40" y="196" width="470" height="52" rx="6" fill="#111111" stroke="#111111" stroke-width="4"/>
+<text x="56" y="220" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#F2EFE6" letter-spacing="1.5">@CONTEXT · TYPE · SCHEMA · ID</text>
+<text x="56" y="240" font-family="Menlo, Consolas, monospace" font-size="11.5" font-weight="400" text-anchor="start" fill="#F2EFE6" letter-spacing="0">the record's own identity</text>
+<rect x="40" y="258" width="470" height="52" rx="6" fill="#1F4E9C" stroke="#111111" stroke-width="3"/>
+<text x="56" y="282" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#F2EFE6" letter-spacing="1.5">CUSTODIAN</text>
+<text x="56" y="302" font-family="Menlo, Consolas, monospace" font-size="11.5" font-weight="400" text-anchor="start" fill="#F2EFE6" letter-spacing="0">did:web:archive.example.org</text>
+<rect x="40" y="320" width="470" height="70" rx="6" fill="#1F4E9C" stroke="#111111" stroke-width="3"/>
+<text x="56" y="344" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#F2EFE6" letter-spacing="1.5">SUBJECT · THE FILE</text>
+<text x="56" y="364" font-family="Menlo, Consolas, monospace" font-size="11.5" font-weight="400" text-anchor="start" fill="#F2EFE6" letter-spacing="0">file_hash · fixity[] · identifiers[] · format</text>
+<rect x="40" y="400" width="470" height="70" rx="6" fill="#1F4E9C" stroke="#111111" stroke-width="3"/>
+<text x="56" y="424" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#F2EFE6" letter-spacing="1.5">CUSTODY</text>
+<text x="56" y="444" font-family="Menlo, Consolas, monospace" font-size="11.5" font-weight="400" text-anchor="start" fill="#F2EFE6" letter-spacing="0">events with identifiers · export · collection</text>
+<rect x="40" y="480" width="470" height="92" rx="6" fill="#F2EFE6" stroke="#111111" stroke-width="3"/>
+<text x="56" y="504" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#111111" letter-spacing="1.5">DESCRIPTIONS</text>
+<rect x="56" y="518" width="136" height="40" rx="4" fill="#1F4E9C" stroke="#111111" stroke-width="3"/>
+<text x="124" y="543" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#F2EFE6" letter-spacing="1.5">PUBLIC</text>
+<rect x="204" y="518" width="136" height="40" rx="4" fill="#111111" stroke="#111111" stroke-width="3"/>
+<text x="272" y="543" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#F2EFE6" letter-spacing="1.5">ENCRYPTED</text>
+<rect x="352" y="518" width="136" height="40" rx="4" fill="#F2EFE6" stroke="#111111" stroke-width="3" stroke-dasharray="6 5"/>
+<text x="420" y="543" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#111111" letter-spacing="1.5">WITHHELD</text>
+<rect x="40" y="582" width="470" height="70" rx="6" fill="#111111" stroke="#111111" stroke-width="4"/>
+<text x="56" y="606" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#F2EFE6" letter-spacing="1.5">PROOF · ATTESTATIONPROOF</text>
+<text x="56" y="626" font-family="Menlo, Consolas, monospace" font-size="11.5" font-weight="400" text-anchor="start" fill="#F2EFE6" letter-spacing="0">Ed25519 signature · key_id · signing path</text>
+<rect x="40" y="662" width="470" height="118" rx="6" fill="#2E7D4F" stroke="#111111" stroke-width="4"/>
+<text x="56" y="686" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#F2EFE6" letter-spacing="1.5">ANCHORING</text>
+<text x="56" y="706" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" text-anchor="start" fill="#F2EFE6" letter-spacing="0.3">commitment + timestamps[]</text>
+<rect x="56" y="720" width="136" height="46" rx="4" fill="#F2EFE6" stroke="#111111" stroke-width="3"/>
+<text x="124" y="739" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" text-anchor="middle" fill="#111111" letter-spacing="1.5">OPENTIMESTAMPS</text>
+<text x="124" y="757" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#111111" letter-spacing="0.3">Bitcoin</text>
+<rect x="204" y="720" width="136" height="46" rx="4" fill="#F2EFE6" stroke="#111111" stroke-width="3"/>
+<text x="272" y="739" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" text-anchor="middle" fill="#111111" letter-spacing="1.5">RFC 3161</text>
+<text x="272" y="757" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#111111" letter-spacing="0.3">token</text>
+<rect x="352" y="720" width="136" height="46" rx="4" fill="#F2EFE6" stroke="#111111" stroke-width="3" stroke-dasharray="6 5"/>
+<text x="420" y="739" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" text-anchor="middle" fill="#111111" letter-spacing="1.5">NEXT ANCHOR</text>
+<text x="420" y="757" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#111111" letter-spacing="0.3">added later</text>
+<line x1="526" y1="196" x2="526" y2="572" stroke="#111111" stroke-width="4"/>
+<line x1="516" y1="196" x2="526" y2="196" stroke="#111111" stroke-width="4"/>
+<line x1="516" y1="572" x2="526" y2="572" stroke="#111111" stroke-width="4"/>
+<line x1="526" y1="384.0" x2="540" y2="384.0" stroke="#111111" stroke-width="4"/>
+<text x="548" y="378.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="800" text-anchor="start" fill="#111111" letter-spacing="1.5">SIGNED FORM</text>
+<text x="548" y="397.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">what the hardware</text>
+<text x="548" y="414.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">key signs</text>
+<line x1="686" y1="196" x2="686" y2="652" stroke="#111111" stroke-width="4"/>
+<line x1="676" y1="196" x2="686" y2="196" stroke="#111111" stroke-width="4"/>
+<line x1="676" y1="652" x2="686" y2="652" stroke="#111111" stroke-width="4"/>
+<line x1="686" y1="424.0" x2="700" y2="424.0" stroke="#111111" stroke-width="4"/>
+<text x="708" y="418.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="800" text-anchor="start" fill="#111111" letter-spacing="1.5">TIMESTAMP FORM</text>
+<text x="708" y="437.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">what the anchors</text>
+<text x="708" y="454.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">date</text>
+<line x1="526" y1="666" x2="526" y2="776" stroke="#D7261E" stroke-width="4" stroke-dasharray="8 7"/>
+<text x="548" y="702" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="800" text-anchor="start" fill="#D7261E" letter-spacing="1.5">OUTSIDE BOTH</text>
+<text x="548" y="721" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">new anchors are added</text>
+<text x="548" y="738" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">without re-signing</text>
+<text x="870" y="180" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="800" text-anchor="start" fill="#111111" letter-spacing="2.5">FOUR PROOFS IT CARRIES</text>
+<rect x="870" y="196" width="490" height="108" rx="6" fill="#F2EFE6" stroke="#111111" stroke-width="4"/>
+<rect x="870" y="196" width="84" height="108" rx="6" fill="#1F4E9C" stroke="#111111" stroke-width="4"/>
+<text x="912" y="270" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="54" font-weight="800" text-anchor="middle" fill="#F2EFE6" letter-spacing="0">1</text>
+<text x="972" y="224" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="800" text-anchor="start" fill="#111111" letter-spacing="2">INTEGRITY</text>
+<text x="972" y="246" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="start" fill="#111111" letter-spacing="0.3">These exact bytes</text>
+<text x="972" y="267" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">SHA-256 of the file</text>
+<text x="972" y="288" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3" font-style="italic">rests on SHA-256</text>
+<rect x="870" y="318" width="490" height="108" rx="6" fill="#F2EFE6" stroke="#111111" stroke-width="4"/>
+<rect x="870" y="318" width="84" height="108" rx="6" fill="#111111" stroke="#111111" stroke-width="4"/>
+<text x="912" y="392" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="54" font-weight="800" text-anchor="middle" fill="#F2EFE6" letter-spacing="0">2</text>
+<text x="972" y="346" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="800" text-anchor="start" fill="#111111" letter-spacing="2">ATTESTATION</text>
+<text x="972" y="368" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="start" fill="#111111" letter-spacing="0.3">This institution's key signed it</text>
+<text x="972" y="389" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">Ed25519 · key in its DID on its domain</text>
+<text x="972" y="410" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3" font-style="italic">rests on Ed25519 + domain control</text>
+<rect x="870" y="440" width="490" height="108" rx="6" fill="#F2EFE6" stroke="#111111" stroke-width="4"/>
+<rect x="870" y="440" width="84" height="108" rx="6" fill="#1F4E9C" stroke="#111111" stroke-width="4"/>
+<text x="912" y="514" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="54" font-weight="800" text-anchor="middle" fill="#F2EFE6" letter-spacing="0">3</text>
+<text x="972" y="468" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="800" text-anchor="start" fill="#111111" letter-spacing="2">INCLUSION</text>
+<text x="972" y="490" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="start" fill="#111111" letter-spacing="0.3">One of the signed batch</text>
+<text x="972" y="511" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">two Merkle paths to two roots</text>
+<text x="972" y="532" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3" font-style="italic">rests on SHA-256, by computation</text>
+<rect x="870" y="562" width="490" height="108" rx="6" fill="#F2EFE6" stroke="#111111" stroke-width="4"/>
+<rect x="870" y="562" width="84" height="108" rx="6" fill="#2E7D4F" stroke="#111111" stroke-width="4"/>
+<text x="912" y="636" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="54" font-weight="800" text-anchor="middle" fill="#F2EFE6" letter-spacing="0">4</text>
+<text x="972" y="590" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="800" text-anchor="start" fill="#111111" letter-spacing="2">EXISTENCE IN TIME</text>
+<text x="972" y="612" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="start" fill="#111111" letter-spacing="0.3">It existed no later than T</text>
+<text x="972" y="633" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">each anchor, checked on its own</text>
+<text x="972" y="654" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3" font-style="italic">rests on Bitcoin, or on X.509 + EU lists</text>
+<rect x="870" y="684" width="490" height="130" rx="6" fill="#F2EFE6" stroke="#D7261E" stroke-width="4" stroke-dasharray="10 8"/>
+<text x="890" y="714" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="800" text-anchor="start" fill="#D7261E" letter-spacing="2">DECLARED, NOT PROVEN</text>
+<circle cx="896" cy="736" r="4" fill="#D7261E" stroke="#111111" stroke-width="0"/>
+<text x="910" y="740" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">Custody history and descriptions are accurate</text>
+<circle cx="896" cy="757" r="4" fill="#D7261E" stroke="#111111" stroke-width="0"/>
+<text x="910" y="761" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">The file was unchanged before it was first hashed</text>
+<circle cx="896" cy="778" r="4" fill="#D7261E" stroke="#111111" stroke-width="0"/>
+<text x="910" y="782" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">The content of the file is true</text>
+<circle cx="896" cy="799" r="4" fill="#D7261E" stroke="#111111" stroke-width="0"/>
+<text x="910" y="803" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">The institution is trustworthy</text>
+<rect x="40" y="852" width="1320" height="64" rx="6" fill="#111111" stroke="#111111" stroke-width="4"/>
+<text x="60" y="878" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="800" text-anchor="start" fill="#F2EFE6" letter-spacing="2">TO CHECK A RECORD YOU NEED</text>
+<rect x="60" y="886" width="10" height="10" rx="2" fill="#F4D35E" stroke="#111111" stroke-width="2"/>
+<text x="78" y="897" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="start" fill="#F2EFE6" letter-spacing="0.3">the file</text>
+<rect x="179.2" y="886" width="10" height="10" rx="2" fill="#F4D35E" stroke="#111111" stroke-width="2"/>
+<text x="197.2" y="897" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="start" fill="#F2EFE6" letter-spacing="0.3">the record</text>
+<rect x="315.2" y="886" width="10" height="10" rx="2" fill="#F4D35E" stroke="#111111" stroke-width="2"/>
+<text x="333.2" y="897" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="start" fill="#F2EFE6" letter-spacing="0.3">the institution's DID</text>
+<rect x="543.6" y="886" width="10" height="10" rx="2" fill="#F4D35E" stroke="#111111" stroke-width="2"/>
+<text x="561.6" y="897" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="start" fill="#F2EFE6" letter-spacing="0.3">public anchor data</text>
+<text x="1340" y="897" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="800" text-anchor="end" fill="#F4D35E" letter-spacing="2">AUTHENTIC MEMORY IS NOT NEEDED</text>
+<line x1="40" y1="946" x2="1360" y2="946" stroke="#111111" stroke-width="1" stroke-linecap="butt"/>
+<text x="40" y="974" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">Four things are proven by mathematics and public anchors. Everything the custodian says is declared.</text>
+<text x="1360" y="974" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" font-weight="500" text-anchor="end" fill="#111111" letter-spacing="1.5">AUTHENTIC MEMORY · ARCHITECTURE V2.1 · DEC 2026</text>
+</svg>

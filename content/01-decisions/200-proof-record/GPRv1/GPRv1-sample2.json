@@ -1,0 +1,67 @@
+{
+  // ── buildGpr() — src/lib/gpr-builder.ts:18 (called by POST /api/gprs and /api/gprs/batch) ──
+  "@context": "https://authenticmemory.org/schema/v1",   // constant
+  "type": "gami-proof",                                  // constant
+  "schema": "v1",                                        // constant
+  "id": "urn:uuid:3f2b8c1e-7a4d-4e9b-9c55-0d6a1f2e3b4c", // uuidv4()
+
+  "subject": {
+    // buildGpr() — values come from the request body; the hash is computed in the browser
+    "file_hash": "sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+    "filename": "testimony_interview_014.mp4",           // only if supplied
+    "metadata": {                                        // only if non-empty; string → string
+      "collection": "Oral History 2026",
+      "memarc_file_id": "48213"
+    }
+  },
+
+  "proof": {
+    // buildGpr() — src/lib/gpr-builder.ts:19-23
+    "created": "2026-11-17T09:14:22Z",                   // milliseconds stripped
+
+    // buildGpr() writes these first; batch-sign/route.ts:164-165 (or yubikey-sign/route.ts:144-145)
+    // OVERWRITES both with the key that actually signed
+    "key_id": "did:web:archive.example.org#key-1",
+    "public_key_hex": "a1b2c3d4e5f60718a1b2c3d4e5f60718a1b2c3d4e5f60718a1b2c3d4e5f60718",
+
+    // ── POST /api/gprs/batch-sign — batch-sign/route.ts:159-172 ──
+    // (single record: PATCH /api/gprs/[id]/yubikey-sign — route.ts:143-147, same three fields)
+    "signature": "ed25519:0a1b2c3d4e5f60710a1b2c3d4e5f60710a1b2c3d4e5f60710a1b2c3d4e5f60710a1b2c3d4e5f60710a1b2c3d4e5f60710a1b2c3d4e5f60710a1b2c3d4e5f6071",
+    "authenticator_data": "SZYN5YgOjGh0NBcPZHZgW4_krrmihjLHmVzzuoMdl2MFAAAAEw==", // WebAuthn authenticatorData, base64
+    "client_data_json": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoi...",     // WebAuthn clientDataJSON, base64
+
+    // batch-sign only — absent on a single-record signature
+    "batch_id": "urn:uuid:b7e4a2d0-1c3f-4a68-8e2b-5f9d0c7a6e11",                   // randomUUID(), route.ts:152
+    "merkle_root": "c0ffee11c0ffee11c0ffee11c0ffee11c0ffee11c0ffee11c0ffee11c0ffee11", // the root the YubiKey signed
+    "merkle_path": [                                     // this record's leaf → signed root; buildMerkleTree(), src/lib/merkle.ts
+      { "hash": "1111aaaa1111aaaa1111aaaa1111aaaa1111aaaa1111aaaa1111aaaa1111aaaa", "position": "right" },
+      { "hash": "2222bbbb2222bbbb2222bbbb2222bbbb2222bbbb2222bbbb2222bbbb2222bbbb", "position": "left" }
+    ],
+
+    // ── stampGprs() — src/lib/ots/batch.ts:35-65 ──
+    // (called by /api/gprs/[id]/stamp, /api/gprs/batch-stamp, and batch-sign with stamp:true)
+    "timestamp": {
+      "type": "OpenTimestamps",                          // constant
+      "document_hash": "sha256:5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8", // documentHash(): SHA-256 of canonicalForTimestamp()
+      "submitted_at": "2026-11-17T09:14:25Z",
+
+      // stampGprs() writes false; upgradeGprs() — src/lib/ots/batch.ts:72-86 — flips it to true
+      "upgraded": true,
+
+      "calendar": "https://alice.btc.calendar.opentimestamps.org", // from stampHash(), src/lib/ots/stamp.ts:46
+
+      // stampHash() writes the pending proof; upgradeGprs() → upgradeOts() (ots/stamp.ts:65)
+      // REPLACES it with the proof carrying the Bitcoin attestation. Base64 raw timestamp tree.
+      "ots_data": "8BCqu8zd7v8AESIzRFVmd4iZCPEEZ1Xk0/AIrLzN3u8AEQCD3+MNLvkM...",
+
+      // batch-stamp only — absent when one record is stamped alone
+      "merkle_root": "deadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef", // the digest sent to the calendar
+      "merkle_path": [                                   // document_hash → that root
+        { "hash": "3333cccc3333cccc3333cccc3333cccc3333cccc3333cccc3333cccc3333cccc", "position": "left" }
+      ]
+    }
+  },
+
+  // buildGpr() — src/lib/gpr-builder.ts:34; null unless a parentId was supplied
+  "parent": "urn:uuid:0c9d8e7f-6a5b-4c3d-8e2f-1a0b9c8d7e6f"
+}

@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1060" width="1400" height="1060" role="img" aria-labelledby="t d" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title id="t">Who Runs What</title>
+<desc id="d">Four zones. Left, the institution: archive storage, gami-hash, the officer's browser and hardware key, its DID, its catalogue page and gami-local. Centre, Authentic Memory's hosted stack: Cloudflare, Caddy, the web application, the seal, the worker, the API, the RFC 3161 worker, PostgreSQL and object storage. Right, public infrastructure (OpenTimestamps, Bitcoin, the time-stamp authority, EU trusted lists, GitHub) and the verifiers. Seven numbered arrows show what crosses between them.</desc>
+<defs><marker id="ak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker></defs>
+<rect width="1400" height="1060" fill="#F2EFE6"/>
+<text x="40" y="56" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" text-anchor="start" fill="#111111" letter-spacing="4">WHO RUNS WHAT</text>
+<text x="1360" y="56" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" text-anchor="end" fill="#111111" letter-spacing="1.5">INFOGRAPHIC 2 / 3</text>
+<text x="40" y="84" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">The whole stack on one page: what the institution runs, what Authentic Memory hosts, and what nobody owns.</text>
+<line x1="40" y1="102" x2="1360" y2="102" stroke="#111111" stroke-width="4" stroke-linecap="butt"/>
+<circle cx="48" cy="132" r="8" fill="#1F4E9C" stroke="#111111" stroke-width="2"/>
+<text x="64" y="136" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="start" fill="#111111" letter-spacing="1.5">INSTITUTION</text>
+<circle cx="199.99" cy="132" r="8" fill="#111111" stroke="#111111" stroke-width="2"/>
+<text x="215.99" y="136" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="start" fill="#111111" letter-spacing="1.5">AUTHENTIC MEMORY, HOSTED</text>
+<circle cx="470.15" cy="132" r="8" fill="#2E7D4F" stroke="#111111" stroke-width="2"/>
+<text x="486.15" y="136" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="start" fill="#111111" letter-spacing="1.5">PUBLIC INFRASTRUCTURE</text>
+<circle cx="713.04" cy="132" r="8" fill="#F4D35E" stroke="#111111" stroke-width="2"/>
+<text x="729.04" y="136" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="start" fill="#111111" letter-spacing="1.5">VERIFYING PARTIES</text>
+<rect x="1078" y="124" width="34" height="20" rx="3" fill="#F2EFE6" stroke="#111111" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="1120" y="139" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="start" fill="#111111" letter-spacing="1.5">IN PROGRESS</text>
+<rect x="40" y="160" width="330" height="700" rx="8" fill="#F2EFE6" stroke="#111111" stroke-width="4"/>
+<rect x="40" y="160" width="330" height="44" rx="8" fill="#1F4E9C" stroke="#111111" stroke-width="4"/>
+<text x="56" y="188" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="800" text-anchor="start" fill="#F2EFE6" letter-spacing="2.5">INSTITUTION</text>
+<text x="354" y="188" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" font-weight="500" text-anchor="end" fill="#F2EFE6" letter-spacing="1.5">KEEPS FILES AND KEYS</text>
+<rect x="410" y="160" width="580" height="700" rx="8" fill="#F2EFE6" stroke="#111111" stroke-width="4"/>
+<rect x="410" y="160" width="580" height="44" rx="8" fill="#111111" stroke="#111111" stroke-width="4"/>
+<text x="426" y="188" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="800" text-anchor="start" fill="#F2EFE6" letter-spacing="2.5">AUTHENTIC MEMORY</text>
+<text x="974" y="188" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" font-weight="500" text-anchor="end" fill="#F2EFE6" letter-spacing="1.5">HETZNER · GERMANY</text>
+<rect x="1030" y="160" width="330" height="440" rx="8" fill="#F2EFE6" stroke="#111111" stroke-width="4"/>
+<rect x="1030" y="160" width="330" height="44" rx="8" fill="#2E7D4F" stroke="#111111" stroke-width="4"/>
+<text x="1046" y="188" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="800" text-anchor="start" fill="#F2EFE6" letter-spacing="2.5">PUBLIC INFRASTRUCTURE</text>
+<text x="1344" y="188" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" font-weight="500" text-anchor="end" fill="#F2EFE6" letter-spacing="1.5"></text>
+<rect x="1030" y="630" width="330" height="230" rx="8" fill="#F2EFE6" stroke="#111111" stroke-width="4"/>
+<rect x="1030" y="630" width="330" height="44" rx="8" fill="#F4D35E" stroke="#111111" stroke-width="4"/>
+<text x="1046" y="658" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="800" text-anchor="start" fill="#111111" letter-spacing="2.5">VERIFIERS</text>
+<text x="1344" y="658" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" font-weight="500" text-anchor="end" fill="#111111" letter-spacing="1.5">NO ACCOUNT</text>
+<rect x="58" y="220" width="294" height="62" rx="6" fill="#1F4E9C" stroke="#111111" stroke-width="3"/>
+<text x="72" y="243" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#F2EFE6" letter-spacing="1.5">ARCHIVE STORAGE</text>
+<text x="72" y="263" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#F2EFE6" letter-spacing="0.3">Originals stay here, untouched</text>
+<rect x="58" y="300" width="294" height="66" rx="6" fill="#F2EFE6" stroke="#111111" stroke-width="3"/>
+<text x="72" y="323" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#111111" letter-spacing="1.5">GAMI-HASH</text>
+<text x="72" y="342" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">Go engine · offline · read-only</text>
+<text x="72" y="359" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">WPF on Windows, Wails elsewhere</text>
+<rect x="58" y="384" width="294" height="66" rx="6" fill="#F2EFE6" stroke="#111111" stroke-width="3"/>
+<text x="72" y="407" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#111111" letter-spacing="1.5">OFFICER BROWSER + KEY</text>
+<text x="72" y="426" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">Portal UI · WebAuthn</text>
+<text x="72" y="443" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">Ed25519 on a hardware key</text>
+<rect x="58" y="468" width="294" height="66" rx="6" fill="#F2EFE6" stroke="#111111" stroke-width="3"/>
+<text x="72" y="491" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#111111" letter-spacing="1.5">DID ON OWN DOMAIN</text>
+<text x="72" y="510" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">/.well-known/did.jsonl</text>
+<text x="72" y="527" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">did:webvh key history</text>
+<rect x="58" y="552" width="294" height="66" rx="6" fill="#F2EFE6" stroke="#111111" stroke-width="3"/>
+<text x="72" y="575" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#111111" letter-spacing="1.5">CATALOGUE PAGE</text>
+<text x="72" y="594" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">Embeds the seal script</text>
+<text x="72" y="611" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">badge.js, per allowed site</text>
+<rect x="58" y="636" width="294" height="66" rx="6" fill="#F2EFE6" stroke="#111111" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="72" y="659" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#111111" letter-spacing="1.5">GAMI-LOCAL</text>
+<text x="72" y="678" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">Sovereign path on one PC</text>
+<text x="72" y="695" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">TypeScript · PostgreSQL</text>
+<line x1="118" y1="282" x2="118" y2="298" stroke="#111111" stroke-width="3" marker-end="url(#ak)"/>
+<line x1="118" y1="366" x2="118" y2="382" stroke="#111111" stroke-width="3" marker-end="url(#ak)"/>
+<rect x="428" y="220" width="544" height="50" rx="6" fill="#111111" stroke="#111111" stroke-width="3"/>
+<text x="442" y="242" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#F2EFE6" letter-spacing="1.5">CLOUDFLARE EDGE</text>
+<text x="442" y="261" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#F2EFE6" letter-spacing="0.3">Project Galileo · DNS, DDoS, WAF, rate limits</text>
+<rect x="428" y="284" width="544" height="50" rx="6" fill="#F2EFE6" stroke="#111111" stroke-width="3"/>
+<text x="442" y="306" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#111111" letter-spacing="1.5">CADDY</text>
+<text x="442" y="325" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">TLS · routes app. verify. seal. developers.</text>
+<line x1="700.0" y1="270" x2="700.0" y2="282" stroke="#111111" stroke-width="3" marker-end="url(#ak)"/>
+<line x1="558" y1="334" x2="558" y2="350" stroke="#111111" stroke-width="3" marker-end="url(#ak)"/>
+<line x1="838" y1="334" x2="838" y2="350" stroke="#111111" stroke-width="3" marker-end="url(#ak)"/>
+<rect x="428" y="352" width="262" height="96" rx="6" fill="#F2EFE6" stroke="#111111" stroke-width="3"/>
+<text x="442" y="375" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#111111" letter-spacing="1.5">GAMI-WEBAPP</text>
+<text x="442" y="394" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">Next.js · portal + verifier</text>
+<text x="442" y="411" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">one build, two hostnames</text>
+<text x="442" y="438" font-family="Menlo, Consolas, monospace" font-size="10.5" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0">middleware splits by Host</text>
+<rect x="710" y="352" width="262" height="96" rx="6" fill="#F2EFE6" stroke="#111111" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="724" y="375" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#111111" letter-spacing="1.5">API V1 + OPENAPI</text>
+<text x="724" y="394" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">submissions · events · status</text>
+<text x="724" y="411" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">on dev, not yet released</text>
+<rect x="428" y="466" width="262" height="82" rx="6" fill="#F2EFE6" stroke="#111111" stroke-width="3"/>
+<text x="442" y="489" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#111111" letter-spacing="1.5">SEAL SERVICE</text>
+<text x="442" y="508" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">Hono · read-only role</text>
+<text x="442" y="525" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">answers: show the seal here?</text>
+<rect x="710" y="466" width="262" height="82" rx="6" fill="#F2EFE6" stroke="#111111" stroke-width="3"/>
+<text x="724" y="489" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#111111" letter-spacing="1.5">GAMI-WORKER</text>
+<text x="724" y="508" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">pg-boss queues · same image</text>
+<text x="724" y="525" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">import, sign fan-out, anchor</text>
+<rect x="428" y="566" width="544" height="66" rx="6" fill="#F2EFE6" stroke="#111111" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="442" y="589" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#111111" letter-spacing="1.5">RFC 3161 ANCHOR WORKER</text>
+<text x="442" y="608" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">TSA client, trusted-list check, durable roots</text>
+<text x="442" y="625" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">branch rfc3161-worker · ADR-030</text>
+<rect x="428" y="652" width="330" height="84" rx="6" fill="#1F4E9C" stroke="#111111" stroke-width="3"/>
+<text x="442" y="676" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="800" text-anchor="start" fill="#F2EFE6" letter-spacing="1.5">POSTGRESQL 18</text>
+<text x="442" y="697" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#F2EFE6" letter-spacing="0.3">Records (JSON) · DID logs · jobs</text>
+<text x="442" y="716" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#F2EFE6" letter-spacing="0.3">queue · the system of record</text>
+<rect x="778" y="652" width="194" height="84" rx="6" fill="#F2EFE6" stroke="#111111" stroke-width="3"/>
+<text x="792" y="675" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#111111" letter-spacing="1.5">OBJECT STORAGE</text>
+<text x="792" y="694" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">bulk uploads</text>
+<text x="792" y="711" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">backups · state</text>
+<rect x="428" y="754" width="544" height="84" rx="6" fill="#F2EFE6" stroke="#111111" stroke-width="3"/>
+<text x="442" y="778" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#111111" letter-spacing="1.5">ONE CODEBASE, ONE LANGUAGE</text>
+<text x="442" y="798" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">TypeScript end to end since the Go backend was removed</text>
+<text x="442" y="817" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">(July 2026). Deployed by a manual GitHub workflow.</text>
+<rect x="1048" y="220" width="294" height="66" rx="6" fill="#F2EFE6" stroke="#111111" stroke-width="3"/>
+<text x="1062" y="243" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#111111" letter-spacing="1.5">OPENTIMESTAMPS</text>
+<text x="1062" y="262" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">Public calendars aggregate roots</text>
+<text x="1062" y="279" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">into one Bitcoin transaction</text>
+<rect x="1048" y="304" width="294" height="66" rx="6" fill="#2E7D4F" stroke="#111111" stroke-width="3"/>
+<text x="1062" y="327" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#F2EFE6" letter-spacing="1.5">BITCOIN</text>
+<text x="1062" y="346" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#F2EFE6" letter-spacing="0.3">Block headers date the root</text>
+<text x="1062" y="363" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#F2EFE6" letter-spacing="0.3">Proof of work · hours to confirm</text>
+<line x1="1108" y1="286" x2="1108" y2="302" stroke="#111111" stroke-width="3" marker-end="url(#ak)"/>
+<rect x="1048" y="388" width="294" height="66" rx="6" fill="#F2EFE6" stroke="#111111" stroke-width="3"/>
+<text x="1062" y="411" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#111111" letter-spacing="1.5">RFC 3161 AUTHORITY</text>
+<text x="1062" y="430" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">FreeTSA now, qualified EU</text>
+<text x="1062" y="447" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">authority next · seconds</text>
+<rect x="1048" y="472" width="294" height="50" rx="6" fill="#F2EFE6" stroke="#111111" stroke-width="3"/>
+<text x="1062" y="495" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#111111" letter-spacing="1.5">EU TRUSTED LISTS</text>
+<text x="1062" y="514" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">qualified status of the authority</text>
+<rect x="1048" y="534" width="294" height="50" rx="6" fill="#F2EFE6" stroke="#111111" stroke-width="3"/>
+<text x="1062" y="557" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#111111" letter-spacing="1.5">GITHUB</text>
+<text x="1062" y="576" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">source · CI · signed releases</text>
+<line x1="1108" y1="454" x2="1108" y2="470" stroke="#111111" stroke-width="3" marker-end="url(#ak)"/>
+<rect x="1048" y="690" width="294" height="66" rx="6" fill="#F2EFE6" stroke="#111111" stroke-width="3"/>
+<text x="1062" y="713" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#111111" letter-spacing="1.5">WEB VERIFIER</text>
+<text x="1062" y="732" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">Browser hashes the file;</text>
+<text x="1062" y="749" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">only the hash is sent</text>
+<rect x="1048" y="772" width="294" height="66" rx="6" fill="#F2EFE6" stroke="#111111" stroke-width="3"/>
+<text x="1062" y="795" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="start" fill="#111111" letter-spacing="1.5">GAMI-VERIFY CLI</text>
+<text x="1062" y="814" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">File + record, no Authentic</text>
+<text x="1062" y="831" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">Memory service needed</text>
+<line x1="352" y1="400" x2="426" y2="400" stroke="#111111" stroke-width="4" marker-end="url(#ak)"/>
+<circle cx="389" cy="400" r="13" fill="#F4D35E" stroke="#111111" stroke-width="2"/><text x="389" y="404.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#111111" letter-spacing="0">1</text>
+<polyline points="426,436 390,436 390,500 354,500" fill="none" stroke="#111111" stroke-width="4" stroke-linejoin="round" marker-end="url(#ak)"/>
+<circle cx="390" cy="468" r="13" fill="#F4D35E" stroke="#111111" stroke-width="2"/><text x="390" y="472.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#111111" letter-spacing="0">2</text>
+<polyline points="352,590 400,590 400,507 426,507" fill="none" stroke="#111111" stroke-width="3" stroke-linejoin="round" marker-end="url(#ak)"/>
+<circle cx="400" cy="552" r="13" fill="#F4D35E" stroke="#111111" stroke-width="2"/><text x="400" y="556.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#111111" letter-spacing="0">3</text>
+<polyline points="972,507 1002,507 1002,253 1046,253" fill="none" stroke="#111111" stroke-width="4" stroke-linejoin="round" marker-end="url(#ak)"/>
+<circle cx="1002" cy="380" r="13" fill="#F4D35E" stroke="#111111" stroke-width="2"/><text x="1002" y="384.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#111111" letter-spacing="0">4</text>
+<polyline points="972,599 1018,599 1018,421 1046,421" fill="none" stroke="#111111" stroke-width="4" stroke-linejoin="round" marker-end="url(#ak)"/>
+<circle cx="1018" cy="510" r="13" fill="#F4D35E" stroke="#111111" stroke-width="2"/><text x="1018" y="514.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#111111" letter-spacing="0">5</text>
+<line x1="1046" y1="723" x2="994" y2="723" stroke="#111111" stroke-width="4" marker-end="url(#ak)"/>
+<circle cx="1011" cy="700" r="13" fill="#F4D35E" stroke="#111111" stroke-width="2"/><text x="1011" y="704.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#111111" letter-spacing="0">6</text>
+<polyline points="1342,805 1376,805 1376,337 1344,337" fill="none" stroke="#111111" stroke-width="3" stroke-linejoin="round" marker-end="url(#ak)"/>
+<circle cx="1376" cy="600" r="13" fill="#F4D35E" stroke="#111111" stroke-width="2"/><text x="1376" y="604.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#111111" letter-spacing="0">7</text>
+<text x="40" y="896" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="start" fill="#111111" letter-spacing="1.5">NUMBERED FLOWS</text>
+<text x="40" y="922" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">1  Hashes, metadata and one WebAuthn assertion per batch</text>
+<text x="40" y="944" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">2  The portal reads the institution's key history</text>
+<text x="40" y="966" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">3  The seal asks: is there a published record here?</text>
+<text x="40" y="988" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">4  One batch root to the OpenTimestamps calendars</text>
+<text x="720" y="922" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">5  The same root to the time-stamp authority</text>
+<text x="720" y="944" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">6  A reader sends only the file's 64-character hash</text>
+<text x="720" y="966" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">7  The CLI checks Bitcoin and the DID by itself</text>
+<line x1="40" y1="1006" x2="1360" y2="1006" stroke="#111111" stroke-width="1" stroke-linecap="butt"/>
+<text x="40" y="1034" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">Authority stays with the institution, time comes from public anchors, and checks need neither.</text>
+<text x="1360" y="1034" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" font-weight="500" text-anchor="end" fill="#111111" letter-spacing="1.5">AUTHENTIC MEMORY · ARCHITECTURE V2.1 · DEC 2026</text>
+</svg>

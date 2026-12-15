@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presigned uploads to object storage for bulk imports · Authentic Memory Docs</title>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('theme');if(localStorage.getItem('nav-collapsed')==='1')d.classList.add('nav-collapsed')}catch(e){}if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t)})()</script>
+</head>
+<body data-root="../../">
+<header class="topbar">
+  <button type="button" id="sidebar-toggle" class="icon-btn" aria-label="Toggle navigation" aria-controls="sidebar">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="https://authenticmemory.org">
+    <img class="logo-light" src="../../assets/AuthenticMemory_Logo.svg" alt="Authentic Memory">
+    <img class="logo-dark" src="../../assets/AuthenticMemory_Logo_white.svg" alt="Authentic Memory">
+  </a>
+  <div class="search" role="search">
+    <input id="search-input" type="search" placeholder="Search…" autocomplete="off" spellcheck="false" aria-label="Search the manual">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch between light and dark mode" title="Light / dark mode">
+    <svg class="icon-moon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    <svg class="icon-sun" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="3.4"/><path d="M10 2.5v1.8M10 15.7v1.8M2.5 10h1.8M15.7 10h1.8M4.7 4.7l1.3 1.3M14 14l1.3 1.3M4.7 15.3 6 14M14 6l1.3-1.3"/></g></svg>
+  </button>
+  <a class="icon-btn" href="https://github.com/authenticmemory" aria-label="Authentic Memory on GitHub" title="GitHub">
+    <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+  </a>
+</header>
+<div id="backdrop" class="backdrop"></div>
+<nav id="sidebar" class="sidebar" aria-label="Table of contents">
+<a class="nav-home" href="../../index.html">Introduction</a>
+<ul class="nav-list"><li data-nav-id="decisions"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Architectural decisions"></button><a href="../index.html">Architectural decisions</a></div><ul hidden><li data-nav-id="decisions/anchoring"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Timestamp anchoring"></button><a href="../anchoring/index.html">Timestamp anchoring</a></div><ul hidden><li><div class="nav-row"><a href="../anchoring/ADR-010-bitcoin-blockchain-time-anchor.html">Bitcoin blockchain time anchor</a></div></li><li><div class="nav-row"><a href="../anchoring/ADR-020-opentimestamps-time-anchor.html">Opentimestamps time anchor</a></div></li><li><div class="nav-row"><a href="../anchoring/ADR-030-eidas-rfc-3161-time-anchor.html">eIDAS RFC 3161 time anchor</a></div></li></ul></li><li data-nav-id="decisions/cryptography"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Cryptography"></button><a href="../cryptography/index.html">Cryptography</a></div><ul hidden><li><div class="nav-row"><a href="../cryptography/ADR-100-sha256-file-fingerprint.html">SHA-256 file fingerprint</a></div></li><li><div class="nav-row"><a href="../cryptography/ADR-110-ed25519-institutional-signatures.html">Ed25519 institutional signatures</a></div></li><li><div class="nav-row"><a href="../cryptography/ADR-120-hardware-key-webauthn-signing.html">WebAuthn signing</a></div></li><li><div class="nav-row"><a href="../cryptography/ADR-130-did-web-institutional-identity.html">did:webvh institutional identity</a></div></li></ul></li><li data-nav-id="decisions/proof-record"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Proof record"></button><a href="../proof-record/index.html">Proof record</a></div><ul hidden><li><div class="nav-row"><a href="../proof-record/OAPR-v1-.html">Open Proof Record v2: working draft 2.0.2</a></div></li></ul></li><li data-nav-id="decisions/tech-stack"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Tech stack"></button><a href="index.html">Tech stack</a></div><ul hidden><li><div class="nav-row"><a href="ADR-300-nextjs-single-web-application.html">One Next.js application for portal and verifier</a></div></li><li><div class="nav-row"><a href="ADR-310-app-native-passwordless-authentication.html">App-native passwordless authentication</a></div></li><li><div class="nav-row"><a href="ADR-315-postgresql-drizzle-system-of-record.html">PostgreSQL with Drizzle as the system of record</a></div></li><li><div class="nav-row"><a href="ADR-320-worker-process-pg-boss-queue.html">Separate worker process with a pg-boss queue</a></div></li><li><div class="nav-row"><a href="ADR-325-object-storage-presigned-bulk-upload.html" aria-current="page">Presigned uploads to object storage for bulk imports</a></div></li><li><div class="nav-row"><a href="ADR-335-smtp-outbound-email.html">Outbound email over SMTP</a></div></li><li><div class="nav-row"><a href="ADR-340-hetzner-european-hosting.html">Hetzner hosting in Germany</a></div></li><li><div class="nav-row"><a href="ADR-350-cloudflare-galileo-edge.html">Cloudflare edge under Project Galileo</a></div></li><li><div class="nav-row"><a href="ADR-365-go-offline-hashing-engine.html">Go engine for the offline hashing tool</a></div></li><li><div class="nav-row"><a href="ADR-380-independent-typescript-cli-verifier.html">Independent TypeScript command-line verifier</a></div></li><li><div class="nav-row"><a href="ADR-395-public-website-and-docs-static-sites.html">Public website and documentation as static sites</a></div></li><li><div class="nav-row"><a href="ADR-399-json-schema-linked-data.html">JSON Schema and JSON-LD for the Open Archival Proof Record</a></div></li></ul></li></ul></li><li><div class="nav-row"><a href="../../architecture/index.html">Architectural design</a></div></li><li data-nav-id="requirements"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Software requirements"></button><a href="../../requirements/index.html">Software requirements</a></div><ul hidden><li><div class="nav-row"><a href="../../requirements/functional/index.html">Functional requirements</a></div></li><li><div class="nav-row"><a href="../../requirements/user/index.html">User requirements</a></div></li><li><div class="nav-row"><a href="../../requirements/data/index.html">Data requirements</a></div></li><li><div class="nav-row"><a href="../../requirements/security/index.html">Security requirements</a></div></li><li><div class="nav-row"><a href="../../requirements/performance/index.html">Performance requirements</a></div></li><li><div class="nav-row"><a href="../../requirements/scalability/index.html">Scalability requirements</a></div></li></ul></li><li data-nav-id="software"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Software components"></button><a href="../../software/index.html">Software components</a></div><ul hidden><li><div class="nav-row"><a href="../../software/gami-hash/index.html">gami-hash</a></div></li><li><div class="nav-row"><a href="../../software/gami-app/index.html">gami-app</a></div></li><li><div class="nav-row"><a href="../../software/gami-verify/index.html">gami-verify</a></div></li></ul></li><li data-nav-id="references"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle References"></button><button type="button" class="nav-label" data-nav-toggle>References</button></div><ul hidden><li><div class="nav-row"><a href="../../references/theory/index.html">Theory and research</a></div></li><li><div class="nav-row"><a href="../../references/standards/index.html">Standards</a></div></li><li><div class="nav-row"><a href="../../references/citations/index.html">Citations</a></div></li></ul></li></ul>
+</nav>
+<script>try{JSON.parse(sessionStorage.getItem('nav-open')||'[]').forEach(function(id){var li=document.querySelector('#sidebar li[data-nav-id="'+id+'"]');if(li){li.querySelector('.nav-toggle').setAttribute('aria-expanded','true');li.querySelector('ul').hidden=false}})}catch(e){}</script>
+<main class="content">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Introduction</a></li><li><a href="../index.html">Architectural decisions</a></li><li><a href="index.html">Tech stack</a></li><li aria-current="page">Presigned uploads to object storage for bulk imports</li></ol></nav>
+<article>
+<h1 id="presigned-uploads-to-object-storage-for-bulk-imports" tabindex="-1">Presigned uploads to object storage for bulk imports</h1>
+<p>Architectural Decision Record (ADR) <strong>325</strong></p>
+<h2 id="description" tabindex="-1">Description</h2>
+<p>Send bulk-import manifests (CSV or XLSX) from the officer’s browser directly to a private, S3-compatible Hetzner Object Storage bucket through a short-lived presigned URL, and have the worker read them from there.</p>
+<h2 id="status" tabindex="-1">Status</h2>
+<p>Accepted</p>
+<p class="page-meta"><span>Version 0.1</span><span><a href="https://github.com/authenticmemory/docs-authenticmemory/commits/main/content/01-decisions/300-tech-stack/ADR-325-object-storage-presigned-bulk-upload.md" title="Change history of this page on GitHub">Last modified <time datetime="2026-12-14">2026-12-14</time></a></span></p>
+<h2 id="context-%2F-requirement-reference" tabindex="-1">Context / Requirement Reference</h2>
+<p>A manifest of a million files is about 120 MB of CSV. Sent through the application, such a file runs into three limits that grow with its size and that Authentic Memory does not control: Cloudflare’s request-body limit, the reverse proxy’s timeout and the web container’s memory. Officers may also be on slow links: a test from India to the Falkenstein data centre measured 7 to 21 Mbit/s, and four parallel uploads were no faster than one.</p>
+<p>Only manifests are uploaded. Collection files themselves never leave the institution.</p>
+<h2 id="decision" tabindex="-1">Decision</h2>
+<ul>
+<li><strong>Direct upload.</strong> When a bucket is configured, no route receives the file’s bytes. The browser <code>PUT</code>s to a presigned URL that is valid for 15 minutes and for one object key, which the server chooses (<code>bulk-imports/&lt;institution&gt;/&lt;job&gt;.&lt;ext&gt;</code>).</li>
+<li><strong>Same authorisation as before.</strong> Only a signing officer or above, scoped to their institution, with a Primary key and domain in place, can obtain a URL.</li>
+<li><strong>Size control.</strong> The declared length is a signed header. After upload the server checks the stored object’s size and refuses, deleting it, if it exceeds the cap (default 1 GB, at most 5 GB) or differs from the declared size.</li>
+<li><strong>Compression.</strong> The browser gzips CSV before upload where <code>CompressionStream</code> is available (a million-row CSV shrinks from 121.6 MB to 43.6 MB). The size limit applies to the decompressed file.</li>
+<li><strong>Integrity.</strong> The worker streams the object, hashes it on first read and checks every resume against that hash and the recorded ETag. A file changed after confirmation fails instead of being imported.</li>
+<li><strong>Private bucket.</strong> No public read. CORS allows <code>PUT</code> and <code>HEAD</code> only from the named portal origins.</li>
+<li><strong>Lifecycle.</strong> Objects are deleted when their import completes, is deleted, cancelled or abandoned. An hourly sweep handles leftovers, because Hetzner Object Storage cannot expire objects itself.</li>
+<li><strong>Fallback.</strong> Without a bucket, imports go through the application up to 20 MB.</li>
+</ul>
+<h2 id="rationale" tabindex="-1">Rationale</h2>
+<ul>
+<li><strong>Upload size stops depending on limits outside Authentic Memory’s control</strong> (from requirement R1).</li>
+<li><strong>A presigned URL is a write capability</strong>, so its scope, lifetime and size are bounded and checked after the fact.</li>
+<li><strong>Compression helps because the bottleneck is the officer’s connection,</strong> not the server.</li>
+<li><strong>Hetzner Object Storage</strong> sits in the same location as the server and speaks the S3 API, so the standard AWS SDK client works.</li>
+</ul>
+<h2 id="assumptions" tabindex="-1">Assumptions</h2>
+<ul>
+<li>The S3 API, accessed through <code>@aws-sdk/client-s3</code>, stays compatible with Hetzner’s implementation.</li>
+<li>Officers’ browsers allow cross-origin <code>PUT</code> to the bucket origin; the portal’s CSP <code>connect-src</code> names it.</li>
+</ul>
+<h2 id="alternatives-considered" tabindex="-1">Alternatives Considered</h2>
+<ul>
+<li><strong>Upload through the application.</strong> Kept only as the fallback up to 20 MB.</li>
+<li><strong>Multipart or resumable uploads.</strong> Refused for this phase; the plan records the reversal condition.</li>
+</ul>
+
+</article>
+<nav class="pager" aria-label="Previous and next page"><a class="prev" href="ADR-320-worker-process-pg-boss-queue.html"><span>Previous</span>Separate worker process with a pg-boss queue</a><a class="next" href="ADR-335-smtp-outbound-email.html"><span>Next</span>Outbound email over SMTP</a></nav>
+</main>
+<script defer src="../../assets/lunr.min.js"></script>
+<script defer src="../../assets/search-index.js"></script>
+<script defer src="../../assets/app.js"></script>
+</body>
+</html>

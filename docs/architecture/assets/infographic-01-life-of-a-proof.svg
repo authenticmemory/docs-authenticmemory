@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 920" width="1400" height="920" role="img" aria-labelledby="t d" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title id="t">The Life Of A Proof</title>
+<desc id="d">Six numbered discs in a row: hash, build, sign, anchor, publish, verify, coloured by who performs each step. Below each step is what it hands to the next. A red dashed line after the first step marks that files never cross. Four large numbers summarise the design: 0 bytes of content sent, 1 key touch per batch, 2 anchors, 4 proofs.</desc>
+<defs><marker id="ak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker></defs>
+<rect width="1400" height="920" fill="#F2EFE6"/>
+<text x="40" y="56" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" text-anchor="start" fill="#111111" letter-spacing="4">THE LIFE OF A PROOF</text>
+<text x="1360" y="56" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="500" text-anchor="end" fill="#111111" letter-spacing="1.5">INFOGRAPHIC 1 / 3</text>
+<text x="40" y="84" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">Six steps turn an archival file into a record that anyone can check, without the file ever leaving the archive.</text>
+<line x1="40" y1="102" x2="1360" y2="102" stroke="#111111" stroke-width="4" stroke-linecap="butt"/>
+<circle cx="48" cy="132" r="8" fill="#1F4E9C" stroke="#111111" stroke-width="2"/>
+<text x="64" y="136" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="start" fill="#111111" letter-spacing="1.5">INSTITUTION DOES IT</text>
+<circle cx="272.71000000000004" cy="132" r="8" fill="#111111" stroke="#111111" stroke-width="2"/>
+<text x="288.71000000000004" y="136" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="start" fill="#111111" letter-spacing="1.5">AUTHENTIC MEMORY DOES IT</text>
+<circle cx="542.87" cy="132" r="8" fill="#2E7D4F" stroke="#111111" stroke-width="2"/>
+<text x="558.87" y="136" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="start" fill="#111111" letter-spacing="1.5">PUBLIC INFRASTRUCTURE</text>
+<circle cx="785.76" cy="132" r="8" fill="#F4D35E" stroke="#111111" stroke-width="2"/>
+<text x="801.76" y="136" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="start" fill="#111111" letter-spacing="1.5">ANYONE, NO ACCOUNT</text>
+<line x1="200.0" y1="230" x2="316.0" y2="230" stroke="#111111" stroke-width="4" marker-end="url(#ak)"/>
+<circle cx="150.0" cy="230" r="44" fill="#1F4E9C" stroke="#111111" stroke-width="4"/>
+<text x="150.0" y="242" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="36" font-weight="800" text-anchor="middle" fill="#F2EFE6" letter-spacing="0">1</text>
+<text x="150.0" y="314" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="20" font-weight="800" text-anchor="middle" fill="#111111" letter-spacing="3">HASH</text>
+<text x="150.0" y="336" font-family="Menlo, Consolas, monospace" font-size="11.5" font-weight="400" text-anchor="middle" fill="#111111" letter-spacing="0">gami-hash</text>
+<text x="150.0" y="362" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#111111" letter-spacing="0.3">Fingerprints every file</text>
+<text x="150.0" y="381" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#111111" letter-spacing="0.3">with SHA-256, offline</text>
+<text x="150.0" y="400" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#111111" letter-spacing="0.3">and read-only.</text>
+<rect x="54.0" y="455" width="192.0" height="62" rx="6" fill="#F2EFE6" stroke="#111111" stroke-width="3"/>
+<text x="150.0" y="481" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle" fill="#111111" letter-spacing="1.5">SHA-256 HASHES</text>
+<text x="150.0" y="502" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#111111" letter-spacing="0.3">+ chosen metadata</text>
+<line x1="248.0" y1="486" x2="272.0" y2="486" stroke="#111111" stroke-width="3" marker-end="url(#ak)"/>
+<line x1="420.0" y1="230" x2="536.0" y2="230" stroke="#111111" stroke-width="4" marker-end="url(#ak)"/>
+<circle cx="370.0" cy="230" r="44" fill="#111111" stroke="#111111" stroke-width="4"/>
+<text x="370.0" y="242" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="36" font-weight="800" text-anchor="middle" fill="#F2EFE6" letter-spacing="0">2</text>
+<text x="370.0" y="314" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="20" font-weight="800" text-anchor="middle" fill="#111111" letter-spacing="3">BUILD</text>
+<text x="370.0" y="336" font-family="Menlo, Consolas, monospace" font-size="11.5" font-weight="400" text-anchor="middle" fill="#111111" letter-spacing="0">gami-app · gami-local</text>
+<text x="370.0" y="362" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#111111" letter-spacing="0.3">One OAPR v1 record per</text>
+<text x="370.0" y="381" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#111111" letter-spacing="0.3">file: custodian, file,</text>
+<text x="370.0" y="400" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#111111" letter-spacing="0.3">custody, descriptions.</text>
+<rect x="274.0" y="455" width="192.0" height="62" rx="6" fill="#F2EFE6" stroke="#111111" stroke-width="3"/>
+<text x="370.0" y="481" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle" fill="#111111" letter-spacing="1.5">UNSIGNED RECORDS</text>
+<text x="370.0" y="502" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#111111" letter-spacing="0.3">one per file</text>
+<line x1="468.0" y1="486" x2="492.0" y2="486" stroke="#111111" stroke-width="3" marker-end="url(#ak)"/>
+<line x1="640.0" y1="230" x2="756.0" y2="230" stroke="#111111" stroke-width="4" marker-end="url(#ak)"/>
+<circle cx="590.0" cy="230" r="44" fill="#1F4E9C" stroke="#111111" stroke-width="4"/>
+<text x="590.0" y="242" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="36" font-weight="800" text-anchor="middle" fill="#F2EFE6" letter-spacing="0">3</text>
+<text x="590.0" y="314" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="20" font-weight="800" text-anchor="middle" fill="#111111" letter-spacing="3">SIGN</text>
+<text x="590.0" y="336" font-family="Menlo, Consolas, monospace" font-size="11.5" font-weight="400" text-anchor="middle" fill="#111111" letter-spacing="0">hardware key · WebAuthn</text>
+<text x="590.0" y="362" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#111111" letter-spacing="0.3">One touch signs a whole</text>
+<text x="590.0" y="381" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#111111" letter-spacing="0.3">batch: the Merkle root</text>
+<text x="590.0" y="400" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#111111" letter-spacing="0.3">is the challenge.</text>
+<rect x="494.0" y="455" width="192.0" height="62" rx="6" fill="#F2EFE6" stroke="#111111" stroke-width="3"/>
+<text x="590.0" y="481" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle" fill="#111111" letter-spacing="1.5">SIGNED RECORDS</text>
+<text x="590.0" y="502" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#111111" letter-spacing="0.3">Ed25519 + Merkle path</text>
+<line x1="688.0" y1="486" x2="712.0" y2="486" stroke="#111111" stroke-width="3" marker-end="url(#ak)"/>
+<line x1="860.0" y1="230" x2="976.0" y2="230" stroke="#111111" stroke-width="4" marker-end="url(#ak)"/>
+<circle cx="810.0" cy="230" r="44" fill="#2E7D4F" stroke="#111111" stroke-width="4"/>
+<text x="810.0" y="242" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="36" font-weight="800" text-anchor="middle" fill="#F2EFE6" letter-spacing="0">4</text>
+<text x="810.0" y="314" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="20" font-weight="800" text-anchor="middle" fill="#111111" letter-spacing="3">ANCHOR</text>
+<text x="810.0" y="336" font-family="Menlo, Consolas, monospace" font-size="11.5" font-weight="400" text-anchor="middle" fill="#111111" letter-spacing="0">OpenTimestamps · RFC 3161</text>
+<text x="810.0" y="362" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#111111" letter-spacing="0.3">The batch root goes to</text>
+<text x="810.0" y="381" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#111111" letter-spacing="0.3">Bitcoin (hours) and to a</text>
+<text x="810.0" y="400" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#111111" letter-spacing="0.3">time-stamp authority.</text>
+<rect x="714.0" y="455" width="192.0" height="62" rx="6" fill="#F2EFE6" stroke="#111111" stroke-width="3"/>
+<text x="810.0" y="481" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle" fill="#111111" letter-spacing="1.5">32-BYTE ROOT</text>
+<text x="810.0" y="502" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#111111" letter-spacing="0.3">the only thing sent</text>
+<line x1="908.0" y1="486" x2="932.0" y2="486" stroke="#111111" stroke-width="3" marker-end="url(#ak)"/>
+<line x1="1080.0" y1="230" x2="1196.0" y2="230" stroke="#111111" stroke-width="4" marker-end="url(#ak)"/>
+<circle cx="1030.0" cy="230" r="44" fill="#111111" stroke="#111111" stroke-width="4"/>
+<text x="1030.0" y="242" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="36" font-weight="800" text-anchor="middle" fill="#F2EFE6" letter-spacing="0">5</text>
+<text x="1030.0" y="314" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="20" font-weight="800" text-anchor="middle" fill="#111111" letter-spacing="3">PUBLISH</text>
+<text x="1030.0" y="336" font-family="Menlo, Consolas, monospace" font-size="11.5" font-weight="400" text-anchor="middle" fill="#111111" letter-spacing="0">PostgreSQL · seal · ZIP</text>
+<text x="1030.0" y="362" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#111111" letter-spacing="0.3">Indexed by file hash;</text>
+<text x="1030.0" y="381" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#111111" letter-spacing="0.3">downloaded by the</text>
+<text x="1030.0" y="400" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#111111" letter-spacing="0.3">institution; sealed.</text>
+<rect x="934.0" y="455" width="192.0" height="62" rx="6" fill="#F2EFE6" stroke="#111111" stroke-width="3"/>
+<text x="1030.0" y="481" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle" fill="#111111" letter-spacing="1.5">RECORD + EVIDENCE</text>
+<text x="1030.0" y="502" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#111111" letter-spacing="0.3">.json · .ots · token</text>
+<line x1="1128.0" y1="486" x2="1152.0" y2="486" stroke="#111111" stroke-width="3" marker-end="url(#ak)"/>
+<circle cx="1250.0" cy="230" r="44" fill="#F4D35E" stroke="#111111" stroke-width="4"/>
+<text x="1250.0" y="242" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="36" font-weight="800" text-anchor="middle" fill="#111111" letter-spacing="0">6</text>
+<text x="1250.0" y="314" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="20" font-weight="800" text-anchor="middle" fill="#111111" letter-spacing="3">VERIFY</text>
+<text x="1250.0" y="336" font-family="Menlo, Consolas, monospace" font-size="11.5" font-weight="400" text-anchor="middle" fill="#111111" letter-spacing="0">web verifier · gami-verify</text>
+<text x="1250.0" y="362" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#111111" letter-spacing="0.3">Anyone checks a file:</text>
+<text x="1250.0" y="381" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#111111" letter-spacing="0.3">in the browser, or fully</text>
+<text x="1250.0" y="400" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#111111" letter-spacing="0.3">offline with the CLI.</text>
+<rect x="1154.0" y="455" width="192.0" height="62" rx="6" fill="#F2EFE6" stroke="#111111" stroke-width="3"/>
+<text x="1250.0" y="481" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle" fill="#111111" letter-spacing="1.5">ONE RESULT PER CHECK</text>
+<text x="1250.0" y="502" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#111111" letter-spacing="0.3">never a bare 'valid'</text>
+<text x="40" y="446" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="start" fill="#111111" letter-spacing="1.5">WHAT LEAVES EACH STEP</text>
+<line x1="260.0" y1="160" x2="260.0" y2="530" stroke="#D7261E" stroke-width="4" stroke-dasharray="10 8"/>
+<rect x="168.0" y="535" width="184" height="28" rx="4" fill="#D7261E" stroke="#111111" stroke-width="3"/>
+<text x="260.0" y="554" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle" fill="#F2EFE6" letter-spacing="1.5">FILES NEVER CROSS</text>
+<rect x="702.0" y="580" width="104" height="54" rx="6" fill="#2E7D4F" stroke="#111111" stroke-width="3"/>
+<text x="754.0" y="602" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#F2EFE6" letter-spacing="1.5">BITCOIN</text>
+<text x="754.0" y="622" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#F2EFE6" letter-spacing="0.3">via OTS · hours</text>
+<rect x="814.0" y="580" width="104" height="54" rx="6" fill="#2E7D4F" stroke="#111111" stroke-width="3"/>
+<text x="866.0" y="602" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#F2EFE6" letter-spacing="1.5">RFC 3161</text>
+<text x="866.0" y="622" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" text-anchor="middle" fill="#F2EFE6" letter-spacing="0.3">token · seconds</text>
+<line x1="810.0" y1="517" x2="810.0" y2="580" stroke="#111111" stroke-width="3"/>
+<line x1="754.0" y1="568" x2="866.0" y2="568" stroke="#111111" stroke-width="3"/>
+<line x1="754.0" y1="568" x2="754.0" y2="580" stroke="#111111" stroke-width="3"/>
+<line x1="866.0" y1="568" x2="866.0" y2="580" stroke="#111111" stroke-width="3"/>
+<text x="810.0" y="654" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#111111" letter-spacing="0.3" font-style="italic">two independent witnesses</text>
+<rect x="40.0" y="690" width="312.0" height="120" rx="6" fill="#D7261E" stroke="#111111" stroke-width="4"/>
+<text x="98.0" y="785" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="84" font-weight="800" text-anchor="middle" fill="#F2EFE6" letter-spacing="0">0</text>
+<line x1="152.0" y1="712" x2="152.0" y2="788" stroke="#F2EFE6" stroke-width="2"/>
+<text x="168.0" y="744" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#F2EFE6" letter-spacing="1.5">BYTES OF CONTENT</text>
+<text x="168.0" y="768" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#F2EFE6" letter-spacing="0.3">leave the archive</text>
+<rect x="376.0" y="690" width="312.0" height="120" rx="6" fill="#1F4E9C" stroke="#111111" stroke-width="4"/>
+<text x="434.0" y="785" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="84" font-weight="800" text-anchor="middle" fill="#F2EFE6" letter-spacing="0">1</text>
+<line x1="488.0" y1="712" x2="488.0" y2="788" stroke="#F2EFE6" stroke-width="2"/>
+<text x="504.0" y="744" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#F2EFE6" letter-spacing="1.5">KEY TOUCH</text>
+<text x="504.0" y="768" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#F2EFE6" letter-spacing="0.3">per batch of records</text>
+<rect x="712.0" y="690" width="312.0" height="120" rx="6" fill="#2E7D4F" stroke="#111111" stroke-width="4"/>
+<text x="770.0" y="785" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="84" font-weight="800" text-anchor="middle" fill="#F2EFE6" letter-spacing="0">2</text>
+<line x1="824.0" y1="712" x2="824.0" y2="788" stroke="#F2EFE6" stroke-width="2"/>
+<text x="840.0" y="744" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#F2EFE6" letter-spacing="1.5">TIME ANCHORS</text>
+<text x="840.0" y="768" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#F2EFE6" letter-spacing="0.3">Bitcoin + EU authority</text>
+<rect x="1048.0" y="690" width="312.0" height="120" rx="6" fill="#111111" stroke="#111111" stroke-width="4"/>
+<text x="1106.0" y="785" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="84" font-weight="800" text-anchor="middle" fill="#F2EFE6" letter-spacing="0">4</text>
+<line x1="1160.0" y1="712" x2="1160.0" y2="788" stroke="#F2EFE6" stroke-width="2"/>
+<text x="1176.0" y="744" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#F2EFE6" letter-spacing="1.5">PROOFS</text>
+<text x="1176.0" y="768" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#F2EFE6" letter-spacing="0.3">in every record</text>
+<line x1="40" y1="866" x2="1360" y2="866" stroke="#111111" stroke-width="1" stroke-linecap="butt"/>
+<text x="40" y="894" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">Hashes, signatures and one root per batch travel. The file and the private key never do.</text>
+<text x="1360" y="894" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" font-weight="500" text-anchor="end" fill="#111111" letter-spacing="1.5">AUTHENTIC MEMORY · ARCHITECTURE V2.1 · DEC 2026</text>
+</svg>
