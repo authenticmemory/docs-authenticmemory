@@ -164,16 +164,3 @@ A signed record cannot be changed or deleted, and copies are held by others. GPR
 *Figure 3.* Three things are proven by cryptography and anchors. What happened before is declared by the custodian.
 
 A proof record, in this sense, is a custodian's signed statement about one file, carrying independently verifiable proofs of three things: which exact bytes the statement is about, which key signed it, and a time by which it existed. A verifier names each proof by its kind and never shows a bare "proven" or "authentic".
-
-## Open questions
-
-| Question | Why it is open |
-|----------|----------------|
-| The record's type string and namespace | They still read `gami-proof` and `opr:`, and follow from the published name |
-| The `warning` outcome value | It is in the context from an earlier draft. The PREMIS Dictionary names success, partial success and failure. The Library of Congress list needs checking. |
-| Key wrapping for encrypted blocks | The example wraps keys with X25519, which is not safe for decades. A symmetric or post-quantum alternative must be chosen before the option is switched on. |
-| Who may withdraw, and how withdrawals are found | A notice must be tied to the institution's key history, and must be discoverable by a reader who holds only the old record |
-| Generated agent identifiers | Formed from name and version. A shared registry of systems would be better, if one is adopted. |
-| How `opr:` relates to the `car:` vocabulary | The Custodial Attestation Record sample defines similar terms. Merge or map before publication. |
-| PREMIS conformance level | Needs an assessment against the PREMIS Conformance Statement |
-| A registered signature suite | A cryptosuite for the WebAuthn signature, or a standard signature beside it, so that generic Data Integrity verifiers can check it |

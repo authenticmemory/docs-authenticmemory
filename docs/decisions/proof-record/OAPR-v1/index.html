@@ -420,49 +420,6 @@
 <p><img src="../assets/opr-v2.0.2/fig-05-what-is-proven.svg" alt="Three things are proven by cryptography and anchors. What happened before is declared by the custodian."></p>
 <p><em>Figure 3.</em> Three things are proven by cryptography and anchors. What happened before is declared by the custodian.</p>
 <p>A proof record, in this sense, is a custodian’s signed statement about one file, carrying independently verifiable proofs of three things: which exact bytes the statement is about, which key signed it, and a time by which it existed. A verifier names each proof by its kind and never shows a bare “proven” or “authentic”.</p>
-<h2 id="open-questions" tabindex="-1">Open questions</h2>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Question</th>
-<th>Why it is open</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>The record’s type string and namespace</td>
-<td>They still read <code>gami-proof</code> and <code>opr:</code>, and follow from the published name</td>
-</tr>
-<tr>
-<td>The <code>warning</code> outcome value</td>
-<td>It is in the context from an earlier draft. The PREMIS Dictionary names success, partial success and failure. The Library of Congress list needs checking.</td>
-</tr>
-<tr>
-<td>Key wrapping for encrypted blocks</td>
-<td>The example wraps keys with X25519, which is not safe for decades. A symmetric or post-quantum alternative must be chosen before the option is switched on.</td>
-</tr>
-<tr>
-<td>Who may withdraw, and how withdrawals are found</td>
-<td>A notice must be tied to the institution’s key history, and must be discoverable by a reader who holds only the old record</td>
-</tr>
-<tr>
-<td>Generated agent identifiers</td>
-<td>Formed from name and version. A shared registry of systems would be better, if one is adopted.</td>
-</tr>
-<tr>
-<td>How <code>opr:</code> relates to the <code>car:</code> vocabulary</td>
-<td>The Custodial Attestation Record sample defines similar terms. Merge or map before publication.</td>
-</tr>
-<tr>
-<td>PREMIS conformance level</td>
-<td>Needs an assessment against the PREMIS Conformance Statement</td>
-</tr>
-<tr>
-<td>A registered signature suite</td>
-<td>A cryptosuite for the WebAuthn signature, or a standard signature beside it, so that generic Data Integrity verifiers can check it</td>
-</tr>
-</tbody>
-</table></div>
 
 </article>
 <nav class="pager" aria-label="Previous and next page"><a class="prev" href="../GPR-v1-.html"><span>Previous</span>GAMI Proof Record (GPR) v1</a><a class="next" href="schema.html"><span>Next</span>OAPR v1 JSON Schema</a></nav>
