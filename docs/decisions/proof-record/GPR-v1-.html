@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAMI Proof Record (GPR) v1 · Authentic Memory Docs</title>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('theme');if(localStorage.getItem('nav-collapsed')==='1')d.classList.add('nav-collapsed')}catch(e){}if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t)})()</script>
+</head>
+<body data-root="../../">
+<header class="topbar">
+  <button type="button" id="sidebar-toggle" class="icon-btn" aria-label="Toggle navigation" aria-controls="sidebar">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="https://authenticmemory.org">
+    <img class="logo-light" src="../../assets/AuthenticMemory_Logo.svg" alt="Authentic Memory">
+    <img class="logo-dark" src="../../assets/AuthenticMemory_Logo_white.svg" alt="Authentic Memory">
+  </a>
+  <div class="search" role="search">
+    <input id="search-input" type="search" placeholder="Search…" autocomplete="off" spellcheck="false" aria-label="Search the manual">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch between light and dark mode" title="Light / dark mode">
+    <svg class="icon-moon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    <svg class="icon-sun" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="3.4"/><path d="M10 2.5v1.8M10 15.7v1.8M2.5 10h1.8M15.7 10h1.8M4.7 4.7l1.3 1.3M14 14l1.3 1.3M4.7 15.3 6 14M14 6l1.3-1.3"/></g></svg>
+  </button>
+  <a class="icon-btn" href="https://github.com/authenticmemory" aria-label="Authentic Memory on GitHub" title="GitHub">
+    <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+  </a>
+</header>
+<div id="backdrop" class="backdrop"></div>
+<nav id="sidebar" class="sidebar" aria-label="Table of contents">
+<a class="nav-home" href="../../index.html">Introduction</a>
+<ul class="nav-list"><li data-nav-id="decisions"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Architectural decisions"></button><a href="../index.html">Architectural decisions</a></div><ul hidden><li data-nav-id="decisions/anchoring"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Timestamp anchoring"></button><a href="../anchoring/index.html">Timestamp anchoring</a></div><ul hidden><li><div class="nav-row"><a href="../anchoring/ADR-010-bitcoin-blockchain-time-anchor.html">Bitcoin blockchain time anchor</a></div></li><li><div class="nav-row"><a href="../anchoring/ADR-020-opentimestamps-time-anchor.html">Opentimestamps time anchor</a></div></li><li><div class="nav-row"><a href="../anchoring/ADR-030-eidas-rfc-3161-time-anchor.html">eIDAS RFC 3161 time anchor</a></div></li></ul></li><li data-nav-id="decisions/cryptography"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Cryptography"></button><a href="../cryptography/index.html">Cryptography</a></div><ul hidden><li><div class="nav-row"><a href="../cryptography/ADR-100-sha256-file-fingerprint.html">SHA-256 file fingerprint</a></div></li><li><div class="nav-row"><a href="../cryptography/ADR-110-ed25519-institutional-signatures.html">Ed25519 institutional signatures</a></div></li><li><div class="nav-row"><a href="../cryptography/ADR-120-hardware-key-webauthn-signing.html">WebAuthn signing</a></div></li><li><div class="nav-row"><a href="../cryptography/ADR-130-did-web-institutional-identity.html">did:webvh institutional identity</a></div></li></ul></li><li data-nav-id="decisions/proof-record"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Proof record"></button><a href="index.html">Proof record</a></div><ul hidden><li><div class="nav-row"><a href="GPR-v1-.html" aria-current="page">GAMI Proof Record (GPR) v1</a></div></li><li data-nav-id="decisions/proof-record/OAPR-v1"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle OAPR v1"></button><a href="OAPR-v1/index.html">OAPR v1</a></div><ul hidden><li><div class="nav-row"><a href="OAPR-v1/schema.html">OAPR v1 JSON Schema</a></div></li><li><div class="nav-row"><a href="OAPR-v1/context.html">OAPR v1 JSON-LD context</a></div></li><li><div class="nav-row"><a href="OAPR-v1/examples.html">OAPR v1 example documents</a></div></li></ul></li></ul></li><li data-nav-id="decisions/tech-stack"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Tech stack"></button><a href="../tech-stack/index.html">Tech stack</a></div><ul hidden><li><div class="nav-row"><a href="../tech-stack/ADR-300-nextjs-single-web-application.html">One Next.js application for portal and verifier</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-310-app-native-passwordless-authentication.html">App-native passwordless authentication</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-315-postgresql-drizzle-system-of-record.html">PostgreSQL with Drizzle as the system of record</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-320-worker-process-pg-boss-queue.html">Separate worker process with a pg-boss queue</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-325-object-storage-presigned-bulk-upload.html">Presigned uploads to object storage for bulk imports</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-335-smtp-outbound-email.html">Outbound email over SMTP</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-340-hetzner-european-hosting.html">Hetzner hosting in Germany</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-350-cloudflare-galileo-edge.html">Cloudflare edge under Project Galileo</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-365-go-offline-hashing-engine.html">Go engine for the offline hashing tool</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-380-independent-typescript-cli-verifier.html">Independent TypeScript command-line verifier</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-395-public-website-and-docs-static-sites.html">Public website and documentation as static sites</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-399-json-schema-linked-data.html">JSON Schema and JSON-LD for the Open Archival Proof Record</a></div></li></ul></li></ul></li><li><div class="nav-row"><a href="../../architecture/index.html">Architectural design</a></div></li><li data-nav-id="requirements"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Software requirements"></button><a href="../../requirements/index.html">Software requirements</a></div><ul hidden><li><div class="nav-row"><a href="../../requirements/functional/index.html">Functional requirements</a></div></li><li><div class="nav-row"><a href="../../requirements/user/index.html">User requirements</a></div></li><li><div class="nav-row"><a href="../../requirements/data/index.html">Data requirements</a></div></li><li><div class="nav-row"><a href="../../requirements/security/index.html">Security requirements</a></div></li><li><div class="nav-row"><a href="../../requirements/performance/index.html">Performance requirements</a></div></li><li><div class="nav-row"><a href="../../requirements/scalability/index.html">Scalability requirements</a></div></li></ul></li><li data-nav-id="software"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Software components"></button><a href="../../software/index.html">Software components</a></div><ul hidden><li><div class="nav-row"><a href="../../software/gami-hash/index.html">gami-hash</a></div></li><li><div class="nav-row"><a href="../../software/gami-app/index.html">gami-app</a></div></li><li><div class="nav-row"><a href="../../software/gami-verify/index.html">gami-verify</a></div></li></ul></li><li data-nav-id="references"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle References"></button><button type="button" class="nav-label" data-nav-toggle>References</button></div><ul hidden><li><div class="nav-row"><a href="../../references/theory/index.html">Theory and research</a></div></li><li><div class="nav-row"><a href="../../references/standards/index.html">Standards</a></div></li><li><div class="nav-row"><a href="../../references/citations/index.html">Citations</a></div></li></ul></li></ul>
+</nav>
+<script>try{JSON.parse(sessionStorage.getItem('nav-open')||'[]').forEach(function(id){var li=document.querySelector('#sidebar li[data-nav-id="'+id+'"]');if(li){li.querySelector('.nav-toggle').setAttribute('aria-expanded','true');li.querySelector('ul').hidden=false}})}catch(e){}</script>
+<main class="content">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Introduction</a></li><li><a href="../index.html">Architectural decisions</a></li><li><a href="index.html">Proof record</a></li><li aria-current="page">GAMI Proof Record (GPR) v1</li></ol></nav>
+<article>
+<h1 id="gami-proof-record-(gpr)-v1" tabindex="-1">GAMI Proof Record (GPR) v1</h1>
+<p><em>This page describes GPR v1 as it was released, and is kept as a historical record. Its successor is <a href="OAPR-v1/index.html">OAPR v1</a>.</em></p>
+<p>The first version of the Authentic Memory proof record is called GPR. The project briefly used the name Global Authentic Memory Initiative (GAMI), so the record became the GAMI Proof Record. Its type string, <code>gami-proof</code>, keeps that name.</p>
+<p>A GPR is one JSON file about one digital file. An archival institution makes it to show three things to anyone who later holds the file:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>How the record answers it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Are these exactly the bytes the institution described?</td>
+<td>The file’s SHA-256 hash, which anyone can recompute</td>
+</tr>
+<tr>
+<td>Who vouched for them?</td>
+<td>An Ed25519 signature made by the institution’s hardware key, named by a DID on the institution’s domain</td>
+</tr>
+<tr>
+<td>By when did the record exist?</td>
+<td>An OpenTimestamps proof, anchored in the Bitcoin blockchain</td>
+</tr>
+</tbody>
+</table></div>
+<p>The file itself never leaves the institution. Its hash is computed in the browser or by the hashing tool, and only the hash reaches the service.</p>
+<h2 id="how-a-record-is-made" tabindex="-1">How a record is made</h2>
+<p>A record is built once and then completed in three steps. Each step adds keys inside <code>proof</code>; the top-level members and <code>subject</code> never change after the first step.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What happens</th>
+<th>Record status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Build</td>
+<td>An unsigned record is created around the file’s hash, with a fresh <code>urn:uuid</code> identifier, the creation time and the institution’s key identifier.</td>
+<td>unsigned</td>
+</tr>
+<tr>
+<td>2. Sign</td>
+<td>A signing officer touches the institution’s hardware key (a YubiKey). One touch signs a whole batch of records. The signature and the WebAuthn data are added.</td>
+<td>signed</td>
+</tr>
+<tr>
+<td>3. Stamp</td>
+<td>The hash of each signed record is sent to the OpenTimestamps calendars. A pending proof is added.</td>
+<td>stamped</td>
+</tr>
+<tr>
+<td>4. Confirm</td>
+<td>Once a Bitcoin block includes the stamped value, the pending proof is replaced by the complete one.</td>
+<td>upgraded</td>
+</tr>
+</tbody>
+</table></div>
+<p>If the calendars cannot be reached, the records stay signed and are stamped later. A record that is not yet confirmed is not in error; confirmation is retried every hour.</p>
+<h2 id="the-record" tabindex="-1">The record</h2>
+<pre><code class="language-json">{
+  &quot;@context&quot;: &quot;https://authenticmemory.org/schema/v1&quot;,
+  &quot;type&quot;: &quot;gami-proof&quot;,
+  &quot;schema&quot;: &quot;v1&quot;,
+  &quot;id&quot;: &quot;urn:uuid:…&quot;,
+  &quot;subject&quot;: {
+    &quot;file_hash&quot;: &quot;sha256:…&quot;,
+    &quot;filename&quot;: &quot;…&quot;,
+    &quot;metadata&quot;: { &quot;…&quot;: &quot;…&quot; }
+  },
+  &quot;proof&quot;: {
+    &quot;created&quot;: &quot;…&quot;, &quot;key_id&quot;: &quot;did:…&quot;, &quot;public_key_hex&quot;: &quot;…&quot;,
+    &quot;signature&quot;: &quot;ed25519:…&quot;,
+    &quot;authenticator_data&quot;: &quot;…&quot;, &quot;client_data_json&quot;: &quot;…&quot;,
+    &quot;batch_id&quot;: &quot;…&quot;, &quot;merkle_root&quot;: &quot;…&quot;, &quot;merkle_path&quot;: [ … ],
+    &quot;timestamp&quot;: {
+      &quot;type&quot;: &quot;OpenTimestamps&quot;,
+      &quot;document_hash&quot;: &quot;sha256:…&quot;,
+      &quot;submitted_at&quot;: &quot;…&quot;, &quot;upgraded&quot;: true,
+      &quot;calendar&quot;: &quot;https://…&quot;, &quot;ots_data&quot;: &quot;…&quot;,
+      &quot;merkle_root&quot;: &quot;…&quot;, &quot;merkle_path&quot;: [ … ]
+    }
+  },
+  &quot;parent&quot;: null
+}
+</code></pre>
+<h3 id="members" tabindex="-1">Members</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Content</th>
+<th>Present</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@context</code></td>
+<td><code>https://authenticmemory.org/schema/v1</code></td>
+<td>Always</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td><code>gami-proof</code></td>
+<td>Always</td>
+</tr>
+<tr>
+<td><code>schema</code></td>
+<td><code>v1</code></td>
+<td>Always</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td><code>urn:uuid:</code> and a version 4 UUID</td>
+<td>Always</td>
+</tr>
+<tr>
+<td><code>subject.file_hash</code></td>
+<td><code>sha256:</code> and the 64 hexadecimal digits of the file’s SHA-256 hash</td>
+<td>Always</td>
+</tr>
+<tr>
+<td><code>subject.filename</code></td>
+<td>The file’s name</td>
+<td>When supplied</td>
+</tr>
+<tr>
+<td><code>subject.metadata</code></td>
+<td>A flat map of text values, such as a collection name or a source-system identifier. Public.</td>
+<td>When supplied and not empty</td>
+</tr>
+<tr>
+<td><code>proof.created</code></td>
+<td>When the record was built, in UTC to the second</td>
+<td>Always</td>
+</tr>
+<tr>
+<td><code>proof.key_id</code></td>
+<td>The DID URL of the key that signed, such as <code>did:web:archive.example.org#key-1</code></td>
+<td>Always</td>
+</tr>
+<tr>
+<td><code>proof.public_key_hex</code></td>
+<td>The Ed25519 public key, 64 hexadecimal digits</td>
+<td>Once signed</td>
+</tr>
+<tr>
+<td><code>proof.signature</code></td>
+<td><code>ed25519:</code> and the 128 hexadecimal digits of the signature</td>
+<td>Once signed</td>
+</tr>
+<tr>
+<td><code>proof.authenticator_data</code>, <code>proof.client_data_json</code></td>
+<td>The WebAuthn data the hardware key signed over, in base64</td>
+<td>Once signed</td>
+</tr>
+<tr>
+<td><code>proof.batch_id</code>, <code>proof.merkle_root</code>, <code>proof.merkle_path</code></td>
+<td>The signing batch, the root the key signed, and this record’s path to it</td>
+<td>Batch-signed records</td>
+</tr>
+<tr>
+<td><code>proof.timestamp</code></td>
+<td>The OpenTimestamps proof (below)</td>
+<td>Once stamped</td>
+</tr>
+<tr>
+<td><code>parent</code></td>
+<td>The <code>id</code> of the record this one replaces, or <code>null</code></td>
+<td>Always</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>key_id</code> and <code>public_key_hex</code> are first written when the record is built and are set again at signing to the key that actually signed. Both are inside what is signed.</p>
+<h3 id="the-timestamp" tabindex="-1">The timestamp</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Content</th>
+<th>Present</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type</code></td>
+<td><code>OpenTimestamps</code></td>
+<td>Always</td>
+</tr>
+<tr>
+<td><code>document_hash</code></td>
+<td><code>sha256:</code> and the SHA-256 hash of the record’s timestamp form (below)</td>
+<td>Always</td>
+</tr>
+<tr>
+<td><code>submitted_at</code></td>
+<td>When the hash was sent to the calendars</td>
+<td>Always</td>
+</tr>
+<tr>
+<td><code>upgraded</code></td>
+<td><code>false</code> while the proof is pending; <code>true</code> once it carries the Bitcoin attestation</td>
+<td>Always</td>
+</tr>
+<tr>
+<td><code>calendar</code></td>
+<td>The calendar server that answered</td>
+<td>When a calendar answered</td>
+</tr>
+<tr>
+<td><code>ots_data</code></td>
+<td>The OpenTimestamps proof in base64: pending at first, then replaced by the complete proof</td>
+<td>When a calendar answered</td>
+</tr>
+<tr>
+<td><code>merkle_root</code>, <code>merkle_path</code></td>
+<td>The root sent to the calendars and this record’s path to it</td>
+<td>Batch-stamped records</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-is-signed-and-what-is-stamped" tabindex="-1">What is signed and what is stamped</h2>
+<p>Two forms of the record are hashed. Both are serialised with the JSON Canonicalization Scheme (JCS, RFC 8785), so any implementation produces the same bytes.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Form</th>
+<th>The record without…</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Signed form</td>
+<td><code>proof.signature</code>, <code>authenticator_data</code>, <code>client_data_json</code>, <code>batch_id</code>, <code>merkle_root</code>, <code>merkle_path</code> and <code>timestamp</code></td>
+<td>Its SHA-256 hash is the record’s leaf in the signing tree</td>
+</tr>
+<tr>
+<td>Timestamp form</td>
+<td><code>proof.timestamp</code> only</td>
+<td>Its SHA-256 hash is <code>document_hash</code>, the record’s leaf in the stamping tree</td>
+</tr>
+</tbody>
+</table></div>
+<p>The timestamp form contains the signature. The stamp therefore dates the signed record, and adding the stamp changes nothing that was signed.</p>
+<h3 id="two-trees-per-batch" tabindex="-1">Two trees per batch</h3>
+<p>Records are signed and stamped in batches, so that one touch of the hardware key and one calendar request serve thousands of records.</p>
+<p><img src="assets/opr-v2.0.2/fig-01-two-trees.svg" alt="The two trees of a batch. The hardware key signs the root of the first; the anchors date the root of the second."></p>
+<p><em>Figure 1.</em> The two trees of a batch. The hardware key signs the root of the first; the stamp dates the root of the second.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tree</th>
+<th>Leaves</th>
+<th>Root</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Signing tree</td>
+<td>The SHA-256 hashes of each record’s signed form</td>
+<td><code>proof.merkle_root</code>. It is the WebAuthn challenge the hardware key signs.</td>
+</tr>
+<tr>
+<td>Stamping tree</td>
+<td>Each record’s <code>document_hash</code></td>
+<td><code>proof.timestamp.merkle_root</code>. It is the value sent to the calendars and anchored in Bitcoin.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each step of a path gives a sibling <code>hash</code> and its <code>position</code>, <code>left</code> or <code>right</code>. The parent is the SHA-256 hash of the left and right child bytes joined in that order. A record signed or stamped on its own has no path: its leaf is the root.</p>
+<h2 id="how-a-record-is-verified" tabindex="-1">How a record is verified</h2>
+<p>Anyone holding the file and its record can check it without Authentic Memory.</p>
+<ol>
+<li><strong>The file.</strong> Hash the file with SHA-256 and compare the result with <code>subject.file_hash</code>.</li>
+<li><strong>The signing path.</strong> Hash the signed form and fold it along <code>proof.merkle_path</code>. The result must equal <code>proof.merkle_root</code>.</li>
+<li><strong>The signature.</strong> Decode <code>client_data_json</code>: its <code>type</code> is <code>webauthn.get</code> and its <code>challenge</code> is <code>proof.merkle_root</code> in base64url. Check the Ed25519 <code>signature</code> with <code>public_key_hex</code> over <code>authenticator_data</code> followed by the SHA-256 hash of <code>client_data_json</code>, as WebAuthn specifies.</li>
+<li><strong>The key.</strong> Resolve <code>key_id</code> and confirm that the institution’s DID document lists <code>public_key_hex</code> for that key.</li>
+<li><strong>The stamping path.</strong> Hash the timestamp form and compare it with <code>document_hash</code>. Fold it along the timestamp’s <code>merkle_path</code>; the result must equal its <code>merkle_root</code>.</li>
+<li><strong>The time.</strong> Check <code>ots_data</code> against the Bitcoin blockchain with any OpenTimestamps tool. The block’s time is the time by which the record existed.</li>
+</ol>
+<h2 id="correcting-a-record" tabindex="-1">Correcting a record</h2>
+<p>A signed record is never changed. To correct one, the institution issues a new record that names the old one in <code>parent</code>. The newest record in the chain is the current one.</p>
+<h2 id="storage-and-download" tabindex="-1">Storage and download</h2>
+<p>The service keeps each record in its database, which is the source of truth, and writes a copy to disk after every step as <code>{filename}_{first 12 digits of the hash}.gpr.json</code>. A download, singly or as a ZIP bundle, serialises the stored record with nothing added, so that independent verifiers see only the members the format defines. The ZIP bundle includes only stamped records.</p>
+<h2 id="examples" tabindex="-1">Examples</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="GPRv1/GPR-v1-sample.json">GPR-v1-sample.json</a></td>
+<td>A real record: batch-signed with a hardware key, batch-stamped and confirmed in Bitcoin. Its signature, both Merkle paths and its document hash verify.</td>
+</tr>
+<tr>
+<td><a href="GPRv1/GPRv1-sample2.json">GPRv1-sample2.json</a></td>
+<td>An annotated record that names the code writing each member. Values are synthetic and will not verify. It contains comments, so it is not plain JSON.</td>
+</tr>
+<tr>
+<td><a href="GPRv1/GPR_v1_schema.pdf">GPR_v1_schema.pdf</a></td>
+<td>The published linked-data context at <code>https://authenticmemory.org/schema/v1</code></td>
+</tr>
+<tr>
+<td><a href="GPRv1/GPRv1-proof-record-source-code.pdf">GPRv1-proof-record-source-code.pdf</a></td>
+<td>A walkthrough of the code that writes each member, as of 17 November 2026</td>
+</tr>
+</tbody>
+</table></div>
+
+</article>
+<footer class="page-meta"><span>Version 1.0</span><span><a href="https://github.com/authenticmemory/docs-authenticmemory/commits/main/content/01-decisions/200-proof-record/GPR-v1-.md" title="Change history of this page on GitHub">Last modified <time datetime="2026-12-14">2026-12-14</time></a></span></footer>
+<nav class="pager" aria-label="Previous and next page"><a class="prev" href="index.html"><span>Previous</span>Proof record</a><a class="next" href="OAPR-v1/index.html"><span>Next</span>OAPR v1</a></nav>
+</main>
+<script defer src="../../assets/lunr.min.js"></script>
+<script defer src="../../assets/search-index.js"></script>
+<script defer src="../../assets/app.js"></script>
+</body>
+</html>

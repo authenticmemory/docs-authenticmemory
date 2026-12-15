@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OAPR v1 · Authentic Memory Docs</title>
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('theme');if(localStorage.getItem('nav-collapsed')==='1')d.classList.add('nav-collapsed')}catch(e){}if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t)})()</script>
+</head>
+<body data-root="../../../">
+<header class="topbar">
+  <button type="button" id="sidebar-toggle" class="icon-btn" aria-label="Toggle navigation" aria-controls="sidebar">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="https://authenticmemory.org">
+    <img class="logo-light" src="../../../assets/AuthenticMemory_Logo.svg" alt="Authentic Memory">
+    <img class="logo-dark" src="../../../assets/AuthenticMemory_Logo_white.svg" alt="Authentic Memory">
+  </a>
+  <div class="search" role="search">
+    <input id="search-input" type="search" placeholder="Search…" autocomplete="off" spellcheck="false" aria-label="Search the manual">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch between light and dark mode" title="Light / dark mode">
+    <svg class="icon-moon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    <svg class="icon-sun" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="3.4"/><path d="M10 2.5v1.8M10 15.7v1.8M2.5 10h1.8M15.7 10h1.8M4.7 4.7l1.3 1.3M14 14l1.3 1.3M4.7 15.3 6 14M14 6l1.3-1.3"/></g></svg>
+  </button>
+  <a class="icon-btn" href="https://github.com/authenticmemory" aria-label="Authentic Memory on GitHub" title="GitHub">
+    <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+  </a>
+</header>
+<div id="backdrop" class="backdrop"></div>
+<nav id="sidebar" class="sidebar" aria-label="Table of contents">
+<a class="nav-home" href="../../../index.html">Introduction</a>
+<ul class="nav-list"><li data-nav-id="decisions"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Architectural decisions"></button><a href="../../index.html">Architectural decisions</a></div><ul hidden><li data-nav-id="decisions/anchoring"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Timestamp anchoring"></button><a href="../../anchoring/index.html">Timestamp anchoring</a></div><ul hidden><li><div class="nav-row"><a href="../../anchoring/ADR-010-bitcoin-blockchain-time-anchor.html">Bitcoin blockchain time anchor</a></div></li><li><div class="nav-row"><a href="../../anchoring/ADR-020-opentimestamps-time-anchor.html">Opentimestamps time anchor</a></div></li><li><div class="nav-row"><a href="../../anchoring/ADR-030-eidas-rfc-3161-time-anchor.html">eIDAS RFC 3161 time anchor</a></div></li></ul></li><li data-nav-id="decisions/cryptography"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Cryptography"></button><a href="../../cryptography/index.html">Cryptography</a></div><ul hidden><li><div class="nav-row"><a href="../../cryptography/ADR-100-sha256-file-fingerprint.html">SHA-256 file fingerprint</a></div></li><li><div class="nav-row"><a href="../../cryptography/ADR-110-ed25519-institutional-signatures.html">Ed25519 institutional signatures</a></div></li><li><div class="nav-row"><a href="../../cryptography/ADR-120-hardware-key-webauthn-signing.html">WebAuthn signing</a></div></li><li><div class="nav-row"><a href="../../cryptography/ADR-130-did-web-institutional-identity.html">did:webvh institutional identity</a></div></li></ul></li><li data-nav-id="decisions/proof-record"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Proof record"></button><a href="../index.html">Proof record</a></div><ul hidden><li><div class="nav-row"><a href="../GPR-v1-.html">GAMI Proof Record (GPR) v1</a></div></li><li data-nav-id="decisions/proof-record/OAPR-v1"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle OAPR v1"></button><a href="index.html" aria-current="page">OAPR v1</a></div><ul hidden><li><div class="nav-row"><a href="schema.html">OAPR v1 JSON Schema</a></div></li><li><div class="nav-row"><a href="context.html">OAPR v1 JSON-LD context</a></div></li><li><div class="nav-row"><a href="examples.html">OAPR v1 example documents</a></div></li></ul></li></ul></li><li data-nav-id="decisions/tech-stack"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Tech stack"></button><a href="../../tech-stack/index.html">Tech stack</a></div><ul hidden><li><div class="nav-row"><a href="../../tech-stack/ADR-300-nextjs-single-web-application.html">One Next.js application for portal and verifier</a></div></li><li><div class="nav-row"><a href="../../tech-stack/ADR-310-app-native-passwordless-authentication.html">App-native passwordless authentication</a></div></li><li><div class="nav-row"><a href="../../tech-stack/ADR-315-postgresql-drizzle-system-of-record.html">PostgreSQL with Drizzle as the system of record</a></div></li><li><div class="nav-row"><a href="../../tech-stack/ADR-320-worker-process-pg-boss-queue.html">Separate worker process with a pg-boss queue</a></div></li><li><div class="nav-row"><a href="../../tech-stack/ADR-325-object-storage-presigned-bulk-upload.html">Presigned uploads to object storage for bulk imports</a></div></li><li><div class="nav-row"><a href="../../tech-stack/ADR-335-smtp-outbound-email.html">Outbound email over SMTP</a></div></li><li><div class="nav-row"><a href="../../tech-stack/ADR-340-hetzner-european-hosting.html">Hetzner hosting in Germany</a></div></li><li><div class="nav-row"><a href="../../tech-stack/ADR-350-cloudflare-galileo-edge.html">Cloudflare edge under Project Galileo</a></div></li><li><div class="nav-row"><a href="../../tech-stack/ADR-365-go-offline-hashing-engine.html">Go engine for the offline hashing tool</a></div></li><li><div class="nav-row"><a href="../../tech-stack/ADR-380-independent-typescript-cli-verifier.html">Independent TypeScript command-line verifier</a></div></li><li><div class="nav-row"><a href="../../tech-stack/ADR-395-public-website-and-docs-static-sites.html">Public website and documentation as static sites</a></div></li><li><div class="nav-row"><a href="../../tech-stack/ADR-399-json-schema-linked-data.html">JSON Schema and JSON-LD for the Open Archival Proof Record</a></div></li></ul></li></ul></li><li><div class="nav-row"><a href="../../../architecture/index.html">Architectural design</a></div></li><li data-nav-id="requirements"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Software requirements"></button><a href="../../../requirements/index.html">Software requirements</a></div><ul hidden><li><div class="nav-row"><a href="../../../requirements/functional/index.html">Functional requirements</a></div></li><li><div class="nav-row"><a href="../../../requirements/user/index.html">User requirements</a></div></li><li><div class="nav-row"><a href="../../../requirements/data/index.html">Data requirements</a></div></li><li><div class="nav-row"><a href="../../../requirements/security/index.html">Security requirements</a></div></li><li><div class="nav-row"><a href="../../../requirements/performance/index.html">Performance requirements</a></div></li><li><div class="nav-row"><a href="../../../requirements/scalability/index.html">Scalability requirements</a></div></li></ul></li><li data-nav-id="software"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Software components"></button><a href="../../../software/index.html">Software components</a></div><ul hidden><li><div class="nav-row"><a href="../../../software/gami-hash/index.html">gami-hash</a></div></li><li><div class="nav-row"><a href="../../../software/gami-app/index.html">gami-app</a></div></li><li><div class="nav-row"><a href="../../../software/gami-verify/index.html">gami-verify</a></div></li></ul></li><li data-nav-id="references"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle References"></button><button type="button" class="nav-label" data-nav-toggle>References</button></div><ul hidden><li><div class="nav-row"><a href="../../../references/theory/index.html">Theory and research</a></div></li><li><div class="nav-row"><a href="../../../references/standards/index.html">Standards</a></div></li><li><div class="nav-row"><a href="../../../references/citations/index.html">Citations</a></div></li></ul></li></ul>
+</nav>
+<script>try{JSON.parse(sessionStorage.getItem('nav-open')||'[]').forEach(function(id){var li=document.querySelector('#sidebar li[data-nav-id="'+id+'"]');if(li){li.querySelector('.nav-toggle').setAttribute('aria-expanded','true');li.querySelector('ul').hidden=false}})}catch(e){}</script>
+<main class="content">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../../index.html">Introduction</a></li><li><a href="../../index.html">Architectural decisions</a></li><li><a href="../index.html">Proof record</a></li><li aria-current="page">OAPR v1</li></ol></nav>
+<article>
+<h1 id="oapr-v1" tabindex="-1">OAPR v1</h1>
+<p>The Open Archival Proof Record (OAPR) v1 is the successor to <a href="../GPR-v1-.html">GPR v1</a>. Like GPR v1, it is one JSON record about one file, made and signed by the institution that holds the file. It adds what GPR v1 could not hold: several independent time anchors, a named custodian, PREMIS fixity, identifiers and custody history, private metadata, and a way to withdraw a record.</p>
+<p>OAPR v1 is a working draft. It is the Open Proof Record 2.0.2 draft of 26 November 2026, under the name the record will be published with. The service still writes GPR v1. The choice of JSON Schema for the record’s shape and a JSON-LD context for its meaning is recorded in <a href="../../tech-stack/ADR-399-json-schema-linked-data.html">ADR-399</a>.</p>
+<p>This section has three further pages:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Document</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="schema.html">JSON Schema</a></td>
+<td><a href="OAPR-v1-schema.json">OAPR-v1-schema.json</a>: the shape of a record, an anchor set and a withdrawal notice</td>
+</tr>
+<tr>
+<td><a href="context.html">JSON-LD context</a></td>
+<td><a href="OAPR-v1-context.jsonld">OAPR-v1-context.jsonld</a>: what each key means, and the vocabulary review behind it</td>
+</tr>
+<tr>
+<td><a href="examples.html">Example documents</a></td>
+<td><a href="OAPR-v1-example.json">OAPR-v1-example.json</a> and <a href="OAPR-v1-withdrawal-example.json">OAPR-v1-withdrawal-example.json</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Names still to change.</strong> The draft files carry the draft’s names: the type string <code>gami-proof</code>, <code>schema: v2</code>, the context address <code>https://authenticmemory.org/schema/v2</code> and the namespace <code>opr:</code>. These follow from the record’s final name and will change with it. The pages here describe the files as they are.</p>
+<h2 id="why-a-new-version" tabindex="-1">Why a new version</h2>
+<p>GPR v1 holds exactly one timestamp:</p>
+<pre><code>&quot;proof&quot;: {
+  &quot;created&quot;: &quot;...&quot;, &quot;key_id&quot;: &quot;did:...&quot;, &quot;signature&quot;: &quot;ed25519:...&quot;,
+  &quot;batch_id&quot;: &quot;...&quot;, &quot;merkle_root&quot;: &quot;...&quot;, &quot;merkle_path&quot;: [ ... ],
+  &quot;timestamp&quot;: {
+    &quot;type&quot;: &quot;OpenTimestamps&quot;,
+    &quot;document_hash&quot;: &quot;sha256:...&quot;,
+    &quot;submitted_at&quot;: &quot;...&quot;, &quot;upgraded&quot;: true,
+    &quot;calendar&quot;: &quot;https://...&quot;, &quot;ots_data&quot;: &quot;...&quot;,
+    &quot;merkle_root&quot;: &quot;...&quot;, &quot;merkle_path&quot;: [ ... ]
+  }
+}
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Limit of GPR v1</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One timestamp object with one fixed type</td>
+<td>A second anchor cannot be added</td>
+</tr>
+<tr>
+<td>Shared and anchor-specific fields are mixed</td>
+<td><code>document_hash</code>, <code>merkle_root</code> and <code>merkle_path</code> say what was stamped; <code>calendar</code> and <code>ots_data</code> say how. A second anchor would repeat the first group.</td>
+</tr>
+<tr>
+<td><code>upgraded</code> and <code>calendar</code> are OpenTimestamps ideas</td>
+<td>They mean nothing for a signed token</td>
+</tr>
+<tr>
+<td>Nothing says what the evidence relies on</td>
+<td>A verifier cannot tell whether two anchors are independent</td>
+</tr>
+<tr>
+<td>No place for certificates, revocation data or renewals</td>
+<td>A signed token cannot be kept verifiable</td>
+</tr>
+<tr>
+<td>The attested time is not recorded</td>
+<td>A reader must parse the proof to learn when</td>
+</tr>
+<tr>
+<td>The published v1 context does not define the keys the code writes</td>
+<td>A v1 record read as linked data loses almost all of its content</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="design-rules" tabindex="-1">Design rules</h2>
+<ol>
+<li><strong>One commitment, many anchors.</strong> Say once what was stamped. Every anchor stamps that value unless it says otherwise.</li>
+<li><strong>A list typed by anchor.</strong> Each entry has a type that selects its remaining properties.</li>
+<li><strong>Unknown types are tolerated.</strong> A verifier skips and reports an entry whose type it does not know.</li>
+<li><strong>Each entry is self-contained evidence.</strong> It holds everything needed to check it offline.</li>
+<li><strong>Each entry declares its trust basis and what it relies on.</strong> Independence becomes something a schema can require and a verifier can show.</li>
+<li><strong>Anchors stay outside the institution’s signature.</strong> A pending proof can be completed and renewals added without touching what the institution signed.</li>
+<li><strong>Entries are append-only.</strong> An entry may gain evidence. Its attested time and token are never altered.</li>
+<li><strong>The record states facts; the verifier applies policy.</strong> A record may say a token claims to be qualified. Only the verifier decides.</li>
+<li><strong>Every digest and signature names its algorithm.</strong></li>
+</ol>
+<p><img src="../assets/opr-v2.0.2/fig-02-three-anchors.svg" alt="One stamped value and three anchors. The Bitcoin anchor and the two authorities rely on different things."></p>
+<p><em>Figure 1.</em> One stamped value and three anchors. The Bitcoin anchor and the two authorities rely on different things.</p>
+<h2 id="shape" tabindex="-1">Shape</h2>
+<p>In GPR v1 the timestamp sits inside <code>proof</code>. In OAPR v1 <code>proof</code> holds the institution’s signature and nothing else, and the commitment and anchors sit beside it in <code>anchoring</code>.</p>
+<pre><code>{
+  &quot;custodian&quot;: &quot;did:...&quot;,
+  &quot;subject&quot;:   { &quot;...&quot;: &quot;the file, its custody history, its metadata blocks&quot; },
+  &quot;proof&quot;:     { &quot;type&quot;: &quot;AttestationProof&quot;, &quot;...&quot;: &quot;the signature only&quot; },
+  &quot;anchoring&quot;: {
+    &quot;commitment&quot;: { &quot;document_hash&quot;: &quot;sha256:...&quot;, &quot;merkle_root&quot;: &quot;...&quot;, &quot;merkle_path&quot;: [ ... ] },
+    &quot;timestamps&quot;: [
+      { &quot;type&quot;: &quot;OpenTimestamps&quot;, ... },
+      { &quot;type&quot;: &quot;RFC3161&quot;, ... },
+      { &quot;type&quot;: &quot;RFC3161&quot;, ... }
+    ]
+  }
+}
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>GPR v1</th>
+<th>OAPR v1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>proof.timestamp.document_hash</code>, <code>.merkle_root</code>, <code>.merkle_path</code></td>
+<td><code>anchoring.commitment</code></td>
+</tr>
+<tr>
+<td><code>proof.timestamp.type</code>, <code>.submitted_at</code>, <code>.ots_data</code></td>
+<td><code>anchoring.timestamps[0]</code></td>
+</tr>
+<tr>
+<td><code>proof.timestamp.upgraded: true</code></td>
+<td><code>status: complete</code> on that entry</td>
+</tr>
+<tr>
+<td><code>proof.timestamp.calendar</code></td>
+<td><code>calendars[0]</code> on that entry</td>
+</tr>
+</tbody>
+</table></div>
+<p>Existing records cannot be rewritten into the new shape: <code>@context</code> and <code>schema</code> are inside the signed form, and the v1 document hash covers every member except <code>proof.timestamp</code>. An OAPR reader maps a GPR v1 record to this model in memory. A batch issued under GPR v1 receives its second anchor in a separate anchor-set file that names the batch’s stamped root.</p>
+<h2 id="canonical-forms" tabindex="-1">Canonical forms</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Form</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Signed form</td>
+<td>The record without the top-level <code>anchoring</code> member and without <code>proof.signature</code>, <code>authenticator_data</code>, <code>client_data_json</code>, <code>batch_id</code>, <code>merkle_root</code> and <code>merkle_path</code>, serialised with RFC 8785</td>
+</tr>
+<tr>
+<td>Timestamp form</td>
+<td>The whole record without the top-level <code>anchoring</code> member, serialised with RFC 8785</td>
+</tr>
+<tr>
+<td>Document hash</td>
+<td>SHA-256 of the timestamp form, stored as <code>anchoring.commitment.document_hash</code></td>
+</tr>
+<tr>
+<td>Anchored value</td>
+<td><code>anchoring.commitment.merkle_root</code> when present, otherwise the document hash</td>
+</tr>
+</tbody>
+</table></div>
+<p>The bundle, in the PROV-O sense, is the timestamp form: everything the institution signed, with its signature. Anchors are evidence about that bundle. Completing or renewing an anchor therefore does not create a new bundle.</p>
+<h2 id="anchor-entries" tabindex="-1">Anchor entries</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Short key</th>
+<th>Property</th>
+<th>Required</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type</code></td>
+<td><code>@type</code></td>
+<td>Yes</td>
+<td><code>opr:OpenTimestampsProof</code>, <code>opr:Rfc3161TimeStampToken</code>, or a later type</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td><code>@id</code></td>
+<td>No</td>
+<td>Identifier of the entry</td>
+</tr>
+<tr>
+<td><code>trust_basis</code></td>
+<td><code>opr:trustBasis</code></td>
+<td>Yes</td>
+<td><code>public-blockchain</code>, <code>qualified-trust-service</code>, <code>trusted-third-party</code>, <code>transparency-log</code> or <code>linked-hash-chain</code></td>
+</tr>
+<tr>
+<td><code>relies_on</code></td>
+<td><code>opr:reliesOn</code></td>
+<td>Yes</td>
+<td>What must hold for the evidence to stand, for example <code>bitcoin</code>, <code>x509-pki</code> or <code>eu-trusted-list</code></td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td><code>opr:anchorStatus</code></td>
+<td>Yes</td>
+<td><code>pending</code> or <code>complete</code></td>
+</tr>
+<tr>
+<td><code>submitted_at</code></td>
+<td><code>dcterms:dateSubmitted</code></td>
+<td>Yes</td>
+<td>When the anchor was requested</td>
+</tr>
+<tr>
+<td><code>attested_time</code></td>
+<td><code>opr:attestedTime</code></td>
+<td>When complete</td>
+<td>The time the anchor itself asserts</td>
+</tr>
+<tr>
+<td><code>accuracy</code></td>
+<td><code>opr:accuracy</code></td>
+<td>No</td>
+<td>Stated precision, as an ISO 8601 duration. For a Bitcoin anchor it is two hours, the tolerance the network allows on a block’s time.</td>
+</tr>
+<tr>
+<td><code>commitment</code></td>
+<td><code>opr:commitment</code></td>
+<td>No</td>
+<td>Only when this entry stamps a value other than the record’s anchored value</td>
+</tr>
+<tr>
+<td><code>renewals</code></td>
+<td><code>opr:renewedBy</code></td>
+<td>No</td>
+<td>Later time-stamps over this entry</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Further properties</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenTimestamps</td>
+<td>Calendars, the <code>.ots</code> proof, the block height</td>
+</tr>
+<tr>
+<td>RFC 3161</td>
+<td>The message imprint, the DER time-stamp token, the authority (identifier, name, URL, policy OID, whether it claims to be qualified, a trusted-list snapshot, and its operator as an organisation with a name and country), and validation data (certificates, revocation evidence)</td>
+</tr>
+<tr>
+<td>Certificate Transparency</td>
+<td>Reserved; terms not yet defined</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The dual-anchor profile.</strong> A record is complete when it has at least one complete anchor that relies on Bitcoin and at least one complete anchor that does not. The profile is a rule over the record, held in the schema as a separate definition, so a record with one anchor is still a valid OAPR record.</p>
+<h2 id="withdrawal" tabindex="-1">Withdrawal</h2>
+<p>A signed record cannot be changed or deleted, and copies are held by others. GPR v1 can replace a record, through <code>parent</code>, but only when a successor exists. OAPR v1 adds a withdrawal notice: a small document, signed and anchored like a record, that says a record should no longer be relied on.</p>
+<p><img src="../assets/opr-v2.0.2/fig-08-replace-and-withdraw.svg" alt="Replace or withdraw"></p>
+<p><em>Figure 2.</em> A replacement points back at the record it replaces. A withdrawal notice needs no successor.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>withdraws</code></td>
+<td>The identifier of exactly one record of the same custodian</td>
+</tr>
+<tr>
+<td><code>withdrawal_reason</code></td>
+<td>One of <code>wrong-file</code>, <code>wrong-metadata</code>, <code>published-in-error</code>, <code>key-compromise</code>, <code>no-longer-held</code>, <code>other</code></td>
+</tr>
+<tr>
+<td><code>note</code></td>
+<td>Optional free text. It is public.</td>
+</tr>
+<tr>
+<td>Time of withdrawal</td>
+<td>The earliest attested time among the notice’s anchors</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Limit</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A reader holding only the old record cannot know it was withdrawn</td>
+<td>Withdrawals must be discoverable: in the record index, and in the institution’s own published list</td>
+</tr>
+<tr>
+<td>The old record’s proofs stay valid</td>
+<td>A withdrawal is a statement about reliance. It does not undo the fact that the record was signed and dated.</td>
+</tr>
+<tr>
+<td>A compromised key could sign a false withdrawal</td>
+<td>The rule for who may withdraw, and with which key, must tie to the institution’s key history</td>
+</tr>
+<tr>
+<td>The institution may no longer exist</td>
+<td>Someone else, such as a successor or Authentic Memory, would need a defined right to mark records</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-the-record-proves" tabindex="-1">What the record proves</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Proof</th>
+<th>What it establishes</th>
+<th>Checked by</th>
+<th>Rests on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Integrity</strong></td>
+<td>The record is about a file with exactly these bytes</td>
+<td>Hashing the file and comparing</td>
+<td>SHA-256</td>
+</tr>
+<tr>
+<td><strong>Attestation</strong></td>
+<td>The holder of the named key signed this record: the file hash, the custody data and the metadata blocks</td>
+<td>The signature</td>
+<td>Ed25519; and, separately, that the key belongs to the institution, which rests on control of its domain</td>
+</tr>
+<tr>
+<td><strong>Inclusion</strong></td>
+<td>This record is one of the signed batch, and one of the stamped batch</td>
+<td>The two Merkle paths</td>
+<td>SHA-256</td>
+</tr>
+<tr>
+<td><strong>Existence in time</strong></td>
+<td>The signed record existed no later than a stated time</td>
+<td>Each anchor</td>
+<td>Bitcoin proof of work; or a time-stamping authority’s key, clock and supervision</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Not proven</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The custody history and the descriptive metadata are accurate</td>
+<td>Declared by the custodian and signed; not checked by anyone</td>
+</tr>
+<tr>
+<td>The file was unaltered before it was first hashed</td>
+<td>Imported fixity history is a declaration</td>
+</tr>
+<tr>
+<td>The content of the file is true, or was made by a named person</td>
+<td>Not claimed</td>
+</tr>
+<tr>
+<td>The institution is trustworthy</td>
+<td>Not claimed</td>
+</tr>
+</tbody>
+</table></div>
+<p><img src="../assets/opr-v2.0.2/fig-05-what-is-proven.svg" alt="Three things are proven by cryptography and anchors. What happened before is declared by the custodian."></p>
+<p><em>Figure 3.</em> Three things are proven by cryptography and anchors. What happened before is declared by the custodian.</p>
+<p>A proof record, in this sense, is a custodian’s signed statement about one file, carrying independently verifiable proofs of three things: which exact bytes the statement is about, which key signed it, and a time by which it existed. A verifier names each proof by its kind and never shows a bare “proven” or “authentic”.</p>
+<h2 id="open-questions" tabindex="-1">Open questions</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Why it is open</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The record’s type string and namespace</td>
+<td>They still read <code>gami-proof</code> and <code>opr:</code>, and follow from the published name</td>
+</tr>
+<tr>
+<td>The <code>warning</code> outcome value</td>
+<td>It is in the context from an earlier draft. The PREMIS Dictionary names success, partial success and failure. The Library of Congress list needs checking.</td>
+</tr>
+<tr>
+<td>Key wrapping for encrypted blocks</td>
+<td>The example wraps keys with X25519, which is not safe for decades. A symmetric or post-quantum alternative must be chosen before the option is switched on.</td>
+</tr>
+<tr>
+<td>Who may withdraw, and how withdrawals are found</td>
+<td>A notice must be tied to the institution’s key history, and must be discoverable by a reader who holds only the old record</td>
+</tr>
+<tr>
+<td>Generated agent identifiers</td>
+<td>Formed from name and version. A shared registry of systems would be better, if one is adopted.</td>
+</tr>
+<tr>
+<td>How <code>opr:</code> relates to the <code>car:</code> vocabulary</td>
+<td>The Custodial Attestation Record sample defines similar terms. Merge or map before publication.</td>
+</tr>
+<tr>
+<td>PREMIS conformance level</td>
+<td>Needs an assessment against the PREMIS Conformance Statement</td>
+</tr>
+<tr>
+<td>A registered signature suite</td>
+<td>A cryptosuite for the WebAuthn signature, or a standard signature beside it, so that generic Data Integrity verifiers can check it</td>
+</tr>
+</tbody>
+</table></div>
+
+</article>
+<nav class="pager" aria-label="Previous and next page"><a class="prev" href="../GPR-v1-.html"><span>Previous</span>GAMI Proof Record (GPR) v1</a><a class="next" href="schema.html"><span>Next</span>OAPR v1 JSON Schema</a></nav>
+</main>
+<script defer src="../../../assets/lunr.min.js"></script>
+<script defer src="../../../assets/search-index.js"></script>
+<script defer src="../../../assets/app.js"></script>
+</body>
+</html>
