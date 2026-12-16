@@ -1,6 +1,6 @@
 ---
-version: 1.0
-modified: 2026-12-01
+version: 1.1
+modified: 2026-12-15
 ---
 # eIDAS RFC 3161 time anchor
 Architectural Decision Record (ADR) **030**
@@ -51,6 +51,25 @@ Accepted
 ## Decision
 
 **Anchor every batch a second time with an RFC 3161 time-stamp token from one eIDAS-qualified time-stamping authority, with a second standby authority identified.**
+
+### Authority tested: Izenpe
+
+Izenpe, a Spanish trust service provider, is the proposed standby authority. Disig is the proposed primary. Neither choice is final.
+
+One token was requested from `http://tsa.izenpe.com` on 16 December 2026 (UTC):
+
+| Question | Result |
+|---|---|
+| Does the service answer a standard RFC 3161 request? | Yes, without an account |
+| Does the token verify? | Yes, with `openssl ts -verify` |
+| What accuracy does it state? | One second |
+| Is the authority qualified? | Yes. The Spanish trusted list, number 191, has the signing certificate under a qualified timestamping service with the status *granted* |
+| Does it fit the record format? | Yes. OAPR v1.0 holds it without a change to the schema or context. See the [sample records](../200-proof-record/OAPR-v1.0/03-example.md#anchor-set-from-izenpe) |
+
+Still open before Izenpe is used for real batches:
+
+- Izenpe's terms, price and permission for production use. An endpoint that answers without an account does not grant a right to use it.
+- A check of the XML signature on the trusted list, which the test did not make.
 
 ## Rationale
 
