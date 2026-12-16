@@ -41,7 +41,7 @@ For more user-friendly review, use the version below.
 
 Hover over a line to see where the property comes from and how it is used. 
 
-Scroll inside the frame, or [open this annotated record in a full window.](./assets/oapr-v1-sample1-minimal.svg).
+Scroll inside the frame, or [open this annotated record in a full window](./assets/oapr-v1-sample1-minimal.svg).
 
 <div class="record-view" role="region" aria-label="The minimal record, annotated" tabindex="0">
 <object type="image/svg+xml" data="./assets/oapr-v1-sample1-minimal.svg" aria-label="The minimal record, annotated"><a href="./assets/oapr-v1-sample1-minimal.svg">The minimal record, annotated</a></object>
@@ -67,7 +67,7 @@ For more user-friendly review, use the version below.
 
 Hover over a line to see where the property comes from and how it is used. 
 
-Scroll inside the frame, or [open this annotated record in a full window.](./assets/oapr-v1-sample1-full.svg).
+Scroll inside the frame, or [open this annotated record in a full window](./assets/oapr-v1-sample1-full.svg).
 
 
 <div class="record-view" role="region" aria-label="The full record, annotated" tabindex="0">
