@@ -83,7 +83,7 @@
 </table></div>
 <p><strong>What is real and what is not.</strong> The institutions, files and people are invented. The Bitcoin proofs are synthetic, and each says so inside its own data, so they will not match a real Bitcoin block. The RFC 3161 tokens name two qualified authorities, Sectigo and DigiCert, and their signatures verify against the certificates they carry.</p>
 <p><strong>What was checked.</strong> In samples 1, 2 and 6, the document digest, the Merkle paths where there are any, and the institution’s signature all recompute. Every timestamp covers the right value. Both disclosures match the commitments in sample 2.</p>
-<p><strong>Disclosures are not yet in the schema.</strong> Samples 1, 2, 5 and 6 are valid against the <a href="schema.html">OAPR v1 JSON Schema</a>. Samples 3 and 4 are not, because the schema defines no <code>oapr:Disclosure</code> document. The <a href="context.html">JSON-LD context</a> does not type its members either.</p>
+<p>All six samples are valid against the <a href="schema.html">OAPR v1 JSON Schema</a>.</p>
 <h2 id="sample-1%3A-archival-image" tabindex="-1">Sample 1: archival image</h2>
 <p>One scanned registration card, from a batch of records signed with one touch and timestamped together.</p>
 <p>Download: <a href="OAPR-v1-sample1.json">OAPR-v1-sample1.json</a></p>
@@ -1565,7 +1565,7 @@
 <li>Follow <code>oapr:merklePath</code>. At each step, hash the byte <code>0x01</code>, the left value and the right value with SHA-256.</li>
 <li>The result must equal the commitment in this document and in the interviewee block of sample 2.</li>
 </ol>
-<p>The <code>0x01</code> byte is used only in these trees. The signing and timestamping trees of a record do not have it. This rule comes from an earlier draft of the format, and the approved schema does not state it yet.</p>
+<p>The <code>0x01</code> byte is used only in these trees. The signing and timestamping trees of a record do not have it. The <a href="schema.html">schema</a> states this rule.</p>
 <pre><code class="language-json">{
   &quot;@context&quot;: &quot;https://authenticmemory.org/ns/oapr/v1/oapr.jsonld&quot;,
   &quot;@id&quot;: &quot;urn:uuid:0d201d7d-1594-42f8-a48c-c9648edb45f6&quot;,
@@ -1771,7 +1771,7 @@
 </code></pre>
 
 </article>
-<footer class="page-meta"><span>Version 1.1</span><span><a href="https://github.com/authenticmemory/docs-authenticmemory/commits/main/content/01-decisions/200-proof-record/OAPR-v1.0/03-example.md" title="Change history of this page on GitHub">Last modified <time datetime="2026-12-15">2026-12-15</time></a></span></footer>
+<footer class="page-meta"><span>Version 1.2</span><span><a href="https://github.com/authenticmemory/docs-authenticmemory/commits/main/content/01-decisions/200-proof-record/OAPR-v1.0/03-example.md" title="Change history of this page on GitHub">Last modified <time datetime="2026-12-15">2026-12-15</time></a></span></footer>
 <nav class="pager" aria-label="Previous and next page"><a class="prev" href="context.html"><span>Previous</span>OAPR v1 JSON-LD context</a><a class="next" href="../../tech-stack/index.html"><span>Next</span>Tech stack</a></nav>
 </main>
 <script defer src="../../../assets/lunr.min.js"></script>

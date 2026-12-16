@@ -87,6 +87,11 @@
 <td>Timestamps over one value, such as the Merkle root of a batch</td>
 <td><code>@context</code>, <code>@id</code>, <code>@type</code>, <code>oapr:anchoredValue</code>, <code>oapr:timestamp</code></td>
 </tr>
+<tr>
+<td><code>oapr:Disclosure</code></td>
+<td>Withheld content of one record, revealed to a chosen reader</td>
+<td><code>@context</code>, <code>@id</code>, <code>@type</code>, <code>oapr:discloses</code>, <code>oapr:contentCommitment</code>, and the members for its method</td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="members-of-a-proof-record" tabindex="-1">Members of a proof record</h2>
@@ -146,6 +151,30 @@
 </tr>
 </tbody>
 </table></div>
+<h2 id="members-of-a-disclosure" tabindex="-1">Members of a disclosure</h2>
+<p>A disclosure names the record in <code>oapr:discloses</code> and repeats the commitment of the withheld block in <code>oapr:contentCommitment</code>. The commitment method decides what else it holds:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What is revealed</th>
+<th>Members</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hmac-sha256</code></td>
+<td>The whole block</td>
+<td><code>oapr:salt</code> and <code>oapr:content</code></td>
+</tr>
+<tr>
+<td><code>merkle-hmac-sha256</code></td>
+<td>One or more values from the block</td>
+<td><code>oapr:disclosedMember</code>: for each value, <code>oapr:memberName</code>, <code>oapr:content</code>, <code>oapr:salt</code> and <code>oapr:merklePath</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>It carries no signature. Its authority comes from the commitment in the signed record. <a href="example.html">Samples 3 and 4</a> show both methods.</p>
 <h2 id="rules-the-schema-enforces" tabindex="-1">Rules the schema enforces</h2>
 <ul>
 <li><strong>Closed objects.</strong> An unknown or misspelt member is an error. Only the institution’s own metadata (<code>oapr:content</code> and <code>oapr:declaredMetadata</code>) is free-form.</li>
@@ -156,6 +185,7 @@
 <li><strong>Dated events.</strong> Each event has an identifier, a Library of Congress event type, an outcome, and a date or a date and time.</li>
 <li><strong>One treatment per description block.</strong> A block is public (<code>oapr:content</code>), encrypted (<code>oapr:contentCommitment</code> with <code>oapr:contentEncrypted</code>) or withheld (<code>oapr:contentCommitment</code> only).</li>
 <li><strong>Two timestamp types.</strong> <code>oapr:OpenTimestampsProof</code> and <code>oapr:Rfc3161TimeStampToken</code>. A complete RFC 3161 entry must hold its token and the time it attests.</li>
+<li><strong>One method per disclosure.</strong> A disclosure holds the members for its own method and no others. Each salt is exactly 32 bytes, and content committed as <code>bytes</code> must be text.</li>
 </ul>
 <h2 id="what-a-verifier-must-check-as-well" tabindex="-1">What a verifier must check as well</h2>
 <p>JSON Schema cannot compare values. A verifier also checks that:</p>
@@ -166,6 +196,13 @@
 <li>every <code>@id</code> is used for one thing only;</li>
 <li>the <code>aad</code> of encrypted content decodes to the record’s <code>@id</code>.</li>
 </ol>
+<p>For a disclosure, a verifier checks that:</p>
+<ol>
+<li>the record named in <code>oapr:discloses</code> itself verifies;</li>
+<li>the commitment equals that of a description block in the record;</li>
+<li>the revealed content recomputes to the commitment.</li>
+</ol>
+<p>For the third check, a whole block is the HMAC-SHA-256 of its content, with the salt as the key. A single value is the HMAC-SHA-256 of <code>[name, value]</code> in canonical JSON (RFC 8785), followed up the Merkle path with SHA-256(<code>0x01</code> || left || right). The <code>0x01</code> byte is used in these trees only, not in the signing and timestamping trees.</p>
 <p>The schema does not require both a Bitcoin and an RFC 3161 timestamp. A record with one timestamp, or none yet, is still valid, so whether a record is fully anchored is also for the verifier to report.</p>
 <h2 id="the-schema" tabindex="-1">The schema</h2>
 <pre><code class="language-json">{
@@ -188,7 +225,20 @@
     &quot;$ref&quot;: &quot;#/$defs/anchorSet&quot;
   },
   &quot;else&quot;: {
-    &quot;$ref&quot;: &quot;#/$defs/proofRecord&quot;
+    &quot;if&quot;: {
+      &quot;properties&quot;: {
+        &quot;@type&quot;: {
+          &quot;const&quot;: &quot;oapr:Disclosure&quot;
+        }
+      },
+      &quot;required&quot;: [&quot;@type&quot;]
+    },
+    &quot;then&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/disclosure&quot;
+    },
+    &quot;else&quot;: {
+      &quot;$ref&quot;: &quot;#/$defs/proofRecord&quot;
+    }
   },
   &quot;$defs&quot;: {
     &quot;context&quot;: {
@@ -262,6 +312,130 @@
         }
       },
       &quot;additionalProperties&quot;: false
+    },
+    &quot;disclosure&quot;: {
+      &quot;$comment&quot;: &quot;Reveals withheld content of one record to a chosen reader. It carries no signature: its authority is the commitment in the signed record. A verifier must also check that: (1) `oapr:discloses` is the @id of a record that itself verifies; (2) `oapr:contentCommitment` equals the commitment of a description block in that record; (3) the disclosed content recomputes to `rdf:value`. For `hmac-sha256`: HMAC-SHA-256 with the decoded `oapr:salt` as key, over the RFC 8785 (JCS) form of `oapr:content` for `jcs`, or the UTF-8 bytes of the string for `bytes`. For `merkle-hmac-sha256`: see `disclosedMember`.&quot;,
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;required&quot;: [&quot;@context&quot;, &quot;@id&quot;, &quot;@type&quot;, &quot;oapr:discloses&quot;, &quot;oapr:contentCommitment&quot;],
+      &quot;properties&quot;: {
+        &quot;@context&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/context&quot;
+        },
+        &quot;@id&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/uuidUrn&quot;
+        },
+        &quot;@type&quot;: {
+          &quot;const&quot;: &quot;oapr:Disclosure&quot;
+        },
+        &quot;oapr:discloses&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/uuidUrn&quot;
+        },
+        &quot;oapr:contentCommitment&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/contentCommitment&quot;
+        },
+        &quot;oapr:salt&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/salt&quot;
+        },
+        &quot;oapr:content&quot;: true,
+        &quot;oapr:disclosedMember&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;minItems&quot;: 1,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/disclosedMember&quot;
+          }
+        }
+      },
+      &quot;additionalProperties&quot;: false,
+      &quot;allOf&quot;: [
+        {
+          &quot;if&quot;: {
+            &quot;properties&quot;: {
+              &quot;oapr:contentCommitment&quot;: {
+                &quot;type&quot;: &quot;object&quot;,
+                &quot;properties&quot;: {
+                  &quot;oapr:commitmentMethod&quot;: {
+                    &quot;const&quot;: &quot;merkle-hmac-sha256&quot;
+                  }
+                },
+                &quot;required&quot;: [&quot;oapr:commitmentMethod&quot;]
+              }
+            },
+            &quot;required&quot;: [&quot;oapr:contentCommitment&quot;]
+          },
+          &quot;then&quot;: {
+            &quot;required&quot;: [&quot;oapr:disclosedMember&quot;],
+            &quot;properties&quot;: {
+              &quot;oapr:contentCommitment&quot;: {
+                &quot;properties&quot;: {
+                  &quot;oapr:canonicalization&quot;: {
+                    &quot;const&quot;: &quot;jcs&quot;
+                  }
+                }
+              },
+              &quot;oapr:disclosedMember&quot;: true,
+              &quot;oapr:salt&quot;: false,
+              &quot;oapr:content&quot;: false
+            }
+          },
+          &quot;else&quot;: {
+            &quot;required&quot;: [&quot;oapr:salt&quot;, &quot;oapr:content&quot;],
+            &quot;properties&quot;: {
+              &quot;oapr:salt&quot;: true,
+              &quot;oapr:content&quot;: true,
+              &quot;oapr:disclosedMember&quot;: false
+            }
+          }
+        },
+        {
+          &quot;if&quot;: {
+            &quot;properties&quot;: {
+              &quot;oapr:contentCommitment&quot;: {
+                &quot;type&quot;: &quot;object&quot;,
+                &quot;properties&quot;: {
+                  &quot;oapr:canonicalization&quot;: {
+                    &quot;const&quot;: &quot;bytes&quot;
+                  }
+                },
+                &quot;required&quot;: [&quot;oapr:canonicalization&quot;]
+              }
+            },
+            &quot;required&quot;: [&quot;oapr:contentCommitment&quot;]
+          },
+          &quot;then&quot;: {
+            &quot;properties&quot;: {
+              &quot;oapr:content&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              }
+            }
+          }
+        }
+      ]
+    },
+    &quot;disclosedMember&quot;: {
+      &quot;$comment&quot;: &quot;One top-level member of a block committed with `merkle-hmac-sha256`. Leaf = HMAC-SHA-256 with the decoded `oapr:salt` as key, over the RFC 8785 (JCS) form of the array [memberName, content]. Leaves are ordered by member name in JCS order. The leaf is folded along `oapr:merklePath` in order: parent = SHA-256(0x01 || left || right) over the raw 32-byte values, where `oapr:position` is the side the sibling is on. An unpaired node moves up unchanged and adds no step. The result is the commitment's `rdf:value`. The 0x01 byte is used in these trees only, not in the signing and timestamping trees of `merkleMembers`.&quot;,
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;required&quot;: [&quot;oapr:memberName&quot;, &quot;oapr:content&quot;, &quot;oapr:salt&quot;, &quot;oapr:merklePath&quot;],
+      &quot;properties&quot;: {
+        &quot;oapr:memberName&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;oapr:content&quot;: true,
+        &quot;oapr:salt&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/salt&quot;
+        },
+        &quot;oapr:merklePath&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/merkleStep&quot;
+          }
+        }
+      },
+      &quot;additionalProperties&quot;: false
+    },
+    &quot;salt&quot;: {
+      &quot;$comment&quot;: &quot;32 random bytes in base64. A salt appears only in a disclosure, never in a record.&quot;,
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;pattern&quot;: &quot;^[A-Za-z0-9+/]{42}[AEIMQUYcgkosw048]=$&quot;
     },
     &quot;uuidUrn&quot;: {
       &quot;type&quot;: &quot;string&quot;,
@@ -1164,7 +1338,7 @@
 </code></pre>
 
 </article>
-<footer class="page-meta"><span>Version 1.0</span><span><a href="https://github.com/authenticmemory/docs-authenticmemory/commits/main/content/01-decisions/200-proof-record/OAPR-v1.0/01-schema.md" title="Change history of this page on GitHub">Last modified <time datetime="2026-12-15">2026-12-15</time></a></span></footer>
+<footer class="page-meta"><span>Version 1.1</span><span><a href="https://github.com/authenticmemory/docs-authenticmemory/commits/main/content/01-decisions/200-proof-record/OAPR-v1.0/01-schema.md" title="Change history of this page on GitHub">Last modified <time datetime="2026-12-15">2026-12-15</time></a></span></footer>
 <nav class="pager" aria-label="Previous and next page"><a class="prev" href="../ADR-120-OAPR.html"><span>Previous</span>Open Archival Proof Record (OAPR) v1</a><a class="next" href="context.html"><span>Next</span>OAPR v1 JSON-LD context</a></nav>
 </main>
 <script defer src="../../../assets/lunr.min.js"></script>

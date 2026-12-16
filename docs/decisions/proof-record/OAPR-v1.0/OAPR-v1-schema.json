@@ -18,7 +18,20 @@
     "$ref": "#/$defs/anchorSet"
   },
   "else": {
-    "$ref": "#/$defs/proofRecord"
+    "if": {
+      "properties": {
+        "@type": {
+          "const": "oapr:Disclosure"
+        }
+      },
+      "required": ["@type"]
+    },
+    "then": {
+      "$ref": "#/$defs/disclosure"
+    },
+    "else": {
+      "$ref": "#/$defs/proofRecord"
+    }
   },
   "$defs": {
     "context": {
@@ -92,6 +105,130 @@
         }
       },
       "additionalProperties": false
+    },
+    "disclosure": {
+      "$comment": "Reveals withheld content of one record to a chosen reader. It carries no signature: its authority is the commitment in the signed record. A verifier must also check that: (1) `oapr:discloses` is the @id of a record that itself verifies; (2) `oapr:contentCommitment` equals the commitment of a description block in that record; (3) the disclosed content recomputes to `rdf:value`. For `hmac-sha256`: HMAC-SHA-256 with the decoded `oapr:salt` as key, over the RFC 8785 (JCS) form of `oapr:content` for `jcs`, or the UTF-8 bytes of the string for `bytes`. For `merkle-hmac-sha256`: see `disclosedMember`.",
+      "type": "object",
+      "required": ["@context", "@id", "@type", "oapr:discloses", "oapr:contentCommitment"],
+      "properties": {
+        "@context": {
+          "$ref": "#/$defs/context"
+        },
+        "@id": {
+          "$ref": "#/$defs/uuidUrn"
+        },
+        "@type": {
+          "const": "oapr:Disclosure"
+        },
+        "oapr:discloses": {
+          "$ref": "#/$defs/uuidUrn"
+        },
+        "oapr:contentCommitment": {
+          "$ref": "#/$defs/contentCommitment"
+        },
+        "oapr:salt": {
+          "$ref": "#/$defs/salt"
+        },
+        "oapr:content": true,
+        "oapr:disclosedMember": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/disclosedMember"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "oapr:contentCommitment": {
+                "type": "object",
+                "properties": {
+                  "oapr:commitmentMethod": {
+                    "const": "merkle-hmac-sha256"
+                  }
+                },
+                "required": ["oapr:commitmentMethod"]
+              }
+            },
+            "required": ["oapr:contentCommitment"]
+          },
+          "then": {
+            "required": ["oapr:disclosedMember"],
+            "properties": {
+              "oapr:contentCommitment": {
+                "properties": {
+                  "oapr:canonicalization": {
+                    "const": "jcs"
+                  }
+                }
+              },
+              "oapr:disclosedMember": true,
+              "oapr:salt": false,
+              "oapr:content": false
+            }
+          },
+          "else": {
+            "required": ["oapr:salt", "oapr:content"],
+            "properties": {
+              "oapr:salt": true,
+              "oapr:content": true,
+              "oapr:disclosedMember": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "oapr:contentCommitment": {
+                "type": "object",
+                "properties": {
+                  "oapr:canonicalization": {
+                    "const": "bytes"
+                  }
+                },
+                "required": ["oapr:canonicalization"]
+              }
+            },
+            "required": ["oapr:contentCommitment"]
+          },
+          "then": {
+            "properties": {
+              "oapr:content": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "disclosedMember": {
+      "$comment": "One top-level member of a block committed with `merkle-hmac-sha256`. Leaf = HMAC-SHA-256 with the decoded `oapr:salt` as key, over the RFC 8785 (JCS) form of the array [memberName, content]. Leaves are ordered by member name in JCS order. The leaf is folded along `oapr:merklePath` in order: parent = SHA-256(0x01 || left || right) over the raw 32-byte values, where `oapr:position` is the side the sibling is on. An unpaired node moves up unchanged and adds no step. The result is the commitment's `rdf:value`. The 0x01 byte is used in these trees only, not in the signing and timestamping trees of `merkleMembers`.",
+      "type": "object",
+      "required": ["oapr:memberName", "oapr:content", "oapr:salt", "oapr:merklePath"],
+      "properties": {
+        "oapr:memberName": {
+          "type": "string"
+        },
+        "oapr:content": true,
+        "oapr:salt": {
+          "$ref": "#/$defs/salt"
+        },
+        "oapr:merklePath": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/merkleStep"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "salt": {
+      "$comment": "32 random bytes in base64. A salt appears only in a disclosure, never in a record.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9+/]{42}[AEIMQUYcgkosw048]=$"
     },
     "uuidUrn": {
       "type": "string",

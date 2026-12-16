@@ -1,5 +1,5 @@
 ---
-version: 1.0
+version: 1.1
 modified: 2026-12-15
 ---
 # OAPR v1 JSON Schema
@@ -21,6 +21,7 @@ The `@type` of a document selects the rules that apply to it.
 |---------|----------|------------------|
 | `oapr:ProofRecord` | A proof record about one file | `@context`, `@id`, `@type`, `prov:wasAttributedTo`, `oapr:subject`, `sec:proof` |
 | `oapr:AnchorSet` | Timestamps over one value, such as the Merkle root of a batch | `@context`, `@id`, `@type`, `oapr:anchoredValue`, `oapr:timestamp` |
+| `oapr:Disclosure` | Withheld content of one record, revealed to a chosen reader | `@context`, `@id`, `@type`, `oapr:discloses`, `oapr:contentCommitment`, and the members for its method |
 
 ## Members of a proof record
 
@@ -36,6 +37,17 @@ The `@type` of a document selects the rules that apply to it.
 | `oapr:commitment` | The document digest and, for a batch, its Merkle path: what is timestamped | When there are timestamps |
 | `oapr:timestamp` | One or more timestamps | No |
 
+## Members of a disclosure
+
+A disclosure names the record in `oapr:discloses` and repeats the commitment of the withheld block in `oapr:contentCommitment`. The commitment method decides what else it holds:
+
+| Method | What is revealed | Members |
+|--------|------------------|---------|
+| `hmac-sha256` | The whole block | `oapr:salt` and `oapr:content` |
+| `merkle-hmac-sha256` | One or more values from the block | `oapr:disclosedMember`: for each value, `oapr:memberName`, `oapr:content`, `oapr:salt` and `oapr:merklePath` |
+
+It carries no signature. Its authority comes from the commitment in the signed record. [Samples 3 and 4](./03-example.md) show both methods.
+
 ## Rules the schema enforces
 
 - **Closed objects.** An unknown or misspelt member is an error. Only the institution's own metadata (`oapr:content` and `oapr:declaredMetadata`) is free-form.
@@ -46,6 +58,7 @@ The `@type` of a document selects the rules that apply to it.
 - **Dated events.** Each event has an identifier, a Library of Congress event type, an outcome, and a date or a date and time.
 - **One treatment per description block.** A block is public (`oapr:content`), encrypted (`oapr:contentCommitment` with `oapr:contentEncrypted`) or withheld (`oapr:contentCommitment` only).
 - **Two timestamp types.** `oapr:OpenTimestampsProof` and `oapr:Rfc3161TimeStampToken`. A complete RFC 3161 entry must hold its token and the time it attests.
+- **One method per disclosure.** A disclosure holds the members for its own method and no others. Each salt is exactly 32 bytes, and content committed as `bytes` must be text.
 
 ## What a verifier must check as well
 
@@ -56,6 +69,14 @@ JSON Schema cannot compare values. A verifier also checks that:
 3. every timestamp covers the anchored value;
 4. every `@id` is used for one thing only;
 5. the `aad` of encrypted content decodes to the record's `@id`.
+
+For a disclosure, a verifier checks that:
+
+1. the record named in `oapr:discloses` itself verifies;
+2. the commitment equals that of a description block in the record;
+3. the revealed content recomputes to the commitment.
+
+For the third check, a whole block is the HMAC-SHA-256 of its content, with the salt as the key. A single value is the HMAC-SHA-256 of `[name, value]` in canonical JSON (RFC 8785), followed up the Merkle path with SHA-256(`0x01` || left || right). The `0x01` byte is used in these trees only, not in the signing and timestamping trees.
 
 The schema does not require both a Bitcoin and an RFC 3161 timestamp. A record with one timestamp, or none yet, is still valid, so whether a record is fully anchored is also for the verifier to report.
 

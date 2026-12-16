@@ -1,5 +1,5 @@
 ---
-version: 1.1
+version: 1.2
 modified: 2026-12-15
 ---
 # OAPR v1 sample records
@@ -19,7 +19,7 @@ Six sample documents for the Open Archival Proof Record ([ADR-120](../ADR-120-OA
 
 **What was checked.** In samples 1, 2 and 6, the document digest, the Merkle paths where there are any, and the institution's signature all recompute. Every timestamp covers the right value. Both disclosures match the commitments in sample 2.
 
-**Disclosures are not yet in the schema.** Samples 1, 2, 5 and 6 are valid against the [OAPR v1 JSON Schema](./01-schema.md). Samples 3 and 4 are not, because the schema defines no `oapr:Disclosure` document. The [JSON-LD context](./02-context.md) does not type its members either.
+All six samples are valid against the [OAPR v1 JSON Schema](./01-schema.md).
 
 ## Sample 1: archival image
 
@@ -145,7 +145,7 @@ To check it:
 3. Follow `oapr:merklePath`. At each step, hash the byte `0x01`, the left value and the right value with SHA-256.
 4. The result must equal the commitment in this document and in the interviewee block of sample 2.
 
-The `0x01` byte is used only in these trees. The signing and timestamping trees of a record do not have it. This rule comes from an earlier draft of the format, and the approved schema does not state it yet.
+The `0x01` byte is used only in these trees. The signing and timestamping trees of a record do not have it. The [schema](./01-schema.md) states this rule.
 
 ```json file=OAPR-v1-sample4-disclosure-year-of-birth.json
 ```

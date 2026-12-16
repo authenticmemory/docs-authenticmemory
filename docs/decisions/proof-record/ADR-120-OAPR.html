@@ -123,6 +123,7 @@
 <li><strong>Three treatments for description.</strong> Each block is public, encrypted or withheld. Encrypted and withheld blocks carry a commitment, so the institution can later show what they said.</li>
 <li><strong>Corrections are new records.</strong> A signed record is never changed. Its replacement names it in <code>prov:wasRevisionOf</code>.</li>
 <li><strong>Anchor sets.</strong> A separate document type, <code>oapr:AnchorSet</code>, adds timestamps to a value outside a record, such as the root of an earlier batch.</li>
+<li><strong>Disclosures.</strong> A separate document type, <code>oapr:Disclosure</code>, reveals a withheld block, or single values from it, to a chosen reader. It gives the content and its salt, and the reader checks them against the commitment in the signed record.</li>
 </ul>
 <h3 id="what-is-signed-and-what-is-timestamped" tabindex="-1">What is signed and what is timestamped</h3>
 <p>Both forms are serialised with the JSON Canonicalization Scheme (RFC 8785) and hashed with SHA-256.</p>
