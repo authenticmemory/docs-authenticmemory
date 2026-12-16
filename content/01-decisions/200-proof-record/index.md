@@ -1,14 +1,17 @@
 ---
 version: 1.0
-modified: 2026-12-14
+modified: 2026-12-15
 ---
 # Proof record
 
-A proof record is one JSON document about one file. The institution that holds the file makes and signs it, and anchors it in time. Anyone who later holds the file and its record can check three things without Authentic Memory: which exact bytes the record is about, which key signed it, and a time by which it existed.
+Authentic Memory creates proof records that attest to a fact in the real world. In this case the existence of a digital file, byte by byte, at a particular point in time.
 
-| Version | Status | Page |
-|---------|--------|------|
-| GAMI Proof Record (GPR) v1 | Released. The record the service writes. | [GPR v1](./GPR-v1-.md) |
-| Open Archival Proof Record (OAPR) v1 | Working draft, with its JSON Schema, JSON-LD context and examples | [OAPR v1](./OAPR-v1/index.md) |
+The proof record is serialized as a JSON record ([ADR-399](../300-tech-stack/ADR-399-json-schema-linked-data.md)).
 
-The choice of JSON Schema and JSON-LD for the record is [ADR-399](../300-tech-stack/ADR-399-json-schema-linked-data.md).
+The first version of the proof record was referred to as the GPR.
+
+The current version is called the Open Archival Proof Record (OAPR)
+
+Each OAPR file is represented by a unique hash fingerprint with two timestamps to anchor them in time: a Bitcoin blockain transaction ([ADR 010](../000-anchoring/ADR-010-bitcoin-blockchain-time-anchor.md)) and a RFC 3161 timestamp ([ADR 030](../000-anchoring/ADR-030-eidas-rfc-3161-time-anchor.md)) certified by an EU-based eIDAS authority.
+
+

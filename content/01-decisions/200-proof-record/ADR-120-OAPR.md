@@ -1,6 +1,7 @@
 ---
 version: 0.1
-modified: 2026-12-14
+modified: 2026-12-15
+
 ---
 # Open Archival Proof Record (OAPR) v1
 
