@@ -87,11 +87,11 @@
         "oapr:revocationEvidence": [
           {
             "@type": "oapr:Crl",
-            "oapr:issuedAt": "2026-12-16T02:42:59Z",
+            "oapr:issuedAt": "2026-12-16T14:43:00Z",
             "prov:atLocation": "http://crl.izenpe.eus/cgi-bin/izenpeTSA",
             "oapr:digest": {
               "@type": "hashfn:sha256",
-              "rdf:value": "2ceea171516df2be359ad4645a642028af4dbf0221534d7ce8200ddc8d7f827b"
+              "rdf:value": "23fd1a9d086e1405007993ef52d86e119cbb76feeafad7dd92ff0507fdc3a711"
             }
           },
           {
