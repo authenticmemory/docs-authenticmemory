@@ -1,19 +1,20 @@
 ---
-version: 1.5
+version: 1.6
 modified: 2026-12-15
 ---
 # OAPR v1 sample records
 
-Two sample records in the Open Archival Proof Record format ([ADR-120](../ADR-120-OAPR.md)): one minimal, one full. Both are about the same file, so the second shows what the optional parts add to the first. The [schema page](./01-schema.md) has examples of anchor sets and disclosures.
+Two sample records in the Open Archival Proof Record format ([ADR-120](../ADR-120-OAPR.md)), one minimal and one full, and an anchor set. Both records are about the same file, so the second shows what the optional parts add to the first. The anchor set adds a timestamp to the minimal record. The [schema page](./01-schema.md) has an example of a disclosure.
 
 | Record | What it shows |
 |--------|---------------|
 | [Minimal record](#minimal-record) | A signed and timestamped record with almost nothing optional |
 | [Full record](#full-record) | The same file with its custody history, description and source, signed and timestamped in a batch |
+| [Anchor set from Izenpe](#anchor-set-from-izenpe) | One more timestamp for the minimal record, from a third qualified authority, on its own and added to the record |
 
-**What is real and what is not.** The institutions, files and people are invented. The Bitcoin proofs are synthetic, and each says so inside its own data, so they will not match a real Bitcoin block. The RFC 3161 tokens name two qualified authorities, Sectigo and DigiCert, and their signatures verify against the certificates they carry.
+**What is real and what is not.** The institutions, files and people are invented. The Bitcoin proofs are synthetic, and each says so inside its own data, so they will not match a real Bitcoin block. The RFC 3161 tokens name two qualified authorities, Sectigo and DigiCert, and their signatures verify against the certificates they carry. The token in the anchor set was issued by Izenpe on 16 December 2026 for the minimal record.
 
-**What was checked.** In both samples, the document digest and the institution's signature recompute, and so do the Merkle paths in the full record. Every timestamp covers the right value. Both samples are valid against the [OAPR v1 JSON Schema](./01-schema.md).
+**What was checked.** In both samples, the document digest and the institution's signature recompute, and so do the Merkle paths in the full record. Every timestamp covers the right value. Both samples, the anchor set and the minimal record with the Izenpe entry are valid against the [OAPR v1 JSON Schema](./01-schema.md).
 
 ## Minimal record
 
@@ -97,3 +98,43 @@ All three cover the same value, the Merkle root in `oapr:commitment`.
 
 ```json file=OAPR-v1-sample1.json
 ```
+
+## Anchor set from Izenpe
+
+Izenpe is a Spanish time-stamping authority. This anchor set holds its token over the document digest of the [minimal record](#minimal-record). Any RFC 3161 authority fits the format in the same way, so a new one needs no change to the schema or context.
+
+Download: [OAPR-v1-sample3-izenpe-anchor-set.json](./OAPR-v1-sample3-izenpe-anchor-set.json)
+
+The authority returns a binary reply (DER). Its parts go into the entry as follows:
+
+| From the authority | In the entry | Here |
+|--------------------|--------------|------|
+| Token | `oapr:timeStampToken` | The token alone, without the status around it, in base64 |
+| Hash it stamped | `oapr:messageImprint` | The same value as `oapr:anchoredValue` |
+| Time | `oapr:attestedTime` | 16 December 2026, 06:17:31 (UTC) |
+| Accuracy | `oapr:accuracy` | `PT1S` |
+| Policy | `oapr:policyOid` | `1.3.6.1.4.1.14777.300.1` |
+| Claim to be qualified | `oapr:qualifiedClaim` | `true` |
+| Certificates | `oapr:certificate` | The signing certificate and its issuer. The root is added to them; the reply does not carry it |
+
+The rest comes from other sources: the revocation lists from the addresses in the certificates, and the trusted-list snapshot from the Spanish trusted list.
+
+**What was checked.** The token covers the right value, and its signature and certificates verify from the anchor set alone. Neither certificate below the root was on its revocation list. The Spanish trusted list, number 191, has the signing certificate under a qualified timestamping service with the status *granted*. The XML signature of the list itself was not checked.
+
+**Why the match is by certificate.** The list has four timestamping services for Izenpe, and two of them are withdrawn. One of the withdrawn services has the name of the authority that issued the signing certificate, so a match by name could give the wrong answer.
+
+```json file=OAPR-v1-sample3-izenpe-anchor-set.json
+```
+
+### The same timestamp in the record
+
+The entry can also go into the record itself. This is the minimal record with the Izenpe entry added.
+
+Download: [OAPR-v1-sample4-minimal-with-izenpe.json](./OAPR-v1-sample4-minimal-with-izenpe.json)
+
+| Part | Minimal record | With Izenpe |
+|------|----------------|-------------|
+| `oapr:timestamp` | Two entries: Bitcoin and DigiCert | Three entries: Bitcoin, DigiCert and Izenpe |
+| Everything else | As published above | The same |
+
+The timestamps lie outside what the institution signs and what is timestamped. The signature and the document digest therefore still hold, and the record is valid against the same schema.

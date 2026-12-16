@@ -39,7 +39,7 @@
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../../index.html">Introduction</a></li><li><a href="../../index.html">Architectural decisions</a></li><li><a href="../index.html">Proof record</a></li><li><a href="../ADR-120-OAPR.html">Open Archival Proof Record (OAPR) v1</a></li><li aria-current="page">OAPR v1 sample records</li></ol></nav>
 <article>
 <h1 id="oapr-v1-sample-records" tabindex="-1">OAPR v1 sample records</h1>
-<p>Two sample records in the Open Archival Proof Record format (<a href="../ADR-120-OAPR.html">ADR-120</a>): one minimal, one full. Both are about the same file, so the second shows what the optional parts add to the first. The <a href="schema.html">schema page</a> has examples of anchor sets and disclosures.</p>
+<p>Two sample records in the Open Archival Proof Record format (<a href="../ADR-120-OAPR.html">ADR-120</a>), one minimal and one full, and an anchor set. Both records are about the same file, so the second shows what the optional parts add to the first. The anchor set adds a timestamp to the minimal record. The <a href="schema.html">schema page</a> has an example of a disclosure.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -56,10 +56,14 @@
 <td><a href="#full-record">Full record</a></td>
 <td>The same file with its custody history, description and source, signed and timestamped in a batch</td>
 </tr>
+<tr>
+<td><a href="#anchor-set-from-izenpe">Anchor set from Izenpe</a></td>
+<td>One more timestamp for the minimal record, from a third qualified authority, on its own and added to the record</td>
+</tr>
 </tbody>
 </table></div>
-<p><strong>What is real and what is not.</strong> The institutions, files and people are invented. The Bitcoin proofs are synthetic, and each says so inside its own data, so they will not match a real Bitcoin block. The RFC 3161 tokens name two qualified authorities, Sectigo and DigiCert, and their signatures verify against the certificates they carry.</p>
-<p><strong>What was checked.</strong> In both samples, the document digest and the institution’s signature recompute, and so do the Merkle paths in the full record. Every timestamp covers the right value. Both samples are valid against the <a href="schema.html">OAPR v1 JSON Schema</a>.</p>
+<p><strong>What is real and what is not.</strong> The institutions, files and people are invented. The Bitcoin proofs are synthetic, and each says so inside its own data, so they will not match a real Bitcoin block. The RFC 3161 tokens name two qualified authorities, Sectigo and DigiCert, and their signatures verify against the certificates they carry. The token in the anchor set was issued by Izenpe on 16 December 2026 for the minimal record.</p>
+<p><strong>What was checked.</strong> In both samples, the document digest and the institution’s signature recompute, and so do the Merkle paths in the full record. Every timestamp covers the right value. Both samples, the anchor set and the minimal record with the Izenpe entry are valid against the <a href="schema.html">OAPR v1 JSON Schema</a>.</p>
 <h2 id="minimal-record" tabindex="-1">Minimal record</h2>
 <p>The format at its simplest: a custodian states that it holds a file with this hash, signs the statement, and has it timestamped.</p>
 <p>Download: <a href="OAPR-v1-sample2-minimal.json">OAPR-v1-sample2-minimal.json</a></p>
@@ -932,9 +936,162 @@
   ]
 }
 </code></pre>
+<h2 id="anchor-set-from-izenpe" tabindex="-1">Anchor set from Izenpe</h2>
+<p>Izenpe is a Spanish time-stamping authority. This anchor set holds its token over the document digest of the <a href="#minimal-record">minimal record</a>. Any RFC 3161 authority fits the format in the same way, so a new one needs no change to the schema or context.</p>
+<p>Download: <a href="OAPR-v1-sample3-izenpe-anchor-set.json">OAPR-v1-sample3-izenpe-anchor-set.json</a></p>
+<p>The authority returns a binary reply (DER). Its parts go into the entry as follows:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>From the authority</th>
+<th>In the entry</th>
+<th>Here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Token</td>
+<td><code>oapr:timeStampToken</code></td>
+<td>The token alone, without the status around it, in base64</td>
+</tr>
+<tr>
+<td>Hash it stamped</td>
+<td><code>oapr:messageImprint</code></td>
+<td>The same value as <code>oapr:anchoredValue</code></td>
+</tr>
+<tr>
+<td>Time</td>
+<td><code>oapr:attestedTime</code></td>
+<td>16 December 2026, 06:17:31 (UTC)</td>
+</tr>
+<tr>
+<td>Accuracy</td>
+<td><code>oapr:accuracy</code></td>
+<td><code>PT1S</code></td>
+</tr>
+<tr>
+<td>Policy</td>
+<td><code>oapr:policyOid</code></td>
+<td><code>1.3.6.1.4.1.14777.300.1</code></td>
+</tr>
+<tr>
+<td>Claim to be qualified</td>
+<td><code>oapr:qualifiedClaim</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td>Certificates</td>
+<td><code>oapr:certificate</code></td>
+<td>The signing certificate and its issuer. The root is added to them; the reply does not carry it</td>
+</tr>
+</tbody>
+</table></div>
+<p>The rest comes from other sources: the revocation lists from the addresses in the certificates, and the trusted-list snapshot from the Spanish trusted list.</p>
+<p><strong>What was checked.</strong> The token covers the right value, and its signature and certificates verify from the anchor set alone. Neither certificate below the root was on its revocation list. The Spanish trusted list, number 191, has the signing certificate under a qualified timestamping service with the status <em>granted</em>. The XML signature of the list itself was not checked.</p>
+<p><strong>Why the match is by certificate.</strong> The list has four timestamping services for Izenpe, and two of them are withdrawn. One of the withdrawn services has the name of the authority that issued the signing certificate, so a match by name could give the wrong answer.</p>
+<pre><code class="language-json">{
+  &quot;@context&quot;: &quot;https://authenticmemory.org/ns/oapr/v1/oapr.jsonld&quot;,
+  &quot;@id&quot;: &quot;urn:uuid:7ab1b666-e2ff-4dcb-a7f5-2509686196b2&quot;,
+  &quot;@type&quot;: &quot;oapr:AnchorSet&quot;,
+  &quot;oapr:anchoredValue&quot;: &quot;a9cb058c3ad3e8177c947d47e1870b8f32696707ff7c656b0e962b1686042e48&quot;,
+  &quot;oapr:timestamp&quot;: [
+    {
+      &quot;@id&quot;: &quot;urn:uuid:0c52f25f-716a-409e-bcfe-cabfa3e7d0c0&quot;,
+      &quot;@type&quot;: &quot;oapr:Rfc3161TimeStampToken&quot;,
+      &quot;oapr:anchorStatus&quot;: &quot;oapr:Complete&quot;,
+      &quot;oapr:trustBasis&quot;: &quot;oapr:QualifiedTrustService&quot;,
+      &quot;oapr:reliesOn&quot;: [
+        &quot;oapr:X509Pki&quot;,
+        &quot;oapr:EuTrustedList&quot;
+      ],
+      &quot;dcterms:dateSubmitted&quot;: &quot;2026-12-16T06:17:31Z&quot;,
+      &quot;oapr:attestedTime&quot;: &quot;2026-12-16T06:17:31Z&quot;,
+      &quot;oapr:accuracy&quot;: &quot;PT1S&quot;,
+      &quot;oapr:messageImprint&quot;: {
+        &quot;@type&quot;: &quot;hashfn:sha256&quot;,
+        &quot;rdf:value&quot;: &quot;a9cb058c3ad3e8177c947d47e1870b8f32696707ff7c656b0e962b1686042e48&quot;
+      },
+      &quot;oapr:timeStampToken&quot;: &quot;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&quot;,
+      &quot;prov:wasAttributedTo&quot;: {
+        &quot;@type&quot;: &quot;premis:SoftwareAgent&quot;,
+        &quot;foaf:name&quot;: &quot;tsa.izenpe.com&quot;,
+        &quot;sdo:url&quot;: &quot;http://tsa.izenpe.com&quot;,
+        &quot;prov:actedOnBehalfOf&quot;: {
+          &quot;@type&quot;: &quot;prov:Organization&quot;,
+          &quot;foaf:name&quot;: &quot;ZIURTAPEN ETA ZERBITZU ENPRESA-EMPRESA DE CERTIFICACION Y SERVICIOS IZENPE S.A.&quot;,
+          &quot;sdo:addressCountry&quot;: &quot;ES&quot;
+        },
+        &quot;oapr:policyOid&quot;: &quot;1.3.6.1.4.1.14777.300.1&quot;,
+        &quot;oapr:qualifiedClaim&quot;: true,
+        &quot;oapr:trustedListSnapshot&quot;: {
+          &quot;sdo:url&quot;: &quot;https://tsl.digital.gob.es/TSL.xml&quot;,
+          &quot;oapr:sequenceNumber&quot;: 191,
+          &quot;oapr:digest&quot;: {
+            &quot;@type&quot;: &quot;hashfn:sha256&quot;,
+            &quot;rdf:value&quot;: &quot;802347c914dea390e32b54a12d5c5f355b43f94bb6b786592c12b3f2c12319ab&quot;
+          },
+          &quot;oapr:checkedAt&quot;: &quot;2026-12-16T06:18:17Z&quot;
+        }
+      },
+      &quot;oapr:validationData&quot;: {
+        &quot;oapr:certificate&quot;: [
+          &quot;MIIH9jCCBd6gAwIBAgIQeE6E88Ov59Nl6HCHYowz3jANBgkqhkiG9w0BAQsFADBdMQswCQYDVQQGEwJFUzEUMBIGA1UECgwLSVpFTlBFIFMuQS4xGDAWBgNVBGEMD1ZBVEVTLUEwMTMzNzI2MDEeMBwGA1UEAwwVU1VCQ0EgUUMgSVpFTlBFIC0gVFNBMB4XDTI0MDMwNjEzMzI1NVoXDTI5MDMwNjEzMzI1NVowgZoxCzAJBgNVBAYTAkVTMVgwVgYDVQQKDE9aSVVSVEFQRU4gRVRBIFpFUkJJVFpVIEVOUFJFU0EtRU1QUkVTQSBERSBDRVJUSUZJQ0FDSU9OIFkgU0VSVklDSU9TIElaRU5QRSBTLkEuMRgwFgYDVQRhDA9WQVRFUy1BMDEzMzcyNjAxFzAVBgNVBAMMDnRzYS5pemVucGUuY29tMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAqAi91PvF4CA6G6sPDkdZdCLq0sM6B1zVZHZQ1Ah6ODOwzl86b3oT2dsuxrVnC9yHjjJRpJir/8PRa9naDLLJ69wEBZyV7tURvVRiCAvFbhnv/5oRinp8UH1K57g/ZMmBTEr0f0dWT237FyUSgwC7AItc+xkX2t+Ltig19mxCy73NHcmazK4pMNYgSHOIUuBvfb3GWMUjspMhoorkvpdvZRSFNlWcNabQQgkcIr7LxJQclsZ7J7WhApDPmEILzLfeio5dZmwSMp16dvWWwbzPNG+BxUpI9/c1A27UXC+y8Uscmqei0zQVyD8HC92Oz3P1Vv+n3WuXsbfM6pOf2gIkS7NjTFrR8GC/lHhTvGx9IKkpEFDhUSRPiYkbZNCnef5z73YuR5cbO4g3DRYs0jyVB0yoPgV148tDiJn93FRBN4DT3MkCfzokE3I9Cu4b6LILPncBKz+cZve/gPXcJLzgT+QkWJPuFVjvtGVybX53HBzyxFnqdvTwePt464tSgMCYJ1nlsxNSxskOj53smHSXAFq0r9QOXabTyRaRVxG0/sIO9lgqnsJJF0FzHGrKvHcMGdDo3jrsAprLiUXIgigoKhdKjjtpMaYedhRxsIr6qlY0YR2vKwD+6Ynfl/FqKewfphfl+tQROqCLm4fZlNa40RYxNUjZZzxbVj/aYiH0inECAwEAAaOCAnIwggJuMA4GA1UdDwEB/wQEAwIHgDAWBgNVHSUBAf8EDDAKBggrBgEFBQcDCDAdBgNVHQ4EFgQUmcgDWuKVAOKScNFukhmsxnVT58gwHwYDVR0jBBgwFoAU6oRFun9cSfsVC6MPDo2c5D+rosEwggEeBgNVHSAEggEVMIIBETCCAQ0GCSsGAQQB8zkKATCB/zAlBggrBgEFBQcCARYZaHR0cDovL3d3dy5pemVucGUuZXVzL2NwczCB1QYIKwYBBQUHAgIwgcgMgcVLb250c3VsdGEgd3d3Lml6ZW5wZS5ldXMtZW4gYmFsZGludHphayBldGEga29uZGl6aW9hayB6aXVydGFnaXJpYW4gZmlkYXR1IGVkbyBlcmFiaWxpIGF1cnJldGlrIC0gQ29uc3VsdGUgZW4gd3d3Lml6ZW5wZS5ldXMgbG9zIHTDqXJtaW5vcyB5IGNvbmRpY2lvbmVzIGFudGVzIGRlIHV0aWxpemFyIG8gY29uZmlhciBlbiBlbCBjZXJ0aWZpY2FkbzAyBggrBgEFBQcBCwQmMCQwIgYIKwYBBQUHMAOGFmh0dHA6Ly90c2EuaXplbnBlLmV1cy8wdAYIKwYBBQUHAQEEaDBmMGQGCCsGAQUFBzAChlhodHRwOi8vd3d3Lml6ZW5wZS5ldXMvY29udGVuaWRvcy9pbmZvcm1hY2lvbi9jYXNfaXplbnBlL2VzX2Nhcy9hZGp1bnRvcy9TVUJDQV9RQ19UU0EuY3J0MDgGA1UdHwQxMC8wLaAroCmGJ2h0dHA6Ly9jcmwuaXplbnBlLmV1cy9jZ2ktYmluL2l6ZW5wZVRTQTANBgkqhkiG9w0BAQsFAAOCAgEAgvx0VqTqQDVdoRfjqsitcBQPQqwJ0qrV/ne0A7kyYpcYJ09ezHgK3zrpt5lHTgDZIZtvbEoeuYa2S+f1rtdqFCpvLfDh18DdElGpYfQsMjjFNzJdWUQkgo8GO1JS+SdfBYjfWslBF4Uy9Rx7JfgNXV1tdLlHP4ZcPw5Dltx/NmF9Lz4Mv22IwtB2vitR3SQ+GOcptND8Z5EFlEO7yz7jfIQU+4XsZnatvPVTEhxyt3CfPLBBJg1Yvfn2TBqkSpFJ4whmEMLVRKYOXrv64wPMAnHFZn/246BzZ/CZ/x+/twJVUNreU2ptQnRlUZTagy0FGxAlCWQF5UvtqlMYn/HWPpK+cs6JO/0L2kK2lU1xjwddD5E4RFweSlYpPEVL6z16L7U2BF+TZmVIUeyQz6wl8lCfOsr5ULov3U8se2zwYtjK2JAXQVAToD0uSBReFKIaiuZiuVpWpnW/KPP+l0tOgGC6B/0twrksod4RIW66y66tUKIpPimpnuDZjJnG1MdYRsCLrrxegvXt+ckqH/G7DujYGq2klewj4AbyZCcN57FS0s4s/mBWheNyZQHxIF9SVV3ge11DrL24UGNtq1wp3x5Sd1CrVIOMPLxLhruGtbIeEI/Omh0jbExCrsZQcGNx/rY7iFdKN4e+59lSDZG15kwaGpu8e0iVYDTSYz/fK+I=&quot;,
+          &quot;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&quot;,
+          &quot;MIIFTTCCAzWgAwIBAgIQRuzenfBTFJtfayoOnKtHlTANBgkqhkiG9w0BAQsFADA/MQswCQYDVQQGEwJFUzEUMBIGA1UECgwLSVpFTlBFIFMuQS4xGjAYBgNVBAMMEVJPT1QgQ0EgUUMgSVpFTlBFMB4XDTIwMDkyMzEwNTcxOFoXDTQ1MDkyMzEwNTcxOFowPzELMAkGA1UEBhMCRVMxFDASBgNVBAoMC0laRU5QRSBTLkEuMRowGAYDVQQDDBFST09UIENBIFFDIElaRU5QRTCCAiIwDQYJKoZIhvcNAQEBBQADggIPADCCAgoCggIBAJnyFLxfdOzqOUYTsK5N/z4502F8TUK8OvMgBi0HRgl3yrdu6EvILdCvH3u6Zkg2SVAhkvcZKB4BJyhYZLbs7llGC6kRl6vE4WwwuYlNT7ImdkESElZznjavckAaMrSVbuMPACYQ8u8lA2BYZJrDJuHNErsSY4nzNTOqaq3AVcgzttTLPsoWbRWrfqtdQeYY1ga0v6In3T8d/kuYwnv+6XQMys8PiPi/a/TS3zKvZwkVRELNw6kH7AUe87LqAAvR7C734/3HxE8upI0W+C/woD/9qL72Se94NwCa2yiOBqX/YFuYu6jsSXYJpl1vH9or26A3P7DQu5nTagWRzyuKVh9oLDdSsygfm18+wrij2QKpNQgepGlmCkgpdZcYp5hBbc5sAlLuX3gm63wFSS/gFEflwEc+z/teyrr5l35paEViP4AHd7a4TTg7AT5tI8OgPXYlPLYv9wCa+OLibdmTEFfrj540uN5d0cPdjxCVDkUdPvh+r0+eoSvhJcEOSylE994VtpdsmXOj782g0FbY5aOznKd658FXOunYFl0hGnp1gqaZkeqeoflwdF8AzRtK+KM6xTzPDAxijxjTvyYR0HuMiZlMpNXZ9nMwj+Z7g0JscRfG9KkxDFKmfFviI8Ar3xOPJG9OliAOo+njohDynT0A152D0S9Qir8ekNcTsfBPAgMBAAGjRTBDMBIGA1UdEwEB/wQIMAYBAf8CAQEwDgYDVR0PAQH/BAQDAgEGMB0GA1UdDgQWBBSpaDXCgLGl1LpSIRUXG9ib44aGlzANBgkqhkiG9w0BAQsFAAOCAgEAiIGlwlMiDOuaDrLPgdcUq5eQAt/oG5wWZKs2LHL0+Af7PY7QueRUa0csh3TWBzs9pD2ir0s4JqcVpVKi0y1mmYQ6vFzxRrY8ZWFLCClZMeRGUCrdU9tRy95wUfrG3la+oJrnJawPi9z2UhsZaFN+tXn+9h74hirI0HNvIdKD50AcBXSmqwXE15EnehzUCwF+gSKvTCeYCmYgRgbzPwNoFyoe690QT+Llym7w+ugDO7nrpWs9B2JLAHmUzlP1D97fO/6wPN0W9n/AGsiucG0F06x0FctgSZh2HR5J06QEtibOeTsETQlRdk7+5avtaDnFqvh+XcSBOMxZxluMAlGjMd8K2LRd/GYX9nsM7GRPEXRq46yz44AzjxIwDsXrZz5FQUUFMwlyoE9SpX4eXA7KX7G160cgwissfSsc0OgG1SIxX+dIEt1P5aRaHZdNX7Ozk1qeyBsWQACjgX5mzUR9LG4u1xbDTMiOca+QdHX18xlqr+xEeGLK+/Q+DVY1b+7ztW+8/KZbvizufHVqo0rgnUY3yBKhqyAjq3gkogE38Plc2wxgPpHNLmR6Mb1JSIl+UwY4ozybvJdam5Yura2qpLswTsIN/Xaip8Z4fpJeeOEMp1JWPAy7pSDKTT6Yh1V1GnOYouO5lgV4pZozue/XUnBj1JGLKpfnKKgsOJHinrI=&quot;
+        ],
+        &quot;oapr:revocationEvidence&quot;: [
+          {
+            &quot;@type&quot;: &quot;oapr:Crl&quot;,
+            &quot;oapr:issuedAt&quot;: &quot;2026-12-16T02:42:59Z&quot;,
+            &quot;prov:atLocation&quot;: &quot;http://crl.izenpe.eus/cgi-bin/izenpeTSA&quot;,
+            &quot;oapr:digest&quot;: {
+              &quot;@type&quot;: &quot;hashfn:sha256&quot;,
+              &quot;rdf:value&quot;: &quot;2ceea171516df2be359ad4645a642028af4dbf0221534d7ce8200ddc8d7f827b&quot;
+            }
+          },
+          {
+            &quot;@type&quot;: &quot;oapr:Crl&quot;,
+            &quot;oapr:issuedAt&quot;: &quot;2026-11-12T16:14:39Z&quot;,
+            &quot;prov:atLocation&quot;: &quot;http://crl.izenpe.eus/cgi-bin/izrootqc&quot;,
+            &quot;oapr:digest&quot;: {
+              &quot;@type&quot;: &quot;hashfn:sha256&quot;,
+              &quot;rdf:value&quot;: &quot;2c12b1d5669b85108fe8aac35a3da4a8b4a041954be9db9c65a351a4a5ce8b45&quot;
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
+</code></pre>
+<h3 id="the-same-timestamp-in-the-record" tabindex="-1">The same timestamp in the record</h3>
+<p>The entry can also go into the record itself. This is the minimal record with the Izenpe entry added.</p>
+<p>Download: <a href="OAPR-v1-sample4-minimal-with-izenpe.json">OAPR-v1-sample4-minimal-with-izenpe.json</a></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Minimal record</th>
+<th>With Izenpe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>oapr:timestamp</code></td>
+<td>Two entries: Bitcoin and DigiCert</td>
+<td>Three entries: Bitcoin, DigiCert and Izenpe</td>
+</tr>
+<tr>
+<td>Everything else</td>
+<td>As published above</td>
+<td>The same</td>
+</tr>
+</tbody>
+</table></div>
+<p>The timestamps lie outside what the institution signs and what is timestamped. The signature and the document digest therefore still hold, and the record is valid against the same schema.</p>
 
 </article>
-<footer class="page-meta"><span>Version 1.5</span><span><a href="https://github.com/authenticmemory/docs-authenticmemory/commits/main/content/01-decisions/200-proof-record/OAPR-v1.0/03-example.md" title="Change history of this page on GitHub">Last modified <time datetime="2026-12-15">2026-12-15</time></a></span></footer>
+<footer class="page-meta"><span>Version 1.6</span><span><a href="https://github.com/authenticmemory/docs-authenticmemory/commits/main/content/01-decisions/200-proof-record/OAPR-v1.0/03-example.md" title="Change history of this page on GitHub">Last modified <time datetime="2026-12-15">2026-12-15</time></a></span></footer>
 <nav class="pager" aria-label="Previous and next page"><a class="prev" href="context.html"><span>Previous</span>OAPR v1 JSON-LD context</a><a class="next" href="vocabulary.html"><span>Next</span>OAPR v1 vocabulary</a></nav>
 </main>
 <script defer src="../../../assets/lunr.min.js"></script>

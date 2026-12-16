@@ -161,7 +161,7 @@
 </table></div>
 <h2 id="members-of-an-anchor-set" tabindex="-1">Members of an anchor set</h2>
 <p>An anchor set names the timestamped value in <code>oapr:anchoredValue</code> and lists its timestamps in <code>oapr:timestamp</code>. It has no signature of its own. A reader matches it to a record by comparing the value with the Merkle root, or the document digest, in the record’s <code>oapr:commitment</code>.</p>
-<p>This example covers the batch root of the <a href="example.html#full-record">full sample record</a>. The token is shortened and the optional validation data left out; the sample record holds both in full.</p>
+<p>This example covers the batch root of the <a href="example.html#full-record">full sample record</a>. The token is shortened and the optional validation data left out; the sample record holds both in full. The <a href="example.html#anchor-set-from-izenpe">anchor set from Izenpe</a> is a complete example, and shows which part of an authority’s reply goes into which member.</p>
 <pre><code class="language-json">{
   &quot;@context&quot;: &quot;https://authenticmemory.org/ns/oapr/v1/oapr.jsonld&quot;,
   &quot;@id&quot;: &quot;urn:uuid:eaa02018-567a-482e-ab0d-d3eb2321df71&quot;,
@@ -283,6 +283,13 @@
 <li>every <code>@id</code> is used for one thing only;</li>
 <li>the <code>aad</code> of encrypted content decodes to the record’s <code>@id</code>.</li>
 </ol>
+<p>For an RFC 3161 timestamp that claims to be qualified, a verifier also checks that:</p>
+<ol>
+<li>the signing certificate belongs to a qualified timestamping service on an EU trusted list. It is matched by the certificate itself, never by name, because one authority can have several services with different statuses;</li>
+<li>that service had the status <em>granted</em> at the attested time;</li>
+<li>no certificate below the root was revoked.</li>
+</ol>
+<p>An entry holds only the address and digest of the trusted list and of each revocation list. The files at those addresses are replaced over time, so whoever creates the entry should keep a copy of each.</p>
 <p>For a disclosure, a verifier checks that:</p>
 <ol>
 <li>the record named in <code>oapr:discloses</code> itself verifies;</li>
@@ -1425,7 +1432,7 @@
 }</code></pre>
 
 </article>
-<footer class="page-meta"><span>Version 1.3</span><span><a href="https://github.com/authenticmemory/docs-authenticmemory/commits/main/content/01-decisions/200-proof-record/OAPR-v1.0/01-schema.md" title="Change history of this page on GitHub">Last modified <time datetime="2026-12-15">2026-12-15</time></a></span></footer>
+<footer class="page-meta"><span>Version 1.4</span><span><a href="https://github.com/authenticmemory/docs-authenticmemory/commits/main/content/01-decisions/200-proof-record/OAPR-v1.0/01-schema.md" title="Change history of this page on GitHub">Last modified <time datetime="2026-12-15">2026-12-15</time></a></span></footer>
 <nav class="pager" aria-label="Previous and next page"><a class="prev" href="../ADR-120-OAPR.html"><span>Previous</span>Open Archival Proof Record (OAPR) v1</a><a class="next" href="context.html"><span>Next</span>OAPR v1 JSON-LD context</a></nav>
 </main>
 <script defer src="../../../assets/lunr.min.js"></script>

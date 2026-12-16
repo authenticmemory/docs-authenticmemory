@@ -1,5 +1,5 @@
 ---
-version: 1.3
+version: 1.4
 modified: 2026-12-15
 ---
 # OAPR v1 JSON Schema
@@ -43,7 +43,7 @@ The `@type` of a document selects the rules that apply to it.
 
 An anchor set names the timestamped value in `oapr:anchoredValue` and lists its timestamps in `oapr:timestamp`. It has no signature of its own. A reader matches it to a record by comparing the value with the Merkle root, or the document digest, in the record's `oapr:commitment`.
 
-This example covers the batch root of the [full sample record](./03-example.md#full-record). The token is shortened and the optional validation data left out; the sample record holds both in full.
+This example covers the batch root of the [full sample record](./03-example.md#full-record). The token is shortened and the optional validation data left out; the sample record holds both in full. The [anchor set from Izenpe](./03-example.md#anchor-set-from-izenpe) is a complete example, and shows which part of an authority's reply goes into which member.
 
 ```json
 {
@@ -162,6 +162,14 @@ JSON Schema cannot compare values. A verifier also checks that:
 3. every timestamp covers the anchored value;
 4. every `@id` is used for one thing only;
 5. the `aad` of encrypted content decodes to the record's `@id`.
+
+For an RFC 3161 timestamp that claims to be qualified, a verifier also checks that:
+
+1. the signing certificate belongs to a qualified timestamping service on an EU trusted list. It is matched by the certificate itself, never by name, because one authority can have several services with different statuses;
+2. that service had the status *granted* at the attested time;
+3. no certificate below the root was revoked.
+
+An entry holds only the address and digest of the trusted list and of each revocation list. The files at those addresses are replaced over time, so whoever creates the entry should keep a copy of each.
 
 For a disclosure, a verifier checks that:
 
