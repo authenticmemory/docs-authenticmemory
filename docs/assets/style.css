@@ -429,6 +429,8 @@ article blockquote > :last-child { margin-bottom: 0; }
 table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.55; }
 th, td { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
 th:last-child, td:last-child { padding-right: 0; }
+/* In two-column tables, long addresses and hashes wrap instead of widening the table. */
+td:first-child:nth-last-child(2) + td code { overflow-wrap: anywhere; }
 th { border-bottom-color: var(--ink); white-space: nowrap; vertical-align: bottom; }
 
 /* Fine print from the page's front matter (version, last modified, ...). */
