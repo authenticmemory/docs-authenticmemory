@@ -35,11 +35,11 @@
 <line x1="538" y1="180" x2="614" y2="206" stroke="#111111" stroke-width="2" marker-end="url(#ak)"/>
 <rect x="620" y="184" width="140" height="44" rx="6" fill="#F2EFE6" stroke="#111111" stroke-width="3" stroke-dasharray="8 6"/>
 <text x="690" y="203" font-size="9.5" font-weight="700" text-anchor="middle" fill="#111111" letter-spacing="1.2">REPLACED</text>
-<text x="690" y="218" font-size="10" font-weight="400" text-anchor="middle" fill="#111111" letter-spacing="0.3">v2 draft</text>
+<text x="690" y="218" font-size="10" font-weight="400" text-anchor="middle" fill="#111111" letter-spacing="0.3">OAPR v1</text>
 <line x1="538" y1="180" x2="614" y2="258" stroke="#111111" stroke-width="2" marker-end="url(#ak)"/>
 <rect x="620" y="236" width="140" height="44" rx="6" fill="#F2EFE6" stroke="#111111" stroke-width="3" stroke-dasharray="8 6"/>
 <text x="690" y="255" font-size="9.5" font-weight="700" text-anchor="middle" fill="#111111" letter-spacing="1.2">WITHDRAWN</text>
-<text x="690" y="270" font-size="10" font-weight="400" text-anchor="middle" fill="#111111" letter-spacing="0.3">v2 draft</text>
+<text x="690" y="270" font-size="10" font-weight="400" text-anchor="middle" fill="#111111" letter-spacing="0.3">not in v1.0</text>
 <text x="40" y="306" font-size="11" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">Dashed states are not built. The signed form is never changed after signing.</text>
 <line x1="40" y1="350" x2="760" y2="350" stroke="#111111" stroke-width="1" stroke-linecap="butt"/>
 <text x="40" y="376" font-size="13" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">Four states are built. Signing takes one touch; confirmation in Bitcoin takes hours.</text>

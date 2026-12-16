@@ -1,0 +1,1174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OAPR v1 JSON Schema · Authentic Memory Docs</title>
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('theme');if(localStorage.getItem('nav-collapsed')==='1')d.classList.add('nav-collapsed')}catch(e){}if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t)})()</script>
+</head>
+<body data-root="../../../">
+<header class="topbar">
+  <button type="button" id="sidebar-toggle" class="icon-btn" aria-label="Toggle navigation" aria-controls="sidebar">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="https://authenticmemory.org">
+    <img class="logo-light" src="../../../assets/AuthenticMemory_Logo.svg" alt="Authentic Memory">
+    <img class="logo-dark" src="../../../assets/AuthenticMemory_Logo_white.svg" alt="Authentic Memory">
+  </a>
+  <div class="search" role="search">
+    <input id="search-input" type="search" placeholder="Search…" autocomplete="off" spellcheck="false" aria-label="Search the manual">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch between light and dark mode" title="Light / dark mode">
+    <svg class="icon-moon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    <svg class="icon-sun" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="3.4"/><path d="M10 2.5v1.8M10 15.7v1.8M2.5 10h1.8M15.7 10h1.8M4.7 4.7l1.3 1.3M14 14l1.3 1.3M4.7 15.3 6 14M14 6l1.3-1.3"/></g></svg>
+  </button>
+  <a class="icon-btn" href="https://github.com/authenticmemory" aria-label="Authentic Memory on GitHub" title="GitHub">
+    <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+  </a>
+</header>
+<div id="backdrop" class="backdrop"></div>
+<nav id="sidebar" class="sidebar" aria-label="Table of contents">
+<a class="nav-home" href="../../../index.html">Introduction</a>
+<ul class="nav-list"><li data-nav-id="decisions"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Architectural decisions"></button><a href="../../index.html">Architectural decisions</a></div><ul hidden><li data-nav-id="decisions/anchoring"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Timestamp anchoring"></button><a href="../../anchoring/index.html">Timestamp anchoring</a></div><ul hidden><li><div class="nav-row"><a href="../../anchoring/ADR-010-bitcoin-blockchain-time-anchor.html">Bitcoin blockchain time anchor</a></div></li><li><div class="nav-row"><a href="../../anchoring/ADR-020-opentimestamps-time-anchor.html">Opentimestamps time anchor</a></div></li><li><div class="nav-row"><a href="../../anchoring/ADR-030-eidas-rfc-3161-time-anchor.html">eIDAS RFC 3161 time anchor</a></div></li></ul></li><li data-nav-id="decisions/cryptography"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Cryptography"></button><a href="../../cryptography/index.html">Cryptography</a></div><ul hidden><li><div class="nav-row"><a href="../../cryptography/ADR-100-sha256-file-fingerprint.html">SHA-256 file fingerprint</a></div></li><li><div class="nav-row"><a href="../../cryptography/ADR-110-ed25519-institutional-signatures.html">Ed25519 institutional signatures</a></div></li><li><div class="nav-row"><a href="../../cryptography/ADR-120-hardware-key-webauthn-signing.html">WebAuthn signing</a></div></li><li><div class="nav-row"><a href="../../cryptography/ADR-130-did-web-institutional-identity.html">did:webvh institutional identity</a></div></li></ul></li><li data-nav-id="decisions/proof-record"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Proof record"></button><a href="../index.html">Proof record</a></div><ul hidden><li><div class="nav-row"><a href="../ADR-100-GPR.html">GAMI Proof Record (GPR) v1</a></div></li><li data-nav-id="decisions/proof-record/ADR-120-OAPR.html"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Open Archival Proof Record (OAPR) v1"></button><a href="../ADR-120-OAPR.html">Open Archival Proof Record (OAPR) v1</a></div><ul hidden><li><div class="nav-row"><a href="schema.html" aria-current="page">OAPR v1 JSON Schema</a></div></li><li><div class="nav-row"><a href="context.html">OAPR v1 JSON-LD context</a></div></li><li><div class="nav-row"><a href="example.html">OAPR v1 example record</a></div></li></ul></li><li data-nav-id="decisions/proof-record/OAPR-v0.1"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle OAPR V0.1"></button><button type="button" class="nav-label" data-nav-toggle>OAPR V0.1</button></div><ul hidden><li><div class="nav-row"><a href="../OAPR-v0.1/schema.html">OAPR v1 JSON Schema</a></div></li><li><div class="nav-row"><a href="../OAPR-v0.1/context.html">OAPR v1 JSON-LD context</a></div></li><li><div class="nav-row"><a href="../OAPR-v0.1/examples.html">OAPR v1 example documents</a></div></li></ul></li></ul></li><li data-nav-id="decisions/tech-stack"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Tech stack"></button><a href="../../tech-stack/index.html">Tech stack</a></div><ul hidden><li><div class="nav-row"><a href="../../tech-stack/ADR-300-nextjs-single-web-application.html">One Next.js application for portal and verifier</a></div></li><li><div class="nav-row"><a href="../../tech-stack/ADR-310-app-native-passwordless-authentication.html">App-native passwordless authentication</a></div></li><li><div class="nav-row"><a href="../../tech-stack/ADR-315-postgresql-drizzle-system-of-record.html">PostgreSQL with Drizzle as the system of record</a></div></li><li><div class="nav-row"><a href="../../tech-stack/ADR-320-worker-process-pg-boss-queue.html">Separate worker process with a pg-boss queue</a></div></li><li><div class="nav-row"><a href="../../tech-stack/ADR-325-object-storage-presigned-bulk-upload.html">Presigned uploads to object storage for bulk imports</a></div></li><li><div class="nav-row"><a href="../../tech-stack/ADR-335-smtp-outbound-email.html">Outbound email over SMTP</a></div></li><li><div class="nav-row"><a href="../../tech-stack/ADR-340-hetzner-european-hosting.html">Hetzner hosting in Germany</a></div></li><li><div class="nav-row"><a href="../../tech-stack/ADR-350-cloudflare-galileo-edge.html">Cloudflare edge under Project Galileo</a></div></li><li><div class="nav-row"><a href="../../tech-stack/ADR-365-go-offline-hashing-engine.html">Go engine for the offline hashing tool</a></div></li><li><div class="nav-row"><a href="../../tech-stack/ADR-380-independent-typescript-cli-verifier.html">Independent TypeScript command-line verifier</a></div></li><li><div class="nav-row"><a href="../../tech-stack/ADR-395-public-website-and-docs-static-sites.html">Public website and documentation as static sites</a></div></li><li><div class="nav-row"><a href="../../tech-stack/ADR-399-json-schema-linked-data.html">JSON Schema and JSON-LD for the Open Archival Proof Record</a></div></li></ul></li></ul></li><li><div class="nav-row"><a href="../../../architecture/index.html">Architectural design</a></div></li></ul>
+</nav>
+<script>try{JSON.parse(sessionStorage.getItem('nav-open')||'[]').forEach(function(id){var li=document.querySelector('#sidebar li[data-nav-id="'+id+'"]');if(li){li.querySelector('.nav-toggle').setAttribute('aria-expanded','true');li.querySelector('ul').hidden=false}})}catch(e){}</script>
+<main class="content">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../../index.html">Introduction</a></li><li><a href="../../index.html">Architectural decisions</a></li><li><a href="../index.html">Proof record</a></li><li><a href="../ADR-120-OAPR.html">Open Archival Proof Record (OAPR) v1</a></li><li aria-current="page">OAPR v1 JSON Schema</li></ol></nav>
+<article>
+<h1 id="oapr-v1-json-schema" tabindex="-1">OAPR v1 JSON Schema</h1>
+<p>The approved JSON Schema for the Open Archival Proof Record (<a href="../ADR-120-OAPR.html">ADR-120</a>). It states what a valid record looks like: which members are required, which are allowed, and what form each value takes.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Download</td>
+<td><a href="OAPR-v1-schema.json">OAPR-v1-schema.json</a></td>
+</tr>
+<tr>
+<td>Address (<code>$id</code>)</td>
+<td><code>https://authenticmemory.org/schema/oapr/v1/oapr.json</code></td>
+</tr>
+<tr>
+<td>Dialect</td>
+<td>JSON Schema 2020-12</td>
+</tr>
+<tr>
+<td>Licence</td>
+<td>Apache-2.0</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="document-types" tabindex="-1">Document types</h2>
+<p>The <code>@type</code> of a document selects the rules that apply to it.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><code>@type</code></th>
+<th>Document</th>
+<th>Required members</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>oapr:ProofRecord</code></td>
+<td>A proof record about one file</td>
+<td><code>@context</code>, <code>@id</code>, <code>@type</code>, <code>prov:wasAttributedTo</code>, <code>oapr:subject</code>, <code>sec:proof</code></td>
+</tr>
+<tr>
+<td><code>oapr:AnchorSet</code></td>
+<td>Timestamps over one value, such as the Merkle root of a batch</td>
+<td><code>@context</code>, <code>@id</code>, <code>@type</code>, <code>oapr:anchoredValue</code>, <code>oapr:timestamp</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="members-of-a-proof-record" tabindex="-1">Members of a proof record</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Content</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@context</code></td>
+<td><code>https://authenticmemory.org/ns/oapr/v1/oapr.jsonld</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>@id</code></td>
+<td>The record’s identifier, a <code>urn:uuid:</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>@type</code></td>
+<td><code>oapr:ProofRecord</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>prov:wasAttributedTo</code></td>
+<td>The custodian’s DID</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>prov:wasRevisionOf</code></td>
+<td>The <code>@id</code> of the record this one replaces</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>oapr:subject</code></td>
+<td>The file. <code>oapr:fileHash</code> and <code>premis:fixity</code> are required; name, size, format, identifiers, collection, source, events and description blocks are optional.</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>sec:proof</code></td>
+<td>The institution’s signature</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>oapr:commitment</code></td>
+<td>The document digest and, for a batch, its Merkle path: what is timestamped</td>
+<td>When there are timestamps</td>
+</tr>
+<tr>
+<td><code>oapr:timestamp</code></td>
+<td>One or more timestamps</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="rules-the-schema-enforces" tabindex="-1">Rules the schema enforces</h2>
+<ul>
+<li><strong>Closed objects.</strong> An unknown or misspelt member is an error. Only the institution’s own metadata (<code>oapr:content</code> and <code>oapr:declaredMetadata</code>) is free-form.</li>
+<li><strong>A SHA-256 fixity entry.</strong> <code>premis:fixity</code> must contain at least one, beside any other algorithms.</li>
+<li><strong>Real dates.</strong> Dates are checked by pattern, so a date such as 30 February is rejected even by validators that ignore <code>format</code>.</li>
+<li><strong>Size as text.</strong> <code>premis:size</code> is a string of digits, so number formatting can never change the signed bytes.</li>
+<li><strong>Merkle trees whole or not at all.</strong> Algorithm, root and path appear together.</li>
+<li><strong>Dated events.</strong> Each event has an identifier, a Library of Congress event type, an outcome, and a date or a date and time.</li>
+<li><strong>One treatment per description block.</strong> A block is public (<code>oapr:content</code>), encrypted (<code>oapr:contentCommitment</code> with <code>oapr:contentEncrypted</code>) or withheld (<code>oapr:contentCommitment</code> only).</li>
+<li><strong>Two timestamp types.</strong> <code>oapr:OpenTimestampsProof</code> and <code>oapr:Rfc3161TimeStampToken</code>. A complete RFC 3161 entry must hold its token and the time it attests.</li>
+</ul>
+<h2 id="what-a-verifier-must-check-as-well" tabindex="-1">What a verifier must check as well</h2>
+<p>JSON Schema cannot compare values. A verifier also checks that:</p>
+<ol>
+<li><code>oapr:fileHash</code> equals the SHA-256 value in <code>premis:fixity</code>;</li>
+<li>the signature, both Merkle paths and the document digest recompute;</li>
+<li>every timestamp covers the anchored value;</li>
+<li>every <code>@id</code> is used for one thing only;</li>
+<li>the <code>aad</code> of encrypted content decodes to the record’s <code>@id</code>.</li>
+</ol>
+<p>The schema does not require both a Bitcoin and an RFC 3161 timestamp. A record with one timestamp, or none yet, is still valid, so whether a record is fully anchored is also for the verifier to report.</p>
+<h2 id="the-schema" tabindex="-1">The schema</h2>
+<pre><code class="language-json">{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;$id&quot;: &quot;https://authenticmemory.org/schema/oapr/v1/oapr.json&quot;,
+  &quot;$comment&quot;: &quot;SPDX-License-Identifier: Apache-2.0. Copyright 2026 Authentic Memory gemeinnützige UG. https://www.apache.org/licenses/LICENSE-2.0&quot;,
+  &quot;title&quot;: &quot;Open Archival Proof Record (OAPR) v1&quot;,
+  &quot;description&quot;: &quot;This schema defines proof records that provide Bitcoin-based and RFC 3161 timestamps for the cryptographic hash fingerprints of authentic digital files held in archival collections by trustworthy custodians. These custodians attest to the file hashes and sign the proof record with their published institutional cryptographic key. This OAPR schema is complemented by the OAPR JSON-LD context definition at `https://authenticmemory.org/ns/oapr/v1/oapr.jsonld` which allows OAPRs to link into AI-friendly knowledge-graphs and provenance trails. Proof records created in this format can be independently verified against their public signatures and timestamps.&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;required&quot;: [&quot;@type&quot;],
+  &quot;if&quot;: {
+    &quot;properties&quot;: {
+      &quot;@type&quot;: {
+        &quot;const&quot;: &quot;oapr:AnchorSet&quot;
+      }
+    },
+    &quot;required&quot;: [&quot;@type&quot;]
+  },
+  &quot;then&quot;: {
+    &quot;$ref&quot;: &quot;#/$defs/anchorSet&quot;
+  },
+  &quot;else&quot;: {
+    &quot;$ref&quot;: &quot;#/$defs/proofRecord&quot;
+  },
+  &quot;$defs&quot;: {
+    &quot;context&quot;: {
+      &quot;const&quot;: &quot;https://authenticmemory.org/ns/oapr/v1/oapr.jsonld&quot;
+    },
+    &quot;proofRecord&quot;: {
+      &quot;$comment&quot;: &quot;JSON Schema cannot compare values, so a verifier must also check that: (1) `oapr:fileHash` equals the hashfn:sha256 value in `premis:fixity`; (2) the signature, both Merkle paths and the document digest recompute as described in `proof` and `commitment`; (3) every timestamp covers the anchored value; (4) every @id is used for one thing only; (5) the `aad` of encrypted content decodes to the record's @id.&quot;,
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;required&quot;: [&quot;@context&quot;, &quot;@id&quot;, &quot;@type&quot;, &quot;prov:wasAttributedTo&quot;, &quot;oapr:subject&quot;, &quot;sec:proof&quot;],
+      &quot;properties&quot;: {
+        &quot;@context&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/context&quot;
+        },
+        &quot;@id&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/uuidUrn&quot;
+        },
+        &quot;@type&quot;: {
+          &quot;const&quot;: &quot;oapr:ProofRecord&quot;
+        },
+        &quot;prov:wasAttributedTo&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/did&quot;
+        },
+        &quot;prov:wasRevisionOf&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/uuidUrn&quot;
+        },
+        &quot;oapr:subject&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/subject&quot;
+        },
+        &quot;sec:proof&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/proof&quot;
+        },
+        &quot;oapr:commitment&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/commitment&quot;
+        },
+        &quot;oapr:timestamp&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;minItems&quot;: 1,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/timestamp&quot;
+          }
+        }
+      },
+      &quot;dependentRequired&quot;: {
+        &quot;oapr:timestamp&quot;: [&quot;oapr:commitment&quot;]
+      },
+      &quot;additionalProperties&quot;: false
+    },
+    &quot;anchorSet&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;$comment&quot;: &quot;Anchors one value, such as a batch's Merkle root, with one or more timestamps.&quot;,
+      &quot;required&quot;: [&quot;@context&quot;, &quot;@id&quot;, &quot;@type&quot;, &quot;oapr:anchoredValue&quot;, &quot;oapr:timestamp&quot;],
+      &quot;properties&quot;: {
+        &quot;@context&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/context&quot;
+        },
+        &quot;@id&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/uuidUrn&quot;
+        },
+        &quot;@type&quot;: {
+          &quot;const&quot;: &quot;oapr:AnchorSet&quot;
+        },
+        &quot;oapr:anchoredValue&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/hex32&quot;
+        },
+        &quot;oapr:timestamp&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;minItems&quot;: 1,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/timestamp&quot;
+          }
+        }
+      },
+      &quot;additionalProperties&quot;: false
+    },
+    &quot;uuidUrn&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;pattern&quot;: &quot;^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$&quot;
+    },
+    &quot;did&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;pattern&quot;: &quot;^did:[a-z0-9]+:.+$&quot;
+    },
+    &quot;url&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;pattern&quot;: &quot;^https?://[^ ]+$&quot;
+    },
+    &quot;iri&quot;: {
+      &quot;$comment&quot;: &quot;An absolute IRI of any scheme, such as urn:uuid, ark or https.&quot;,
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;pattern&quot;: &quot;^[A-Za-z][A-Za-z0-9+.-]*:[^\\s&lt;&gt;\&quot;{}|\\\\^`]+$&quot;
+    },
+    &quot;mimeType&quot;: {
+      &quot;$comment&quot;: &quot;RFC 6838 names, in lower case and without parameters.&quot;,
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;pattern&quot;: &quot;^[a-z0-9][a-z0-9!#$&amp;^_.+-]*/[a-z0-9][a-z0-9!#$&amp;^_.+-]*$&quot;
+    },
+    &quot;hex&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;pattern&quot;: &quot;^([0-9a-f]{2})+$&quot;
+    },
+    &quot;hex32&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;pattern&quot;: &quot;^[0-9a-f]{64}$&quot;
+    },
+    &quot;base64&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;pattern&quot;: &quot;^[A-Za-z0-9+/]+={0,2}$&quot;
+    },
+    &quot;base64url&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;pattern&quot;: &quot;^[A-Za-z0-9_-]+$&quot;
+    },
+    &quot;dateTime&quot;: {
+      &quot;$comment&quot;: &quot;The pattern admits real calendar dates only, leap years included, so it holds in validators that treat `format` as an annotation.&quot;,
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;pattern&quot;: &quot;^([0-9]{4}-((0[13578]|1[02])-(0[1-9]|[12][0-9]|3[01])|(0[469]|11)-(0[1-9]|[12][0-9]|30)|02-(0[1-9]|1[0-9]|2[0-8]))|([0-9]{2}(0[48]|[2468][048]|[13579][26])|([02468][048]|[13579][26])00)-02-29)T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?Z$&quot;
+    },
+    &quot;date&quot;: {
+      &quot;$comment&quot;: &quot;The pattern admits real calendar dates only, leap years included, so it holds in validators that treat `format` as an annotation.&quot;,
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;pattern&quot;: &quot;^([0-9]{4}-((0[13578]|1[02])-(0[1-9]|[12][0-9]|3[01])|(0[469]|11)-(0[1-9]|[12][0-9]|30)|02-(0[1-9]|1[0-9]|2[0-8]))|([0-9]{2}(0[48]|[2468][048]|[13579][26])|([02468][048]|[13579][26])00)-02-29)$&quot;
+    },
+    &quot;digest&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;required&quot;: [&quot;@type&quot;, &quot;rdf:value&quot;],
+      &quot;properties&quot;: {
+        &quot;@type&quot;: {
+          &quot;enum&quot;: [&quot;hashfn:md5&quot;, &quot;hashfn:sha1&quot;, &quot;hashfn:sha256&quot;, &quot;hashfn:sha384&quot;, &quot;hashfn:sha512&quot;, &quot;oapr:sha3-256&quot;]
+        },
+        &quot;rdf:value&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/hex&quot;
+        },
+        &quot;dcterms:creator&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/softwareAgent&quot;
+        }
+      },
+      &quot;additionalProperties&quot;: false,
+      &quot;allOf&quot;: [
+        {
+          &quot;if&quot;: {
+            &quot;properties&quot;: {
+              &quot;@type&quot;: {
+                &quot;enum&quot;: [&quot;hashfn:sha256&quot;, &quot;oapr:sha3-256&quot;]
+              }
+            },
+            &quot;required&quot;: [&quot;@type&quot;]
+          },
+          &quot;then&quot;: {
+            &quot;properties&quot;: {
+              &quot;rdf:value&quot;: {
+                &quot;$ref&quot;: &quot;#/$defs/hex32&quot;
+              }
+            }
+          }
+        },
+        {
+          &quot;if&quot;: {
+            &quot;properties&quot;: {
+              &quot;@type&quot;: {
+                &quot;const&quot;: &quot;hashfn:md5&quot;
+              }
+            },
+            &quot;required&quot;: [&quot;@type&quot;]
+          },
+          &quot;then&quot;: {
+            &quot;properties&quot;: {
+              &quot;rdf:value&quot;: {
+                &quot;type&quot;: &quot;string&quot;,
+                &quot;pattern&quot;: &quot;^[0-9a-f]{32}$&quot;
+              }
+            }
+          }
+        },
+        {
+          &quot;if&quot;: {
+            &quot;properties&quot;: {
+              &quot;@type&quot;: {
+                &quot;const&quot;: &quot;hashfn:sha1&quot;
+              }
+            },
+            &quot;required&quot;: [&quot;@type&quot;]
+          },
+          &quot;then&quot;: {
+            &quot;properties&quot;: {
+              &quot;rdf:value&quot;: {
+                &quot;type&quot;: &quot;string&quot;,
+                &quot;pattern&quot;: &quot;^[0-9a-f]{40}$&quot;
+              }
+            }
+          }
+        },
+        {
+          &quot;if&quot;: {
+            &quot;properties&quot;: {
+              &quot;@type&quot;: {
+                &quot;const&quot;: &quot;hashfn:sha384&quot;
+              }
+            },
+            &quot;required&quot;: [&quot;@type&quot;]
+          },
+          &quot;then&quot;: {
+            &quot;properties&quot;: {
+              &quot;rdf:value&quot;: {
+                &quot;type&quot;: &quot;string&quot;,
+                &quot;pattern&quot;: &quot;^[0-9a-f]{96}$&quot;
+              }
+            }
+          }
+        },
+        {
+          &quot;if&quot;: {
+            &quot;properties&quot;: {
+              &quot;@type&quot;: {
+                &quot;const&quot;: &quot;hashfn:sha512&quot;
+              }
+            },
+            &quot;required&quot;: [&quot;@type&quot;]
+          },
+          &quot;then&quot;: {
+            &quot;properties&quot;: {
+              &quot;rdf:value&quot;: {
+                &quot;type&quot;: &quot;string&quot;,
+                &quot;pattern&quot;: &quot;^[0-9a-f]{128}$&quot;
+              }
+            }
+          }
+        }
+      ]
+    },
+    &quot;identifier&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;required&quot;: [&quot;sdo:propertyID&quot;, &quot;rdf:value&quot;],
+      &quot;properties&quot;: {
+        &quot;sdo:propertyID&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;minLength&quot;: 1
+        },
+        &quot;rdf:value&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;minLength&quot;: 1
+        },
+        &quot;oapr:identifierOrigin&quot;: {
+          &quot;enum&quot;: [&quot;oapr:FromSourceSystem&quot;, &quot;oapr:GeneratedOnImport&quot;]
+        }
+      },
+      &quot;additionalProperties&quot;: false
+    },
+    &quot;identifiers&quot;: {
+      &quot;$comment&quot;: &quot;Can write one identifier as an object and several as an array. Both are accepted here&quot;,
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/identifier&quot;
+        },
+        {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;minItems&quot;: 1,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/identifier&quot;
+          }
+        }
+      ]
+    },
+    &quot;softwareAgent&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;required&quot;: [&quot;@type&quot;, &quot;foaf:name&quot;],
+      &quot;properties&quot;: {
+        &quot;@type&quot;: {
+          &quot;const&quot;: &quot;premis:SoftwareAgent&quot;
+        },
+        &quot;premis:identifier&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/identifiers&quot;
+        },
+        &quot;foaf:name&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;minLength&quot;: 1
+        },
+        &quot;premis:version&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;sdo:url&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/url&quot;
+        }
+      },
+      &quot;additionalProperties&quot;: false
+    },
+    &quot;sourceRecord&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;prov:wasAttributedTo&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/softwareAgent&quot;
+        },
+        &quot;dcterms:identifier&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;minLength&quot;: 1
+        },
+        &quot;oapr:sourcePath&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;prov:atLocation&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/url&quot;
+        },
+        &quot;prov:generatedAtTime&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/dateTime&quot;
+        },
+        &quot;premis:fixity&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/digest&quot;
+            },
+            {
+              &quot;type&quot;: &quot;array&quot;,
+              &quot;items&quot;: {
+                &quot;$ref&quot;: &quot;#/$defs/digest&quot;
+              }
+            }
+          ]
+        }
+      },
+      &quot;minProperties&quot;: 1,
+      &quot;additionalProperties&quot;: false
+    },
+    &quot;event&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;required&quot;: [&quot;@id&quot;, &quot;@type&quot;, &quot;premis:outcome&quot;],
+      &quot;properties&quot;: {
+        &quot;@id&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/uuidUrn&quot;
+        },
+        &quot;@type&quot;: {
+          &quot;$comment&quot;: &quot;Library of Congress preservation event types, http://id.loc.gov/vocabulary/preservation/eventType, as published on 2026-12-15.&quot;,
+          &quot;enum&quot;: [&quot;evt:acc&quot;, &quot;evt:app&quot;, &quot;evt:cap&quot;, &quot;evt:com&quot;, &quot;evt:cop&quot;, &quot;evt:cre&quot;, &quot;evt:dea&quot;, &quot;evt:dec&quot;, &quot;evt:del&quot;, &quot;evt:der&quot;, &quot;evt:dig&quot;, &quot;evt:dis&quot;, &quot;evt:dsg&quot;, &quot;evt:dsp&quot;, &quot;evt:enc&quot;, &quot;evt:exe&quot;, &quot;evt:exp&quot;, &quot;evt:ext&quot;, &quot;evt:ffa&quot;, &quot;evt:fil&quot;, &quot;evt:fix&quot;, &quot;evt:for&quot;, &quot;evt:ima&quot;, &quot;evt:ine&quot;, &quot;evt:ing&quot;, &quot;evt:ins&quot;, &quot;evt:int&quot;, &quot;evt:ipc&quot;, &quot;evt:ipm&quot;, &quot;evt:ips&quot;, &quot;evt:mee&quot;, &quot;evt:mem&quot;, &quot;evt:mes&quot;, &quot;evt:mig&quot;, &quot;evt:mod&quot;, &quot;evt:nor&quot;, &quot;evt:pac&quot;, &quot;evt:poa&quot;, &quot;evt:prt&quot;, &quot;evt:qua&quot;, &quot;evt:rec&quot;, &quot;evt:red&quot;, &quot;evt:ref&quot;, &quot;evt:ren&quot;, &quot;evt:rep&quot;, &quot;evt:tra&quot;, &quot;evt:unp&quot;, &quot;evt:unq&quot;, &quot;evt:val&quot;, &quot;evt:vir&quot;]
+        },
+        &quot;premis:identifier&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/identifiers&quot;
+        },
+        &quot;dcterms:date&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/date&quot;
+        },
+        &quot;prov:endedAtTime&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/dateTime&quot;
+        },
+        &quot;premis:note&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;premis:outcome&quot;: {
+          &quot;$comment&quot;: &quot;Library of Congress event outcomes: failure, success, warning.&quot;,
+          &quot;enum&quot;: [&quot;evo:fai&quot;, &quot;evo:suc&quot;, &quot;evo:war&quot;]
+        },
+        &quot;premis:outcomeNote&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;prov:generated&quot;: {
+          &quot;anyOf&quot;: [
+            {
+              &quot;$ref&quot;: &quot;#/$defs/eventOutput&quot;
+            },
+            {
+              &quot;type&quot;: &quot;array&quot;,
+              &quot;minItems&quot;: 1,
+              &quot;items&quot;: {
+                &quot;$ref&quot;: &quot;#/$defs/eventOutput&quot;
+              }
+            }
+          ]
+        },
+        &quot;prov:wasAssociatedWith&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/softwareAgent&quot;
+        },
+        &quot;arole:exe&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/softwareAgent&quot;
+        }
+      },
+      &quot;anyOf&quot;: [
+        {
+          &quot;properties&quot;: {
+            &quot;dcterms:date&quot;: true
+          },
+          &quot;required&quot;: [&quot;dcterms:date&quot;]
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;prov:endedAtTime&quot;: true
+          },
+          &quot;required&quot;: [&quot;prov:endedAtTime&quot;]
+        }
+      ],
+      &quot;additionalProperties&quot;: false
+    },
+    &quot;eventOutput&quot;: {
+      &quot;anyOf&quot;: [
+        {
+          &quot;$ref&quot;: &quot;#/$defs/digest&quot;
+        },
+        {
+          &quot;$ref&quot;: &quot;#/$defs/sourceRecord&quot;
+        }
+      ]
+    },
+    &quot;contentCommitment&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;required&quot;: [&quot;oapr:commitmentMethod&quot;, &quot;oapr:canonicalization&quot;, &quot;rdf:value&quot;],
+      &quot;properties&quot;: {
+        &quot;oapr:commitmentMethod&quot;: {
+          &quot;enum&quot;: [&quot;hmac-sha256&quot;, &quot;merkle-hmac-sha256&quot;]
+        },
+        &quot;oapr:canonicalization&quot;: {
+          &quot;enum&quot;: [&quot;jcs&quot;, &quot;bytes&quot;]
+        },
+        &quot;rdf:value&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/hex32&quot;
+        },
+        &quot;oapr:leafCount&quot;: {
+          &quot;type&quot;: &quot;integer&quot;,
+          &quot;minimum&quot;: 1
+        }
+      },
+      &quot;additionalProperties&quot;: false,
+      &quot;if&quot;: {
+        &quot;properties&quot;: {
+          &quot;oapr:commitmentMethod&quot;: {
+            &quot;const&quot;: &quot;merkle-hmac-sha256&quot;
+          }
+        },
+        &quot;required&quot;: [&quot;oapr:commitmentMethod&quot;]
+      },
+      &quot;then&quot;: {
+        &quot;properties&quot;: {
+          &quot;oapr:leafCount&quot;: true
+        },
+        &quot;required&quot;: [&quot;oapr:leafCount&quot;]
+      },
+      &quot;else&quot;: {
+        &quot;not&quot;: {
+          &quot;properties&quot;: {
+            &quot;oapr:leafCount&quot;: true
+          },
+          &quot;required&quot;: [&quot;oapr:leafCount&quot;]
+        }
+      }
+    },
+    &quot;encryptedContent&quot;: {
+      &quot;$comment&quot;: &quot;A JWE in the general JSON serialization (RFC 7516, section 7.2.1). `aad` is the base64url form of the record's @id, which binds the ciphertext to its record. The plaintext is what `oapr:contentCommitment` commits to: the RFC 8785 form of the content for `jcs`, its exact bytes for `bytes`. The commitment salt never appears in the record.&quot;,
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;required&quot;: [&quot;protected&quot;, &quot;recipients&quot;, &quot;aad&quot;, &quot;iv&quot;, &quot;ciphertext&quot;, &quot;tag&quot;],
+      &quot;properties&quot;: {
+        &quot;protected&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/base64url&quot;
+        },
+        &quot;recipients&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;minItems&quot;: 1,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;required&quot;: [&quot;header&quot;, &quot;encrypted_key&quot;],
+            &quot;properties&quot;: {
+              &quot;header&quot;: {
+                &quot;type&quot;: &quot;object&quot;,
+                &quot;required&quot;: [&quot;alg&quot;, &quot;kid&quot;],
+                &quot;properties&quot;: {
+                  &quot;alg&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;minLength&quot;: 1
+                  },
+                  &quot;kid&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;pattern&quot;: &quot;^did:[a-z0-9]+:[^#]+#.+$&quot;
+                  },
+                  &quot;epk&quot;: {
+                    &quot;type&quot;: &quot;object&quot;,
+                    &quot;required&quot;: [&quot;kty&quot;, &quot;crv&quot;, &quot;x&quot;],
+                    &quot;properties&quot;: {
+                      &quot;kty&quot;: {
+                        &quot;enum&quot;: [&quot;OKP&quot;, &quot;EC&quot;]
+                      },
+                      &quot;crv&quot;: {
+                        &quot;type&quot;: &quot;string&quot;,
+                        &quot;minLength&quot;: 1
+                      },
+                      &quot;x&quot;: {
+                        &quot;$ref&quot;: &quot;#/$defs/base64url&quot;
+                      },
+                      &quot;y&quot;: {
+                        &quot;$ref&quot;: &quot;#/$defs/base64url&quot;
+                      }
+                    },
+                    &quot;additionalProperties&quot;: false
+                  },
+                  &quot;apu&quot;: {
+                    &quot;$ref&quot;: &quot;#/$defs/base64url&quot;
+                  },
+                  &quot;apv&quot;: {
+                    &quot;$ref&quot;: &quot;#/$defs/base64url&quot;
+                  }
+                },
+                &quot;additionalProperties&quot;: false
+              },
+              &quot;encrypted_key&quot;: {
+                &quot;$ref&quot;: &quot;#/$defs/base64url&quot;
+              }
+            },
+            &quot;additionalProperties&quot;: false
+          }
+        },
+        &quot;aad&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/base64url&quot;
+        },
+        &quot;iv&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/base64url&quot;
+        },
+        &quot;ciphertext&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/base64url&quot;
+        },
+        &quot;tag&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/base64url&quot;
+        }
+      },
+      &quot;additionalProperties&quot;: false
+    },
+    &quot;description&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;required&quot;: [&quot;rdfs:label&quot;, &quot;ebucore:hasMimeType&quot;],
+      &quot;properties&quot;: {
+        &quot;rdfs:label&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;minLength&quot;: 1
+        },
+        &quot;ebucore:hasMimeType&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/mimeType&quot;
+        },
+        &quot;dcterms:conformsTo&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/url&quot;
+        },
+        &quot;prov:wasQuotedFrom&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/sourceRecord&quot;
+        },
+        &quot;oapr:content&quot;: true,
+        &quot;oapr:contentCommitment&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/contentCommitment&quot;
+        },
+        &quot;oapr:contentEncrypted&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/encryptedContent&quot;
+        }
+      },
+      &quot;$comment&quot;: &quot;A block is public (content), encrypted (commitment and ciphertext) or withheld (commitment only).&quot;,
+      &quot;anyOf&quot;: [
+        {
+          &quot;properties&quot;: {
+            &quot;oapr:content&quot;: true
+          },
+          &quot;required&quot;: [&quot;oapr:content&quot;]
+        },
+        {
+          &quot;properties&quot;: {
+            &quot;oapr:contentCommitment&quot;: true
+          },
+          &quot;required&quot;: [&quot;oapr:contentCommitment&quot;]
+        }
+      ],
+      &quot;dependentRequired&quot;: {
+        &quot;oapr:contentEncrypted&quot;: [&quot;oapr:contentCommitment&quot;]
+      },
+      &quot;not&quot;: {
+        &quot;properties&quot;: {
+          &quot;oapr:content&quot;: true,
+          &quot;oapr:contentCommitment&quot;: true
+        },
+        &quot;required&quot;: [&quot;oapr:content&quot;, &quot;oapr:contentCommitment&quot;]
+      },
+      &quot;additionalProperties&quot;: false
+    },
+    &quot;subject&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;required&quot;: [&quot;oapr:fileHash&quot;, &quot;premis:fixity&quot;],
+      &quot;properties&quot;: {
+        &quot;@id&quot;: {
+          &quot;$comment&quot;: &quot;Optional. Names the file, so that other data can link to it.&quot;,
+          &quot;$ref&quot;: &quot;#/$defs/iri&quot;
+        },
+        &quot;oapr:fileHash&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;pattern&quot;: &quot;^sha256:[0-9a-f]{64}$&quot;
+        },
+        &quot;premis:originalName&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;oapr:declaredMetadata&quot;: {
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;premis:size&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;pattern&quot;: &quot;^(0|[1-9][0-9]*)$&quot;
+        },
+        &quot;ebucore:hasMimeType&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/mimeType&quot;
+        },
+        &quot;dcterms:format&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;properties&quot;: {
+            &quot;@type&quot;: {
+              &quot;const&quot;: &quot;dcterms:FileFormat&quot;
+            },
+            &quot;rdfs:label&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;premis:version&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;skos:exactMatch&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/url&quot;
+            }
+          },
+          &quot;additionalProperties&quot;: false
+        },
+        &quot;premis:fixity&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;minItems&quot;: 1,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/digest&quot;
+          },
+          &quot;contains&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+              &quot;@type&quot;: {
+                &quot;const&quot;: &quot;hashfn:sha256&quot;
+              }
+            },
+            &quot;required&quot;: [&quot;@type&quot;]
+          }
+        },
+        &quot;premis:identifier&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/identifiers&quot;
+        },
+        &quot;dcterms:isPartOf&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;properties&quot;: {
+            &quot;@type&quot;: {
+              &quot;const&quot;: &quot;dcmitype:Collection&quot;
+            },
+            &quot;premis:identifier&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/identifiers&quot;
+            },
+            &quot;dcterms:title&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;oapr:levelOfDescription&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;additionalProperties&quot;: false
+        },
+        &quot;dcterms:provenance&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/sourceRecord&quot;
+        },
+        &quot;@reverse&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;properties&quot;: {
+            &quot;prov:used&quot;: {
+              &quot;type&quot;: &quot;array&quot;,
+              &quot;items&quot;: {
+                &quot;$ref&quot;: &quot;#/$defs/event&quot;
+              }
+            }
+          },
+          &quot;additionalProperties&quot;: false
+        },
+        &quot;oapr:description&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/description&quot;
+          }
+        }
+      },
+      &quot;additionalProperties&quot;: false
+    },
+    &quot;merkleStep&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;required&quot;: [&quot;oapr:siblingDigest&quot;, &quot;oapr:position&quot;],
+      &quot;properties&quot;: {
+        &quot;oapr:siblingDigest&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/hex32&quot;
+        },
+        &quot;oapr:position&quot;: {
+          &quot;enum&quot;: [&quot;left&quot;, &quot;right&quot;]
+        }
+      },
+      &quot;additionalProperties&quot;: false
+    },
+    &quot;merkleMembers&quot;: {
+      &quot;$comment&quot;: &quot;A tree is stated whole or not at all. A leaf is folded along `oapr:merklePath` in order: parent = SHA-256(left || right) over the raw 32-byte values, where `oapr:position` is the side the sibling is on. The result is `oapr:merkleRoot`.&quot;,
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;oapr:treeAlgorithm&quot;: {
+          &quot;const&quot;: &quot;hashfn:sha256&quot;
+        },
+        &quot;oapr:merkleRoot&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/hex32&quot;
+        },
+        &quot;oapr:merklePath&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/merkleStep&quot;
+          }
+        }
+      },
+      &quot;dependentRequired&quot;: {
+        &quot;oapr:merkleRoot&quot;: [&quot;oapr:treeAlgorithm&quot;, &quot;oapr:merklePath&quot;],
+        &quot;oapr:merklePath&quot;: [&quot;oapr:treeAlgorithm&quot;, &quot;oapr:merkleRoot&quot;],
+        &quot;oapr:treeAlgorithm&quot;: [&quot;oapr:merkleRoot&quot;, &quot;oapr:merklePath&quot;]
+      }
+    },
+    &quot;proof&quot;: {
+      &quot;$comment&quot;: &quot;What is signed. Signed form: the record without top-level `oapr:commitment` and `oapr:timestamp`, and without these members of `sec:proof`: `oapr:signature`, `oapr:authenticatorData`, `oapr:clientDataJSON`, `oapr:batchId`, `oapr:treeAlgorithm`, `oapr:merkleRoot`, `oapr:merklePath`. Serialise it with RFC 8785 (JCS), with the property names exactly as they stand in the record, and take its SHA-256: this is the signing leaf. The WebAuthn challenge is `oapr:merkleRoot`, or the signing leaf when no tree is stated. The Ed25519 signature covers authenticatorData || SHA-256(clientDataJSON).&quot;,
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;$ref&quot;: &quot;#/$defs/merkleMembers&quot;,
+      &quot;required&quot;: [&quot;@type&quot;, &quot;dcterms:created&quot;, &quot;sec:verificationMethod&quot;, &quot;oapr:publicKeyHex&quot;, &quot;oapr:signature&quot;, &quot;oapr:authenticatorData&quot;, &quot;oapr:clientDataJSON&quot;],
+      &quot;properties&quot;: {
+        &quot;@type&quot;: {
+          &quot;const&quot;: &quot;oapr:AttestationProof&quot;
+        },
+        &quot;dcterms:created&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/dateTime&quot;
+        },
+        &quot;sec:verificationMethod&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;pattern&quot;: &quot;^did:[a-z0-9]+:[^#]+#.+$&quot;
+        },
+        &quot;oapr:publicKeyHex&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/hex32&quot;
+        },
+        &quot;oapr:signature&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;pattern&quot;: &quot;^ed25519:[0-9a-f]{128}$&quot;
+        },
+        &quot;oapr:authenticatorData&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/base64&quot;
+        },
+        &quot;oapr:clientDataJSON&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/base64&quot;
+        },
+        &quot;oapr:batchId&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/uuidUrn&quot;
+        }
+      },
+      &quot;unevaluatedProperties&quot;: false
+    },
+    &quot;commitment&quot;: {
+      &quot;$comment&quot;: &quot;What is timestamped. `oapr:documentDigest` is the SHA-256 of the RFC 8785 (JCS) form of the whole record, signature included, without top-level `oapr:commitment` and `oapr:timestamp`. The anchored value is `oapr:merkleRoot`, or the document digest when no tree is stated.&quot;,
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;$ref&quot;: &quot;#/$defs/merkleMembers&quot;,
+      &quot;required&quot;: [&quot;oapr:documentDigest&quot;],
+      &quot;properties&quot;: {
+        &quot;oapr:documentDigest&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/digest&quot;
+        }
+      },
+      &quot;unevaluatedProperties&quot;: false
+    },
+    &quot;tsa&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;required&quot;: [&quot;foaf:name&quot;],
+      &quot;properties&quot;: {
+        &quot;@type&quot;: {
+          &quot;const&quot;: &quot;premis:SoftwareAgent&quot;
+        },
+        &quot;premis:identifier&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/identifiers&quot;
+        },
+        &quot;foaf:name&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;sdo:url&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/url&quot;
+        },
+        &quot;prov:actedOnBehalfOf&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;properties&quot;: {
+            &quot;@type&quot;: {
+              &quot;const&quot;: &quot;prov:Organization&quot;
+            },
+            &quot;foaf:name&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;sdo:addressCountry&quot;: {
+              &quot;type&quot;: &quot;string&quot;,
+              &quot;pattern&quot;: &quot;^[A-Z]{2}$&quot;
+            }
+          },
+          &quot;additionalProperties&quot;: false
+        },
+        &quot;oapr:policyOid&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;pattern&quot;: &quot;^[0-9]+(\\.[0-9]+)+$&quot;
+        },
+        &quot;oapr:qualifiedClaim&quot;: {
+          &quot;type&quot;: &quot;boolean&quot;
+        },
+        &quot;oapr:trustedListSnapshot&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;required&quot;: [&quot;sdo:url&quot;, &quot;oapr:digest&quot;, &quot;oapr:checkedAt&quot;],
+          &quot;properties&quot;: {
+            &quot;sdo:url&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/url&quot;
+            },
+            &quot;oapr:sequenceNumber&quot;: {
+              &quot;type&quot;: &quot;integer&quot;,
+              &quot;minimum&quot;: 0
+            },
+            &quot;oapr:digest&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/digest&quot;
+            },
+            &quot;oapr:checkedAt&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/dateTime&quot;
+            }
+          },
+          &quot;additionalProperties&quot;: false
+        }
+      },
+      &quot;additionalProperties&quot;: false
+    },
+    &quot;validationData&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;oapr:certificate&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/base64&quot;
+          }
+        },
+        &quot;oapr:revocationEvidence&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;required&quot;: [&quot;@type&quot;, &quot;oapr:issuedAt&quot;],
+            &quot;properties&quot;: {
+              &quot;@type&quot;: {
+                &quot;enum&quot;: [&quot;oapr:Crl&quot;, &quot;oapr:OcspResponse&quot;]
+              },
+              &quot;oapr:issuedAt&quot;: {
+                &quot;$ref&quot;: &quot;#/$defs/dateTime&quot;
+              },
+              &quot;prov:atLocation&quot;: {
+                &quot;$ref&quot;: &quot;#/$defs/url&quot;
+              },
+              &quot;oapr:digest&quot;: {
+                &quot;$ref&quot;: &quot;#/$defs/digest&quot;
+              }
+            },
+            &quot;additionalProperties&quot;: false
+          }
+        }
+      },
+      &quot;additionalProperties&quot;: false
+    },
+    &quot;timestamp&quot;: {
+      &quot;$comment&quot;: &quot;`oapr:messageImprint` and the value inside `oapr:otsProof` must equal the anchored value.&quot;,
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;required&quot;: [&quot;@id&quot;, &quot;@type&quot;, &quot;oapr:anchorStatus&quot;, &quot;oapr:trustBasis&quot;, &quot;oapr:reliesOn&quot;, &quot;dcterms:dateSubmitted&quot;],
+      &quot;properties&quot;: {
+        &quot;@id&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/uuidUrn&quot;
+        },
+        &quot;@type&quot;: {
+          &quot;enum&quot;: [&quot;oapr:OpenTimestampsProof&quot;, &quot;oapr:Rfc3161TimeStampToken&quot;]
+        },
+        &quot;oapr:anchorStatus&quot;: {
+          &quot;enum&quot;: [&quot;oapr:Pending&quot;, &quot;oapr:Complete&quot;]
+        },
+        &quot;oapr:trustBasis&quot;: {
+          &quot;enum&quot;: [&quot;oapr:PublicBlockchain&quot;, &quot;oapr:TrustedThirdParty&quot;, &quot;oapr:QualifiedTrustService&quot;]
+        },
+        &quot;oapr:reliesOn&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;minItems&quot;: 1,
+          &quot;items&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;pattern&quot;: &quot;^oapr:[A-Z][A-Za-z0-9]*$&quot;
+          }
+        },
+        &quot;dcterms:dateSubmitted&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/dateTime&quot;
+        },
+        &quot;oapr:attestedTime&quot;: {
+          &quot;$ref&quot;: &quot;#/$defs/dateTime&quot;
+        },
+        &quot;oapr:accuracy&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;pattern&quot;: &quot;^P(T?[0-9]+(\\.[0-9]+)?[YMDHS])+$&quot;
+        }
+      },
+      &quot;allOf&quot;: [
+        {
+          &quot;if&quot;: {
+            &quot;properties&quot;: {
+              &quot;@type&quot;: {
+                &quot;const&quot;: &quot;oapr:OpenTimestampsProof&quot;
+              }
+            },
+            &quot;required&quot;: [&quot;@type&quot;]
+          },
+          &quot;then&quot;: {
+            &quot;required&quot;: [&quot;oapr:otsProof&quot;],
+            &quot;properties&quot;: {
+              &quot;oapr:trustBasis&quot;: {
+                &quot;const&quot;: &quot;oapr:PublicBlockchain&quot;
+              },
+              &quot;oapr:calendar&quot;: {
+                &quot;type&quot;: &quot;array&quot;,
+                &quot;items&quot;: {
+                  &quot;$ref&quot;: &quot;#/$defs/url&quot;
+                }
+              },
+              &quot;oapr:otsProof&quot;: {
+                &quot;$ref&quot;: &quot;#/$defs/base64&quot;
+              }
+            }
+          }
+        },
+        {
+          &quot;if&quot;: {
+            &quot;properties&quot;: {
+              &quot;@type&quot;: {
+                &quot;const&quot;: &quot;oapr:Rfc3161TimeStampToken&quot;
+              }
+            },
+            &quot;required&quot;: [&quot;@type&quot;]
+          },
+          &quot;then&quot;: {
+            &quot;required&quot;: [&quot;oapr:messageImprint&quot;, &quot;prov:wasAttributedTo&quot;],
+            &quot;properties&quot;: {
+              &quot;oapr:trustBasis&quot;: {
+                &quot;enum&quot;: [&quot;oapr:TrustedThirdParty&quot;, &quot;oapr:QualifiedTrustService&quot;]
+              },
+              &quot;oapr:messageImprint&quot;: {
+                &quot;$ref&quot;: &quot;#/$defs/digest&quot;
+              },
+              &quot;oapr:timeStampToken&quot;: {
+                &quot;$ref&quot;: &quot;#/$defs/base64&quot;
+              },
+              &quot;prov:wasAttributedTo&quot;: {
+                &quot;$ref&quot;: &quot;#/$defs/tsa&quot;
+              },
+              &quot;oapr:validationData&quot;: {
+                &quot;$ref&quot;: &quot;#/$defs/validationData&quot;
+              }
+            }
+          }
+        },
+        {
+          &quot;if&quot;: {
+            &quot;properties&quot;: {
+              &quot;@type&quot;: {
+                &quot;const&quot;: &quot;oapr:Rfc3161TimeStampToken&quot;
+              },
+              &quot;oapr:anchorStatus&quot;: {
+                &quot;const&quot;: &quot;oapr:Complete&quot;
+              }
+            },
+            &quot;required&quot;: [&quot;@type&quot;, &quot;oapr:anchorStatus&quot;]
+          },
+          &quot;then&quot;: {
+            &quot;properties&quot;: {
+              &quot;oapr:timeStampToken&quot;: true,
+              &quot;oapr:attestedTime&quot;: true
+            },
+            &quot;required&quot;: [&quot;oapr:timeStampToken&quot;, &quot;oapr:attestedTime&quot;]
+          }
+        }
+      ],
+      &quot;unevaluatedProperties&quot;: false
+    }
+  }
+}
+</code></pre>
+
+</article>
+<footer class="page-meta"><span>Version 1.0</span><span><a href="https://github.com/authenticmemory/docs-authenticmemory/commits/main/content/01-decisions/200-proof-record/OAPR-v1.0/01-schema.md" title="Change history of this page on GitHub">Last modified <time datetime="2026-12-15">2026-12-15</time></a></span></footer>
+<nav class="pager" aria-label="Previous and next page"><a class="prev" href="../ADR-120-OAPR.html"><span>Previous</span>Open Archival Proof Record (OAPR) v1</a><a class="next" href="context.html"><span>Next</span>OAPR v1 JSON-LD context</a></nav>
+</main>
+<script defer src="../../../assets/lunr.min.js"></script>
+<script defer src="../../../assets/search-index.js"></script>
+<script defer src="../../../assets/app.js"></script>
+</body>
+</html>

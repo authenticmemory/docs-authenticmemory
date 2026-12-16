@@ -32,16 +32,23 @@
 <div id="backdrop" class="backdrop"></div>
 <nav id="sidebar" class="sidebar" aria-label="Table of contents">
 <a class="nav-home" href="../../index.html">Introduction</a>
-<ul class="nav-list"><li data-nav-id="decisions"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Architectural decisions"></button><a href="../index.html">Architectural decisions</a></div><ul hidden><li data-nav-id="decisions/anchoring"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Timestamp anchoring"></button><a href="../anchoring/index.html">Timestamp anchoring</a></div><ul hidden><li><div class="nav-row"><a href="../anchoring/ADR-010-bitcoin-blockchain-time-anchor.html">Bitcoin blockchain time anchor</a></div></li><li><div class="nav-row"><a href="../anchoring/ADR-020-opentimestamps-time-anchor.html">Opentimestamps time anchor</a></div></li><li><div class="nav-row"><a href="../anchoring/ADR-030-eidas-rfc-3161-time-anchor.html">eIDAS RFC 3161 time anchor</a></div></li></ul></li><li data-nav-id="decisions/cryptography"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Cryptography"></button><a href="../cryptography/index.html">Cryptography</a></div><ul hidden><li><div class="nav-row"><a href="../cryptography/ADR-100-sha256-file-fingerprint.html">SHA-256 file fingerprint</a></div></li><li><div class="nav-row"><a href="../cryptography/ADR-110-ed25519-institutional-signatures.html">Ed25519 institutional signatures</a></div></li><li><div class="nav-row"><a href="../cryptography/ADR-120-hardware-key-webauthn-signing.html">WebAuthn signing</a></div></li><li><div class="nav-row"><a href="../cryptography/ADR-130-did-web-institutional-identity.html">did:webvh institutional identity</a></div></li></ul></li><li data-nav-id="decisions/proof-record"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Proof record"></button><a href="index.html">Proof record</a></div><ul hidden><li><div class="nav-row"><a href="ADR-100-GPR.html" aria-current="page">GAMI Proof Record (GPR) v1</a></div></li><li><div class="nav-row"><a href="ADR-120-OAPR.html">Open Archival Proof Record (OAPR) v1</a></div></li><li data-nav-id="decisions/proof-record/OAPR-v1"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle OAPR V1"></button><button type="button" class="nav-label" data-nav-toggle>OAPR V1</button></div><ul hidden><li><div class="nav-row"><a href="OAPR-v1/schema.html">OAPR v1 JSON Schema</a></div></li><li><div class="nav-row"><a href="OAPR-v1/context.html">OAPR v1 JSON-LD context</a></div></li><li><div class="nav-row"><a href="OAPR-v1/examples.html">OAPR v1 example documents</a></div></li></ul></li></ul></li><li data-nav-id="decisions/tech-stack"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Tech stack"></button><a href="../tech-stack/index.html">Tech stack</a></div><ul hidden><li><div class="nav-row"><a href="../tech-stack/ADR-300-nextjs-single-web-application.html">One Next.js application for portal and verifier</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-310-app-native-passwordless-authentication.html">App-native passwordless authentication</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-315-postgresql-drizzle-system-of-record.html">PostgreSQL with Drizzle as the system of record</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-320-worker-process-pg-boss-queue.html">Separate worker process with a pg-boss queue</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-325-object-storage-presigned-bulk-upload.html">Presigned uploads to object storage for bulk imports</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-335-smtp-outbound-email.html">Outbound email over SMTP</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-340-hetzner-european-hosting.html">Hetzner hosting in Germany</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-350-cloudflare-galileo-edge.html">Cloudflare edge under Project Galileo</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-365-go-offline-hashing-engine.html">Go engine for the offline hashing tool</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-380-independent-typescript-cli-verifier.html">Independent TypeScript command-line verifier</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-395-public-website-and-docs-static-sites.html">Public website and documentation as static sites</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-399-json-schema-linked-data.html">JSON Schema and JSON-LD for the Open Archival Proof Record</a></div></li></ul></li></ul></li><li><div class="nav-row"><a href="../../architecture/index.html">Architectural design</a></div></li></ul>
+<ul class="nav-list"><li data-nav-id="decisions"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Architectural decisions"></button><a href="../index.html">Architectural decisions</a></div><ul hidden><li data-nav-id="decisions/anchoring"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Timestamp anchoring"></button><a href="../anchoring/index.html">Timestamp anchoring</a></div><ul hidden><li><div class="nav-row"><a href="../anchoring/ADR-010-bitcoin-blockchain-time-anchor.html">Bitcoin blockchain time anchor</a></div></li><li><div class="nav-row"><a href="../anchoring/ADR-020-opentimestamps-time-anchor.html">Opentimestamps time anchor</a></div></li><li><div class="nav-row"><a href="../anchoring/ADR-030-eidas-rfc-3161-time-anchor.html">eIDAS RFC 3161 time anchor</a></div></li></ul></li><li data-nav-id="decisions/cryptography"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Cryptography"></button><a href="../cryptography/index.html">Cryptography</a></div><ul hidden><li><div class="nav-row"><a href="../cryptography/ADR-100-sha256-file-fingerprint.html">SHA-256 file fingerprint</a></div></li><li><div class="nav-row"><a href="../cryptography/ADR-110-ed25519-institutional-signatures.html">Ed25519 institutional signatures</a></div></li><li><div class="nav-row"><a href="../cryptography/ADR-120-hardware-key-webauthn-signing.html">WebAuthn signing</a></div></li><li><div class="nav-row"><a href="../cryptography/ADR-130-did-web-institutional-identity.html">did:webvh institutional identity</a></div></li></ul></li><li data-nav-id="decisions/proof-record"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Proof record"></button><a href="index.html">Proof record</a></div><ul hidden><li><div class="nav-row"><a href="ADR-100-GPR.html" aria-current="page">GAMI Proof Record (GPR) v1</a></div></li><li data-nav-id="decisions/proof-record/ADR-120-OAPR.html"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Open Archival Proof Record (OAPR) v1"></button><a href="ADR-120-OAPR.html">Open Archival Proof Record (OAPR) v1</a></div><ul hidden><li><div class="nav-row"><a href="OAPR-v1.0/schema.html">OAPR v1 JSON Schema</a></div></li><li><div class="nav-row"><a href="OAPR-v1.0/context.html">OAPR v1 JSON-LD context</a></div></li><li><div class="nav-row"><a href="OAPR-v1.0/example.html">OAPR v1 example record</a></div></li></ul></li><li data-nav-id="decisions/proof-record/OAPR-v0.1"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle OAPR V0.1"></button><button type="button" class="nav-label" data-nav-toggle>OAPR V0.1</button></div><ul hidden><li><div class="nav-row"><a href="OAPR-v0.1/schema.html">OAPR v1 JSON Schema</a></div></li><li><div class="nav-row"><a href="OAPR-v0.1/context.html">OAPR v1 JSON-LD context</a></div></li><li><div class="nav-row"><a href="OAPR-v0.1/examples.html">OAPR v1 example documents</a></div></li></ul></li></ul></li><li data-nav-id="decisions/tech-stack"><div class="nav-row"><button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-label="Toggle Tech stack"></button><a href="../tech-stack/index.html">Tech stack</a></div><ul hidden><li><div class="nav-row"><a href="../tech-stack/ADR-300-nextjs-single-web-application.html">One Next.js application for portal and verifier</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-310-app-native-passwordless-authentication.html">App-native passwordless authentication</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-315-postgresql-drizzle-system-of-record.html">PostgreSQL with Drizzle as the system of record</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-320-worker-process-pg-boss-queue.html">Separate worker process with a pg-boss queue</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-325-object-storage-presigned-bulk-upload.html">Presigned uploads to object storage for bulk imports</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-335-smtp-outbound-email.html">Outbound email over SMTP</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-340-hetzner-european-hosting.html">Hetzner hosting in Germany</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-350-cloudflare-galileo-edge.html">Cloudflare edge under Project Galileo</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-365-go-offline-hashing-engine.html">Go engine for the offline hashing tool</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-380-independent-typescript-cli-verifier.html">Independent TypeScript command-line verifier</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-395-public-website-and-docs-static-sites.html">Public website and documentation as static sites</a></div></li><li><div class="nav-row"><a href="../tech-stack/ADR-399-json-schema-linked-data.html">JSON Schema and JSON-LD for the Open Archival Proof Record</a></div></li></ul></li></ul></li><li><div class="nav-row"><a href="../../architecture/index.html">Architectural design</a></div></li></ul>
 </nav>
 <script>try{JSON.parse(sessionStorage.getItem('nav-open')||'[]').forEach(function(id){var li=document.querySelector('#sidebar li[data-nav-id="'+id+'"]');if(li){li.querySelector('.nav-toggle').setAttribute('aria-expanded','true');li.querySelector('ul').hidden=false}})}catch(e){}</script>
 <main class="content">
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Introduction</a></li><li><a href="../index.html">Architectural decisions</a></li><li><a href="index.html">Proof record</a></li><li aria-current="page">GAMI Proof Record (GPR) v1</li></ol></nav>
 <article>
 <h1 id="gami-proof-record-(gpr)-v1" tabindex="-1">GAMI Proof Record (GPR) v1</h1>
-<p><em>This page describes GPR v1 as it was released, and is kept as a historical record. Its successor is <a href="OAPR-v1/index.html">OAPR v1</a>.</em></p>
-<p>The first version of the Authentic Memory proof record is called GPR. The project briefly used the name Global Authentic Memory Initiative (GAMI), so the record became the GAMI Proof Record. Its type string, <code>gami-proof</code>, keeps that name.</p>
-<p>A GPR is one JSON file about one digital file. An archival institution makes it to show three things to anyone who later holds the file:</p>
+<p>Architectural Decision Record (ADR) <strong>100</strong></p>
+<h2 id="description" tabindex="-1">Description</h2>
+<p>Issue the GAMI Proof Record (GPR) v1 as the first Authentic Memory proof record: one JSON file about one digital file, signed by the institution that holds it and anchored in the Bitcoin blockchain.</p>
+<p>The project briefly used the name Global Authentic Memory Initiative (GAMI), so the record became the GAMI Proof Record. Its type string, <code>gami-proof</code>, keeps that name.</p>
+<h2 id="status" tabindex="-1">Status</h2>
+<p><strong>Superseded by <a href="ADR-120-OAPR.html">ADR-120</a></strong>, the Open Archival Proof Record (OAPR) v1. GPR v1 has room for only one timestamp, does not name the custodian, and was never held to a published definition of its own format. The reasons are set out under <a href="#why-adr-120-supersedes-this-decision">Why ADR-120 supersedes this decision</a>.</p>
+<p>The service writes GPR v1 until the OAPR writer is built. Records already issued stay valid and verifiable. This page is kept as their historical record.</p>
+<p class="page-meta"><span>Version 1.0</span><span><a href="https://github.com/authenticmemory/docs-authenticmemory/commits/main/content/01-decisions/200-proof-record/ADR-100-GPR.md" title="Change history of this page on GitHub">Last modified <time datetime="2026-12-15">2026-12-15</time></a></span></p>
+<h2 id="context-%2F-requirement-reference" tabindex="-1">Context / Requirement Reference</h2>
+<p>An archival institution needs to show three things to anyone who later holds one of its files:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -52,54 +59,58 @@
 <tbody>
 <tr>
 <td>Are these exactly the bytes the institution described?</td>
-<td>The file’s SHA-256 hash, which anyone can recompute</td>
+<td>The file’s SHA-256 hash, which anyone can recompute (<a href="../cryptography/ADR-100-sha256-file-fingerprint.html">ADR-100, SHA-256</a>)</td>
 </tr>
 <tr>
 <td>Who vouched for them?</td>
-<td>An Ed25519 signature made by the institution’s hardware key, named by a DID on the institution’s domain</td>
+<td>An Ed25519 signature made by the institution’s hardware key (<a href="../cryptography/ADR-110-ed25519-institutional-signatures.html">ADR-110</a>), named by a DID on the institution’s domain (<a href="../cryptography/ADR-130-did-web-institutional-identity.html">ADR-130</a>)</td>
 </tr>
 <tr>
 <td>By when did the record exist?</td>
-<td>An OpenTimestamps proof, anchored in the Bitcoin blockchain</td>
+<td>An OpenTimestamps proof (<a href="../anchoring/ADR-020-opentimestamps-time-anchor.html">ADR-020</a>), anchored in the Bitcoin blockchain (<a href="../anchoring/ADR-010-bitcoin-blockchain-time-anchor.html">ADR-010</a>)</td>
 </tr>
 </tbody>
 </table></div>
-<p>The file itself never leaves the institution. Its hash is computed in the browser or by the hashing tool, and only the hash reaches the service.</p>
-<h2 id="how-a-record-is-made" tabindex="-1">How a record is made</h2>
-<p>A record is built once and then completed in three steps. Each step adds keys inside <code>proof</code>; the top-level members and <code>subject</code> never change after the first step.</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Step</th>
-<th>What happens</th>
-<th>Record status</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1. Build</td>
-<td>An unsigned record is created around the file’s hash, with a fresh <code>urn:uuid</code> identifier, the creation time and the institution’s key identifier.</td>
-<td>unsigned</td>
-</tr>
-<tr>
-<td>2. Sign</td>
-<td>A signing officer touches the institution’s hardware key (a YubiKey). One touch signs a whole batch of records. The signature and the WebAuthn data are added.</td>
-<td>signed</td>
-</tr>
-<tr>
-<td>3. Stamp</td>
-<td>The hash of each signed record is sent to the OpenTimestamps calendars. A pending proof is added.</td>
-<td>stamped</td>
-</tr>
-<tr>
-<td>4. Confirm</td>
-<td>Once a Bitcoin block includes the stamped value, the pending proof is replaced by the complete one.</td>
-<td>upgraded</td>
-</tr>
-</tbody>
-</table></div>
-<p>If the calendars cannot be reached, the records stay signed and are stamped later. A record that is not yet confirmed is not in error; confirmation is retried every hour.</p>
-<h2 id="the-record" tabindex="-1">The record</h2>
+<p>The record therefore has to:</p>
+<ul>
+<li>be made without the file ever leaving the institution;</li>
+<li>be verifiable by anyone, without Authentic Memory;</li>
+<li>let one approval by a signing officer cover thousands of files.</li>
+</ul>
+<h2 id="decision" tabindex="-1">Decision</h2>
+<p>Issue one JSON record per file.</p>
+<ul>
+<li><strong>Subject.</strong> The file’s SHA-256 hash, its name and a flat map of public metadata.</li>
+<li><strong>Proof.</strong> The institution’s signature with its WebAuthn data, and one OpenTimestamps proof.</li>
+<li><strong>Canonical bytes.</strong> Records are serialised with the JSON Canonicalization Scheme (JCS, RFC 8785) before they are hashed.</li>
+<li><strong>Sign, then stamp.</strong> The timestamp covers the record together with its signature.</li>
+<li><strong>Batches.</strong> One signature and one timestamp each cover the Merkle root of a batch. Every record carries its own path to both roots.</li>
+<li><strong>Corrections.</strong> A signed record is never changed. A new record names the old one in <code>parent</code>, and the newest record in the chain is the current one.</li>
+</ul>
+<h2 id="rationale" tabindex="-1">Rationale</h2>
+<ul>
+<li><strong>The file stays private.</strong> Its hash is computed in the browser or by the hashing tool, and only the hash reaches the service.</li>
+<li><strong>Verification does not depend on Authentic Memory.</strong> The file, the record, the institution’s DID document and the Bitcoin blockchain are enough.</li>
+<li><strong>Every implementation gets the same bytes.</strong> RFC 8785 fixes one serialisation, so independent verifiers compute the same hashes.</li>
+<li><strong>The timestamp dates the signature.</strong> The stamped form includes the signature, and adding the stamp changes nothing that was signed.</li>
+<li><strong>Effort does not grow with volume.</strong> One touch of the hardware key and one calendar request serve a whole batch.</li>
+</ul>
+<h2 id="assumptions" tabindex="-1">Assumptions</h2>
+<ul>
+<li>One time anchor is enough.</li>
+<li>A flat map of public text values can hold the metadata an institution wants to attach.</li>
+<li>The published linked-data context and the code that writes the records stay in step.</li>
+<li>Institutions keep control of the domain that publishes their keys.</li>
+</ul>
+<p>The first three did not hold, and led to <a href="ADR-120-OAPR.html">ADR-120</a>.</p>
+<h2 id="alternatives-considered" tabindex="-1">Alternatives Considered</h2>
+<ul>
+<li><strong>A W3C Verifiable Credential as the primary format.</strong> Not adopted.</li>
+<li><strong>Signing each record separately.</strong> Supported for single records, but unworkable for large batches (<a href="../cryptography/ADR-120-hardware-key-webauthn-signing.html">ADR-120, WebAuthn signing</a>).</li>
+</ul>
+<p>No other alternatives are on record.</p>
+<h2 id="the-record-as-the-system-outputs-it" tabindex="-1">The record as the system outputs it</h2>
+<p>In outline, a finished record has this shape:</p>
 <pre><code class="language-json">{
   &quot;@context&quot;: &quot;https://authenticmemory.org/schema/v1&quot;,
   &quot;type&quot;: &quot;gami-proof&quot;,
@@ -126,6 +137,152 @@
   &quot;parent&quot;: null
 }
 </code></pre>
+<h3 id="a-fully-populated-record" tabindex="-1">A fully populated record</h3>
+<p>This is a real record from the service, <a href="GPR-draft-v0.1/GPR-v1-sample.json">GPR-v1-sample.json</a>. It was signed with a hardware key as part of a batch, stamped in a batch, and confirmed in Bitcoin.</p>
+<pre><code class="language-json">{
+  &quot;@context&quot;: &quot;https://authenticmemory.org/schema/v1&quot;,
+  &quot;type&quot;: &quot;gami-proof&quot;,
+  &quot;schema&quot;: &quot;v1&quot;,
+  &quot;id&quot;: &quot;urn:uuid:00197dda-e643-4a3c-8669-0d9fb757e531&quot;,
+  &quot;subject&quot;: {
+    &quot;file_hash&quot;: &quot;sha256:870d5b6ff5706664f57af32479e81fc0f55087dd5d4044ba986ce8eef39ddf4f&quot;,
+    &quot;filename&quot;: &quot;subject-open-source-hosting-c65a91.md.bak&quot;,
+    &quot;metadata&quot;: {
+      &quot;relative_path&quot;: &quot;Reports/skos-runs/2026-11-04T011651Z-f06337/before/Subjects/O/subject-open-source-hosting-c65a91.md.bak&quot;,
+      &quot;size_bytes&quot;: &quot;727&quot;,
+      &quot;mtime_utc&quot;: &quot;2026-11-04T01:39:15.510915561Z&quot;,
+      &quot;source_record_id&quot;: &quot;Reports/skos-runs/2026-11-04T011651Z-f06337/before/Subjects/O/subject-open-source-hosting-c65a91.md.bak&quot;
+    }
+  },
+  &quot;proof&quot;: {
+    &quot;created&quot;: &quot;2026-11-10T19:42:07Z&quot;,
+    &quot;key_id&quot;: &quot;did:webvh:QmXoehPyFsg29MFc9cxVZrdiCcaUSRV3QvMswFBeRGLtuY:www.imagewyse.app?versionId=1-QmeT5pb4t4i6CEUDc3dUoQFdDaCg2n5kwAekEtfo1jV71i#q2y265yi&quot;,
+    &quot;public_key_hex&quot;: &quot;af77afd5746e097b5194459db01ff7cbf671d5795807259c3368bcc2ae792181&quot;,
+    &quot;signature&quot;: &quot;ed25519:1b77ab96f16ed2dd46dfb59752c4fc3ed12bbb83ea7a71c5a34505133330958c52c652d9ac16f83c86ff90d0c9696d38e4466f162234372b605263c0ea3ea406&quot;,
+    &quot;authenticator_data&quot;: &quot;SZYN5YgOjGh0NBcPZHZgW4/krrmihjLHmVzzuoMdl2MFAAAADg==&quot;,
+    &quot;client_data_json&quot;: &quot;eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiRVhhUTRzSlBwakx4ZFdlajVBZ05pN1dsOVNSSElwMXcwUExyRkF6Rm1hOCIsIm9yaWdpbiI6Imh0dHBzOi8vbG9jYWxob3N0IiwiY3Jvc3NPcmlnaW4iOmZhbHNlLCJvdGhlcl9rZXlzX2Nhbl9iZV9hZGRlZF9oZXJlIjoiZG8gbm90IGNvbXBhcmUgY2xpZW50RGF0YUpTT04gYWdhaW5zdCBhIHRlbXBsYXRlLiBTZWUgaHR0cHM6Ly9nb28uZ2wveWFiUGV4In0=&quot;,
+    &quot;batch_id&quot;: &quot;08653897-9945-4d29-abb9-0375b88415c7&quot;,
+    &quot;merkle_root&quot;: &quot;117690e2c24fa632f17567a3e4080d8bb5a5f52447229d70d0f2eb140cc599af&quot;,
+    &quot;merkle_path&quot;: [
+      {
+        &quot;hash&quot;: &quot;d980b97f1253621affa165fcbb8e2d5b53eaee020812f274976bd3cc6e162f91&quot;,
+        &quot;position&quot;: &quot;right&quot;
+      },
+      {
+        &quot;hash&quot;: &quot;8fec83f2cd81fd3013ac9f90997193d6ae7110f8b4bfceb65eb5db799b7f8ca0&quot;,
+        &quot;position&quot;: &quot;left&quot;
+      },
+      {
+        &quot;hash&quot;: &quot;d95e159a210ee901a1d4d195a98739f005b7790197f2e889d49c17bc732b4b25&quot;,
+        &quot;position&quot;: &quot;left&quot;
+      },
+      {
+        &quot;hash&quot;: &quot;ffafe2f18d6494032aac489ce71b26db04778b47d76482963ff0a9d513a514cf&quot;,
+        &quot;position&quot;: &quot;left&quot;
+      },
+      {
+        &quot;hash&quot;: &quot;a3de5159b93761fba7d35ccbf5bbc8697c49c09361626b9aad39896c6ef13139&quot;,
+        &quot;position&quot;: &quot;left&quot;
+      },
+      {
+        &quot;hash&quot;: &quot;554309afff1bc0ee0a7af6463b210349bc8fd48919aa5c598fc9dae9a0af1915&quot;,
+        &quot;position&quot;: &quot;right&quot;
+      },
+      {
+        &quot;hash&quot;: &quot;d4715d2121c3483204281b2340da4ed9ab12fda84005e840904c919d24be7fab&quot;,
+        &quot;position&quot;: &quot;left&quot;
+      },
+      {
+        &quot;hash&quot;: &quot;b12b64de2e37be906aa8118701e8260de0f7906f1e030f4dee8266404c4d60e6&quot;,
+        &quot;position&quot;: &quot;right&quot;
+      },
+      {
+        &quot;hash&quot;: &quot;6e993eefd452c87c6c0a3e4b2baa2e09b927659838743ad93e36851fd9a9e944&quot;,
+        &quot;position&quot;: &quot;right&quot;
+      },
+      {
+        &quot;hash&quot;: &quot;bca58931de328e5216a41a767b7d5b94c8aa53a2231e912971a9fc33346eba69&quot;,
+        &quot;position&quot;: &quot;left&quot;
+      },
+      {
+        &quot;hash&quot;: &quot;5cc2443c04802fb2e094ccb82e4edb444c6fe3cfa26fbafffe81e0b3e82a290f&quot;,
+        &quot;position&quot;: &quot;right&quot;
+      },
+      {
+        &quot;hash&quot;: &quot;8d1ee0e9bc6ea94bd7c01b245acb5eb190881552d2020344e0bc507137f2bda9&quot;,
+        &quot;position&quot;: &quot;left&quot;
+      },
+      {
+        &quot;hash&quot;: &quot;ad02a6372d1bba2effa6faaa614856b422163eb64a9ec7144c52288fc1c4babe&quot;,
+        &quot;position&quot;: &quot;right&quot;
+      }
+    ],
+    &quot;timestamp&quot;: {
+      &quot;type&quot;: &quot;OpenTimestamps&quot;,
+      &quot;document_hash&quot;: &quot;sha256:7f4c10d6ae20a43b904a1584f2c15d523bcf6c374f5b60f5808dd01fb947d083&quot;,
+      &quot;submitted_at&quot;: &quot;2026-11-10T19:43:33.381Z&quot;,
+      &quot;upgraded&quot;: true,
+      &quot;calendar&quot;: &quot;https://bob.btc.calendar.opentimestamps.org&quot;,
+      &quot;ots_data&quot;: &quot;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&quot;,
+      &quot;merkle_root&quot;: &quot;92424856541d9c2842aee7a00370313e1df19ff3290ee57e335e24973304184a&quot;,
+      &quot;merkle_path&quot;: [
+        {
+          &quot;hash&quot;: &quot;63ea67d83b3f0028f8eec9d720931fcf433169620dff042df477ed9b3e5a34cc&quot;,
+          &quot;position&quot;: &quot;right&quot;
+        },
+        {
+          &quot;hash&quot;: &quot;4a74be2dd7d8b626151903bac777fd1b6ffef5c645bac497ce7d9ac902b051cd&quot;,
+          &quot;position&quot;: &quot;left&quot;
+        },
+        {
+          &quot;hash&quot;: &quot;b4f113b06b173713bec6c3a2ba9f8b93868473cda8caab7fc0a95a673c9f9a0c&quot;,
+          &quot;position&quot;: &quot;left&quot;
+        },
+        {
+          &quot;hash&quot;: &quot;178b61438851f8660a407ae804a09df0e5c4695133bb56106cb5c2c00cf53e90&quot;,
+          &quot;position&quot;: &quot;left&quot;
+        },
+        {
+          &quot;hash&quot;: &quot;42a6410535a0150fd96b64794c9a5feab925f9d35620c2c13f33205f757c0f0c&quot;,
+          &quot;position&quot;: &quot;left&quot;
+        },
+        {
+          &quot;hash&quot;: &quot;6ba2a114df38414b598693c42e5902b5f8a85e595747bd644d72bd96889a276f&quot;,
+          &quot;position&quot;: &quot;right&quot;
+        },
+        {
+          &quot;hash&quot;: &quot;a995d241b267b16680622f0404c0ab300cdaed7f1bdcb66326069c988625e25d&quot;,
+          &quot;position&quot;: &quot;left&quot;
+        },
+        {
+          &quot;hash&quot;: &quot;c5bd8f875552fad89f52c4810b48e9c1f6cd57c072ce6c56962f87436d9880ca&quot;,
+          &quot;position&quot;: &quot;right&quot;
+        },
+        {
+          &quot;hash&quot;: &quot;951a92872da4d75241b74b152530729cd4faf4fdadd912555f0f4129b159d1a5&quot;,
+          &quot;position&quot;: &quot;right&quot;
+        },
+        {
+          &quot;hash&quot;: &quot;e77af67457b5da1b6f4b399de93ccbc66bb4f78f332cf56c72ebe6effe52c48f&quot;,
+          &quot;position&quot;: &quot;left&quot;
+        },
+        {
+          &quot;hash&quot;: &quot;9e7142b135ecf462accb4000cbb444ea3035950c0eaa1552dfd7fdceb6a3bb26&quot;,
+          &quot;position&quot;: &quot;right&quot;
+        },
+        {
+          &quot;hash&quot;: &quot;d95bed0e15424a29ea5a395ee57daa6294d660951c7c0799c809976109b0f9f7&quot;,
+          &quot;position&quot;: &quot;left&quot;
+        },
+        {
+          &quot;hash&quot;: &quot;023629f27f65483718098931b4eff1dc613648f97f419c3f143e087cb9bea0c7&quot;,
+          &quot;position&quot;: &quot;right&quot;
+        }
+      ]
+    }
+  },
+  &quot;parent&quot;: null
+}</code></pre>
 <h3 id="members" tabindex="-1">Members</h3>
 <div class="table-wrap"><table>
 <thead>
@@ -214,7 +371,7 @@
 </tbody>
 </table></div>
 <p><code>key_id</code> and <code>public_key_hex</code> are first written when the record is built and are set again at signing to the key that actually signed. Both are inside what is signed.</p>
-<h3 id="the-timestamp" tabindex="-1">The timestamp</h3>
+<h4 id="the-timestamp" tabindex="-1">The timestamp</h4>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -261,7 +418,57 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="what-is-signed-and-what-is-stamped" tabindex="-1">What is signed and what is stamped</h2>
+<h2 id="how-gami-app-assembles-the-record" tabindex="-1">How gami-app assembles the record</h2>
+<p>No single function writes a GPR. <code>gami-app</code> builds the JSON object once, and three later steps fill in <code>proof</code>. The top-level members and <code>subject</code> never change after the first step.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What happens</th>
+<th>Code</th>
+<th>Writes</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Build</td>
+<td>A record is created around the file’s hash, with a new <code>urn:uuid</code> identifier.</td>
+<td><code>buildGpr()</code> in <code>lib/gpr-builder.ts</code></td>
+<td><code>@context</code>, <code>type</code>, <code>schema</code>, <code>id</code>, <code>subject</code>, <code>parent</code>, <code>proof.created</code>, <code>proof.key_id</code></td>
+<td>unsigned</td>
+</tr>
+<tr>
+<td>2. Sign</td>
+<td>A signing officer touches the institution’s hardware key. The server rebuilds the Merkle tree and checks that the key signed its root.</td>
+<td><code>api/gprs/batch-sign/route.ts</code>, or <code>[id]/yubikey-sign</code> for one record</td>
+<td>The signature, WebAuthn and batch fields. Sets <code>key_id</code> and <code>public_key_hex</code> to the key that signed.</td>
+<td>signed</td>
+</tr>
+<tr>
+<td>3. Stamp</td>
+<td>The signed records are hashed and the root of their tree is sent to the OpenTimestamps calendars.</td>
+<td><code>stampGprs()</code> in <code>lib/ots/batch.ts</code></td>
+<td><code>proof.timestamp</code>, with a pending proof</td>
+<td>stamped</td>
+</tr>
+<tr>
+<td>4. Confirm</td>
+<td>Once a Bitcoin block includes the root, the pending proof is replaced. This is retried every hour.</td>
+<td><code>upgradeGprs()</code> in <code>lib/ots/batch.ts</code></td>
+<td><code>ots_data</code>, and <code>upgraded: true</code></td>
+<td>upgraded</td>
+</tr>
+</tbody>
+</table></div>
+<p>Paths are under <code>gami-webapp/src/</code>, as of 19 November 2026.</p>
+<ul>
+<li><strong>Bulk imports take a second path.</strong> Large imports build their records with the same <code>buildGpr()</code>, but are signed and stamped in chunks by the code in <code>lib/bulk-sign/</code> and <code>lib/bulk-stamp/</code>. It writes the same fields.</li>
+<li><strong>The database is the source of truth.</strong> Each record is held as JSON text in PostgreSQL. Outside the bulk path, a copy is also written to disk after each step as <code>{filename}_{first 12 digits of the hash}.gpr.json</code>.</li>
+<li><strong>A download adds nothing.</strong> A single download or ZIP bundle contains the stored record only. The ZIP refuses records that are not yet stamped.</li>
+<li><strong>A failed stamp loses nothing.</strong> If the calendars cannot be reached, the records stay signed and are stamped later.</li>
+</ul>
+<h3 id="what-is-signed-and-what-is-stamped" tabindex="-1">What is signed and what is stamped</h3>
 <p>Two forms of the record are hashed. Both are serialised with the JSON Canonicalization Scheme (JCS, RFC 8785), so any implementation produces the same bytes.</p>
 <div class="table-wrap"><table>
 <thead>
@@ -285,7 +492,7 @@
 </tbody>
 </table></div>
 <p>The timestamp form contains the signature. The stamp therefore dates the signed record, and adding the stamp changes nothing that was signed.</p>
-<h3 id="two-trees-per-batch" tabindex="-1">Two trees per batch</h3>
+<h4 id="two-trees-per-batch" tabindex="-1">Two trees per batch</h4>
 <p>Records are signed and stamped in batches, so that one touch of the hardware key and one calendar request serve thousands of records.</p>
 <p><img src="assets/opr-v2.0.2/fig-01-two-trees.svg" alt="The two trees of a batch. The hardware key signs the root of the first; the anchors date the root of the second."></p>
 <p><em>Figure 1.</em> The two trees of a batch. The hardware key signs the root of the first; the stamp dates the root of the second.</p>
@@ -311,7 +518,7 @@
 </tbody>
 </table></div>
 <p>Each step of a path gives a sibling <code>hash</code> and its <code>position</code>, <code>left</code> or <code>right</code>. The parent is the SHA-256 hash of the left and right child bytes joined in that order. A record signed or stamped on its own has no path: its leaf is the root.</p>
-<h2 id="how-a-record-is-verified" tabindex="-1">How a record is verified</h2>
+<h3 id="how-a-record-is-verified" tabindex="-1">How a record is verified</h3>
 <p>Anyone holding the file and its record can check it without Authentic Memory.</p>
 <ol>
 <li><strong>The file.</strong> Hash the file with SHA-256 and compare the result with <code>subject.file_hash</code>.</li>
@@ -321,11 +528,115 @@
 <li><strong>The stamping path.</strong> Hash the timestamp form and compare it with <code>document_hash</code>. Fold it along the timestamp’s <code>merkle_path</code>; the result must equal its <code>merkle_root</code>.</li>
 <li><strong>The time.</strong> Check <code>ots_data</code> against the Bitcoin blockchain with any OpenTimestamps tool. The block’s time is the time by which the record existed.</li>
 </ol>
-<h2 id="correcting-a-record" tabindex="-1">Correcting a record</h2>
-<p>A signed record is never changed. To correct one, the institution issues a new record that names the old one in <code>parent</code>. The newest record in the chain is the current one.</p>
-<h2 id="storage-and-download" tabindex="-1">Storage and download</h2>
-<p>The service keeps each record in its database, which is the source of truth, and writes a copy to disk after every step as <code>{filename}_{first 12 digits of the hash}.gpr.json</code>. A download, singly or as a ZIP bundle, serialises the stored record with nothing added, so that independent verifiers see only the members the format defines. The ZIP bundle includes only stamped records.</p>
-<h2 id="examples" tabindex="-1">Examples</h2>
+<h2 id="the-gap-between-the-published-format-and-the-record" tabindex="-1">The gap between the published format and the record</h2>
+<p>The format was defined in one place and written in another. The document at <code>https://authenticmemory.org/schema/v1</code>, which every record names in <code>@context</code>, describes an earlier design. <code>gami-app</code> was built to a later one, and the document was never updated.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Published at <code>/schema/v1</code></th>
+<th>Written by gami-app</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>File hash</td>
+<td><code>hash</code></td>
+<td><code>subject.file_hash</code></td>
+</tr>
+<tr>
+<td>Institution</td>
+<td>An <code>institution</code> with a <code>name</code></td>
+<td>Only <code>proof.key_id</code></td>
+</tr>
+<tr>
+<td>Metadata</td>
+<td>A <code>public</code> block and a <code>private_hash</code></td>
+<td>One flat map, all public</td>
+</tr>
+<tr>
+<td>Time anchor</td>
+<td>A <code>timestamps</code> list with <code>method</code>, <code>status</code> and <code>blockHeight</code></td>
+<td>One <code>timestamp</code> with <code>type</code>, <code>upgraded</code> and <code>ots_data</code></td>
+</tr>
+<tr>
+<td>Signing evidence</td>
+<td>Not defined</td>
+<td>The WebAuthn and Merkle fields</td>
+</tr>
+</tbody>
+</table></div>
+<p>Only 10 of the document’s 25 terms match keys the code writes. Read as linked data, a real record keeps 6 of its 76 values and loses the file hash and the whole timestamp.</p>
+<p><strong>Nothing in the system could catch this:</strong></p>
+<ul>
+<li><strong>There was no schema to check against.</strong> The document is a JSON-LD context, which gives meaning to names but does not say what a valid record looks like. No JSON Schema was published for GPR v1.</li>
+<li><strong>gami-app signs what it builds.</strong> The routes that create records check that a file hash is present, but not its form. No step checks the finished record before it is signed.</li>
+<li><strong>The verifiers do not use the published document.</strong> The portal’s verifier checks hashes, signatures and timestamps. The command-line verifier also rejects unknown or malformed fields, but against a list written into its own code.</li>
+<li><strong>Small differences went unnoticed.</strong> Normal batches write <code>batch_id</code> as <code>urn:uuid:…</code> and <code>submitted_at</code> to the second. Bulk batches write a bare UUID and include milliseconds, as the record above shows.</li>
+</ul>
+<p>The gap does not weaken any issued record. Signatures and timestamps are checked over the record’s JSON bytes, and the context plays no part in that.</p>
+<h3 id="how-oapr-closes-the-gap" tabindex="-1">How OAPR closes the gap</h3>
+<p>OAPR adds JSON validation to its verifiers, against one published definition:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Gap in GPR v1</th>
+<th>In OAPR v1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No published schema</td>
+<td>An approved <a href="OAPR-v1.0/schema.html">JSON Schema</a> defines every member, and rejects any it does not know</td>
+</tr>
+<tr>
+<td>Each verifier applies its own rules, or none</td>
+<td>Every verifier validates the record against the same schema as a required step (<a href="../tech-stack/ADR-399-json-schema-linked-data.html">ADR-399</a>)</td>
+</tr>
+<tr>
+<td>The context does not match the record</td>
+<td>The <a href="OAPR-v1.0/context.html">JSON-LD context</a> was approved together with the schema, and verifiers check the record against it too</td>
+</tr>
+<tr>
+<td>Two forms of <code>batch_id</code></td>
+<td>The schema accepts only <code>urn:uuid:</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Verifiers carry their own copies of both documents, so validation works offline. The same check also belongs before signing, because a signed record can no longer be corrected in place. These checks are not built yet.</p>
+<h2 id="why-adr-120-supersedes-this-decision" tabindex="-1">Why ADR-120 supersedes this decision</h2>
+<p>GPR v1 does what it was designed to do. It was replaced because its format could not carry what Authentic Memory needs next, and could not be extended to do so: the format version is inside the signed bytes of every record.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Limit of GPR v1</th>
+<th>What <a href="ADR-120-OAPR.html">ADR-120</a> changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One timestamp, of one fixed type. The second anchor required by <a href="../anchoring/ADR-030-eidas-rfc-3161-time-anchor.html">ADR-030</a> does not fit.</td>
+<td>A list of timestamps, for both Bitcoin and RFC 3161</td>
+</tr>
+<tr>
+<td>Nothing says what a timestamp relies on</td>
+<td>Each timestamp states its trust basis, so a reader can see whether two are independent</td>
+</tr>
+<tr>
+<td>The institution is known only through its key</td>
+<td>The custodian is named and required</td>
+</tr>
+<tr>
+<td>Metadata is flat and public</td>
+<td>PREMIS fixity, custody history, and description blocks that can be public, encrypted or withheld</td>
+</tr>
+<tr>
+<td>The published format does not match the record</td>
+<td>An approved schema and context, checked by the verifiers</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="supporting-files" tabindex="-1">Supporting files</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -335,26 +646,25 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="GPRv1/GPR-v1-sample.json">GPR-v1-sample.json</a></td>
+<td><a href="GPR-draft-v0.1/GPR-v1-sample.json">GPR-v1-sample.json</a></td>
 <td>A real record: batch-signed with a hardware key, batch-stamped and confirmed in Bitcoin. Its signature, both Merkle paths and its document hash verify.</td>
 </tr>
 <tr>
-<td><a href="GPRv1/GPRv1-sample2.json">GPRv1-sample2.json</a></td>
+<td><a href="GPR-draft-v0.1/GPRv1-sample2.json">GPRv1-sample2.json</a></td>
 <td>An annotated record that names the code writing each member. Values are synthetic and will not verify. It contains comments, so it is not plain JSON.</td>
 </tr>
 <tr>
-<td><a href="GPRv1/GPR_v1_schema.pdf">GPR_v1_schema.pdf</a></td>
+<td><a href="GPR-draft-v0.1/GPR_v1_schema.pdf">GPR_v1_schema.pdf</a></td>
 <td>The published linked-data context at <code>https://authenticmemory.org/schema/v1</code></td>
 </tr>
 <tr>
-<td><a href="GPRv1/GPRv1-proof-record-source-code.pdf">GPRv1-proof-record-source-code.pdf</a></td>
+<td><a href="GPR-draft-v0.1/GPRv1-proof-record-source-code.pdf">GPRv1-proof-record-source-code.pdf</a></td>
 <td>A walkthrough of the code that writes each member, as of 17 November 2026</td>
 </tr>
 </tbody>
 </table></div>
 
 </article>
-<footer class="page-meta"><span>Version 1.0</span><span><a href="https://github.com/authenticmemory/docs-authenticmemory/commits/main/content/01-decisions/200-proof-record/ADR-100-GPR.md" title="Change history of this page on GitHub">Last modified <time datetime="2026-12-14">2026-12-14</time></a></span></footer>
 <nav class="pager" aria-label="Previous and next page"><a class="prev" href="index.html"><span>Previous</span>Proof record</a><a class="next" href="ADR-120-OAPR.html"><span>Next</span>Open Archival Proof Record (OAPR) v1</a></nav>
 </main>
 <script defer src="../../assets/lunr.min.js"></script>

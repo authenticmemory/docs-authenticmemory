@@ -1,0 +1,993 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://authenticmemory.org/schema/oapr/v1/oapr.json",
+  "$comment": "SPDX-License-Identifier: Apache-2.0. Copyright 2026 Authentic Memory gemeinnützige UG. https://www.apache.org/licenses/LICENSE-2.0",
+  "title": "Open Archival Proof Record (OAPR) v1",
+  "description": "This schema defines proof records that provide Bitcoin-based and RFC 3161 timestamps for the cryptographic hash fingerprints of authentic digital files held in archival collections by trustworthy custodians. These custodians attest to the file hashes and sign the proof record with their published institutional cryptographic key. This OAPR schema is complemented by the OAPR JSON-LD context definition at `https://authenticmemory.org/ns/oapr/v1/oapr.jsonld` which allows OAPRs to link into AI-friendly knowledge-graphs and provenance trails. Proof records created in this format can be independently verified against their public signatures and timestamps.",
+  "type": "object",
+  "required": ["@type"],
+  "if": {
+    "properties": {
+      "@type": {
+        "const": "oapr:AnchorSet"
+      }
+    },
+    "required": ["@type"]
+  },
+  "then": {
+    "$ref": "#/$defs/anchorSet"
+  },
+  "else": {
+    "$ref": "#/$defs/proofRecord"
+  },
+  "$defs": {
+    "context": {
+      "const": "https://authenticmemory.org/ns/oapr/v1/oapr.jsonld"
+    },
+    "proofRecord": {
+      "$comment": "JSON Schema cannot compare values, so a verifier must also check that: (1) `oapr:fileHash` equals the hashfn:sha256 value in `premis:fixity`; (2) the signature, both Merkle paths and the document digest recompute as described in `proof` and `commitment`; (3) every timestamp covers the anchored value; (4) every @id is used for one thing only; (5) the `aad` of encrypted content decodes to the record's @id.",
+      "type": "object",
+      "required": ["@context", "@id", "@type", "prov:wasAttributedTo", "oapr:subject", "sec:proof"],
+      "properties": {
+        "@context": {
+          "$ref": "#/$defs/context"
+        },
+        "@id": {
+          "$ref": "#/$defs/uuidUrn"
+        },
+        "@type": {
+          "const": "oapr:ProofRecord"
+        },
+        "prov:wasAttributedTo": {
+          "$ref": "#/$defs/did"
+        },
+        "prov:wasRevisionOf": {
+          "$ref": "#/$defs/uuidUrn"
+        },
+        "oapr:subject": {
+          "$ref": "#/$defs/subject"
+        },
+        "sec:proof": {
+          "$ref": "#/$defs/proof"
+        },
+        "oapr:commitment": {
+          "$ref": "#/$defs/commitment"
+        },
+        "oapr:timestamp": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/timestamp"
+          }
+        }
+      },
+      "dependentRequired": {
+        "oapr:timestamp": ["oapr:commitment"]
+      },
+      "additionalProperties": false
+    },
+    "anchorSet": {
+      "type": "object",
+      "$comment": "Anchors one value, such as a batch's Merkle root, with one or more timestamps.",
+      "required": ["@context", "@id", "@type", "oapr:anchoredValue", "oapr:timestamp"],
+      "properties": {
+        "@context": {
+          "$ref": "#/$defs/context"
+        },
+        "@id": {
+          "$ref": "#/$defs/uuidUrn"
+        },
+        "@type": {
+          "const": "oapr:AnchorSet"
+        },
+        "oapr:anchoredValue": {
+          "$ref": "#/$defs/hex32"
+        },
+        "oapr:timestamp": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/timestamp"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "uuidUrn": {
+      "type": "string",
+      "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "did": {
+      "type": "string",
+      "pattern": "^did:[a-z0-9]+:.+$"
+    },
+    "url": {
+      "type": "string",
+      "pattern": "^https?://[^ ]+$"
+    },
+    "iri": {
+      "$comment": "An absolute IRI of any scheme, such as urn:uuid, ark or https.",
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s<>\"{}|\\\\^`]+$"
+    },
+    "mimeType": {
+      "$comment": "RFC 6838 names, in lower case and without parameters.",
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9!#$&^_.+-]*/[a-z0-9][a-z0-9!#$&^_.+-]*$"
+    },
+    "hex": {
+      "type": "string",
+      "pattern": "^([0-9a-f]{2})+$"
+    },
+    "hex32": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "base64": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9+/]+={0,2}$"
+    },
+    "base64url": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "dateTime": {
+      "$comment": "The pattern admits real calendar dates only, leap years included, so it holds in validators that treat `format` as an annotation.",
+      "type": "string",
+      "pattern": "^([0-9]{4}-((0[13578]|1[02])-(0[1-9]|[12][0-9]|3[01])|(0[469]|11)-(0[1-9]|[12][0-9]|30)|02-(0[1-9]|1[0-9]|2[0-8]))|([0-9]{2}(0[48]|[2468][048]|[13579][26])|([02468][048]|[13579][26])00)-02-29)T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?Z$"
+    },
+    "date": {
+      "$comment": "The pattern admits real calendar dates only, leap years included, so it holds in validators that treat `format` as an annotation.",
+      "type": "string",
+      "pattern": "^([0-9]{4}-((0[13578]|1[02])-(0[1-9]|[12][0-9]|3[01])|(0[469]|11)-(0[1-9]|[12][0-9]|30)|02-(0[1-9]|1[0-9]|2[0-8]))|([0-9]{2}(0[48]|[2468][048]|[13579][26])|([02468][048]|[13579][26])00)-02-29)$"
+    },
+    "digest": {
+      "type": "object",
+      "required": ["@type", "rdf:value"],
+      "properties": {
+        "@type": {
+          "enum": ["hashfn:md5", "hashfn:sha1", "hashfn:sha256", "hashfn:sha384", "hashfn:sha512", "oapr:sha3-256"]
+        },
+        "rdf:value": {
+          "$ref": "#/$defs/hex"
+        },
+        "dcterms:creator": {
+          "$ref": "#/$defs/softwareAgent"
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "@type": {
+                "enum": ["hashfn:sha256", "oapr:sha3-256"]
+              }
+            },
+            "required": ["@type"]
+          },
+          "then": {
+            "properties": {
+              "rdf:value": {
+                "$ref": "#/$defs/hex32"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "@type": {
+                "const": "hashfn:md5"
+              }
+            },
+            "required": ["@type"]
+          },
+          "then": {
+            "properties": {
+              "rdf:value": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{32}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "@type": {
+                "const": "hashfn:sha1"
+              }
+            },
+            "required": ["@type"]
+          },
+          "then": {
+            "properties": {
+              "rdf:value": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "@type": {
+                "const": "hashfn:sha384"
+              }
+            },
+            "required": ["@type"]
+          },
+          "then": {
+            "properties": {
+              "rdf:value": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{96}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "@type": {
+                "const": "hashfn:sha512"
+              }
+            },
+            "required": ["@type"]
+          },
+          "then": {
+            "properties": {
+              "rdf:value": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{128}$"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "identifier": {
+      "type": "object",
+      "required": ["sdo:propertyID", "rdf:value"],
+      "properties": {
+        "sdo:propertyID": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rdf:value": {
+          "type": "string",
+          "minLength": 1
+        },
+        "oapr:identifierOrigin": {
+          "enum": ["oapr:FromSourceSystem", "oapr:GeneratedOnImport"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "identifiers": {
+      "$comment": "Can write one identifier as an object and several as an array. Both are accepted here",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/identifier"
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/identifier"
+          }
+        }
+      ]
+    },
+    "softwareAgent": {
+      "type": "object",
+      "required": ["@type", "foaf:name"],
+      "properties": {
+        "@type": {
+          "const": "premis:SoftwareAgent"
+        },
+        "premis:identifier": {
+          "$ref": "#/$defs/identifiers"
+        },
+        "foaf:name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "premis:version": {
+          "type": "string"
+        },
+        "sdo:url": {
+          "$ref": "#/$defs/url"
+        }
+      },
+      "additionalProperties": false
+    },
+    "sourceRecord": {
+      "type": "object",
+      "properties": {
+        "prov:wasAttributedTo": {
+          "$ref": "#/$defs/softwareAgent"
+        },
+        "dcterms:identifier": {
+          "type": "string",
+          "minLength": 1
+        },
+        "oapr:sourcePath": {
+          "type": "string"
+        },
+        "prov:atLocation": {
+          "$ref": "#/$defs/url"
+        },
+        "prov:generatedAtTime": {
+          "$ref": "#/$defs/dateTime"
+        },
+        "premis:fixity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/digest"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/digest"
+              }
+            }
+          ]
+        }
+      },
+      "minProperties": 1,
+      "additionalProperties": false
+    },
+    "event": {
+      "type": "object",
+      "required": ["@id", "@type", "premis:outcome"],
+      "properties": {
+        "@id": {
+          "$ref": "#/$defs/uuidUrn"
+        },
+        "@type": {
+          "$comment": "Library of Congress preservation event types, http://id.loc.gov/vocabulary/preservation/eventType, as published on 2026-12-15.",
+          "enum": ["evt:acc", "evt:app", "evt:cap", "evt:com", "evt:cop", "evt:cre", "evt:dea", "evt:dec", "evt:del", "evt:der", "evt:dig", "evt:dis", "evt:dsg", "evt:dsp", "evt:enc", "evt:exe", "evt:exp", "evt:ext", "evt:ffa", "evt:fil", "evt:fix", "evt:for", "evt:ima", "evt:ine", "evt:ing", "evt:ins", "evt:int", "evt:ipc", "evt:ipm", "evt:ips", "evt:mee", "evt:mem", "evt:mes", "evt:mig", "evt:mod", "evt:nor", "evt:pac", "evt:poa", "evt:prt", "evt:qua", "evt:rec", "evt:red", "evt:ref", "evt:ren", "evt:rep", "evt:tra", "evt:unp", "evt:unq", "evt:val", "evt:vir"]
+        },
+        "premis:identifier": {
+          "$ref": "#/$defs/identifiers"
+        },
+        "dcterms:date": {
+          "$ref": "#/$defs/date"
+        },
+        "prov:endedAtTime": {
+          "$ref": "#/$defs/dateTime"
+        },
+        "premis:note": {
+          "type": "string"
+        },
+        "premis:outcome": {
+          "$comment": "Library of Congress event outcomes: failure, success, warning.",
+          "enum": ["evo:fai", "evo:suc", "evo:war"]
+        },
+        "premis:outcomeNote": {
+          "type": "string"
+        },
+        "prov:generated": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/eventOutput"
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/eventOutput"
+              }
+            }
+          ]
+        },
+        "prov:wasAssociatedWith": {
+          "$ref": "#/$defs/softwareAgent"
+        },
+        "arole:exe": {
+          "$ref": "#/$defs/softwareAgent"
+        }
+      },
+      "anyOf": [
+        {
+          "properties": {
+            "dcterms:date": true
+          },
+          "required": ["dcterms:date"]
+        },
+        {
+          "properties": {
+            "prov:endedAtTime": true
+          },
+          "required": ["prov:endedAtTime"]
+        }
+      ],
+      "additionalProperties": false
+    },
+    "eventOutput": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/digest"
+        },
+        {
+          "$ref": "#/$defs/sourceRecord"
+        }
+      ]
+    },
+    "contentCommitment": {
+      "type": "object",
+      "required": ["oapr:commitmentMethod", "oapr:canonicalization", "rdf:value"],
+      "properties": {
+        "oapr:commitmentMethod": {
+          "enum": ["hmac-sha256", "merkle-hmac-sha256"]
+        },
+        "oapr:canonicalization": {
+          "enum": ["jcs", "bytes"]
+        },
+        "rdf:value": {
+          "$ref": "#/$defs/hex32"
+        },
+        "oapr:leafCount": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "oapr:commitmentMethod": {
+            "const": "merkle-hmac-sha256"
+          }
+        },
+        "required": ["oapr:commitmentMethod"]
+      },
+      "then": {
+        "properties": {
+          "oapr:leafCount": true
+        },
+        "required": ["oapr:leafCount"]
+      },
+      "else": {
+        "not": {
+          "properties": {
+            "oapr:leafCount": true
+          },
+          "required": ["oapr:leafCount"]
+        }
+      }
+    },
+    "encryptedContent": {
+      "$comment": "A JWE in the general JSON serialization (RFC 7516, section 7.2.1). `aad` is the base64url form of the record's @id, which binds the ciphertext to its record. The plaintext is what `oapr:contentCommitment` commits to: the RFC 8785 form of the content for `jcs`, its exact bytes for `bytes`. The commitment salt never appears in the record.",
+      "type": "object",
+      "required": ["protected", "recipients", "aad", "iv", "ciphertext", "tag"],
+      "properties": {
+        "protected": {
+          "$ref": "#/$defs/base64url"
+        },
+        "recipients": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["header", "encrypted_key"],
+            "properties": {
+              "header": {
+                "type": "object",
+                "required": ["alg", "kid"],
+                "properties": {
+                  "alg": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "kid": {
+                    "type": "string",
+                    "pattern": "^did:[a-z0-9]+:[^#]+#.+$"
+                  },
+                  "epk": {
+                    "type": "object",
+                    "required": ["kty", "crv", "x"],
+                    "properties": {
+                      "kty": {
+                        "enum": ["OKP", "EC"]
+                      },
+                      "crv": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "x": {
+                        "$ref": "#/$defs/base64url"
+                      },
+                      "y": {
+                        "$ref": "#/$defs/base64url"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "apu": {
+                    "$ref": "#/$defs/base64url"
+                  },
+                  "apv": {
+                    "$ref": "#/$defs/base64url"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "encrypted_key": {
+                "$ref": "#/$defs/base64url"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "aad": {
+          "$ref": "#/$defs/base64url"
+        },
+        "iv": {
+          "$ref": "#/$defs/base64url"
+        },
+        "ciphertext": {
+          "$ref": "#/$defs/base64url"
+        },
+        "tag": {
+          "$ref": "#/$defs/base64url"
+        }
+      },
+      "additionalProperties": false
+    },
+    "description": {
+      "type": "object",
+      "required": ["rdfs:label", "ebucore:hasMimeType"],
+      "properties": {
+        "rdfs:label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ebucore:hasMimeType": {
+          "$ref": "#/$defs/mimeType"
+        },
+        "dcterms:conformsTo": {
+          "$ref": "#/$defs/url"
+        },
+        "prov:wasQuotedFrom": {
+          "$ref": "#/$defs/sourceRecord"
+        },
+        "oapr:content": true,
+        "oapr:contentCommitment": {
+          "$ref": "#/$defs/contentCommitment"
+        },
+        "oapr:contentEncrypted": {
+          "$ref": "#/$defs/encryptedContent"
+        }
+      },
+      "$comment": "A block is public (content), encrypted (commitment and ciphertext) or withheld (commitment only).",
+      "anyOf": [
+        {
+          "properties": {
+            "oapr:content": true
+          },
+          "required": ["oapr:content"]
+        },
+        {
+          "properties": {
+            "oapr:contentCommitment": true
+          },
+          "required": ["oapr:contentCommitment"]
+        }
+      ],
+      "dependentRequired": {
+        "oapr:contentEncrypted": ["oapr:contentCommitment"]
+      },
+      "not": {
+        "properties": {
+          "oapr:content": true,
+          "oapr:contentCommitment": true
+        },
+        "required": ["oapr:content", "oapr:contentCommitment"]
+      },
+      "additionalProperties": false
+    },
+    "subject": {
+      "type": "object",
+      "required": ["oapr:fileHash", "premis:fixity"],
+      "properties": {
+        "@id": {
+          "$comment": "Optional. Names the file, so that other data can link to it.",
+          "$ref": "#/$defs/iri"
+        },
+        "oapr:fileHash": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "premis:originalName": {
+          "type": "string"
+        },
+        "oapr:declaredMetadata": {
+          "type": "object"
+        },
+        "premis:size": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "ebucore:hasMimeType": {
+          "$ref": "#/$defs/mimeType"
+        },
+        "dcterms:format": {
+          "type": "object",
+          "properties": {
+            "@type": {
+              "const": "dcterms:FileFormat"
+            },
+            "rdfs:label": {
+              "type": "string"
+            },
+            "premis:version": {
+              "type": "string"
+            },
+            "skos:exactMatch": {
+              "$ref": "#/$defs/url"
+            }
+          },
+          "additionalProperties": false
+        },
+        "premis:fixity": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/digest"
+          },
+          "contains": {
+            "type": "object",
+            "properties": {
+              "@type": {
+                "const": "hashfn:sha256"
+              }
+            },
+            "required": ["@type"]
+          }
+        },
+        "premis:identifier": {
+          "$ref": "#/$defs/identifiers"
+        },
+        "dcterms:isPartOf": {
+          "type": "object",
+          "properties": {
+            "@type": {
+              "const": "dcmitype:Collection"
+            },
+            "premis:identifier": {
+              "$ref": "#/$defs/identifiers"
+            },
+            "dcterms:title": {
+              "type": "string"
+            },
+            "oapr:levelOfDescription": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "dcterms:provenance": {
+          "$ref": "#/$defs/sourceRecord"
+        },
+        "@reverse": {
+          "type": "object",
+          "properties": {
+            "prov:used": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/event"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "oapr:description": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/description"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "merkleStep": {
+      "type": "object",
+      "required": ["oapr:siblingDigest", "oapr:position"],
+      "properties": {
+        "oapr:siblingDigest": {
+          "$ref": "#/$defs/hex32"
+        },
+        "oapr:position": {
+          "enum": ["left", "right"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "merkleMembers": {
+      "$comment": "A tree is stated whole or not at all. A leaf is folded along `oapr:merklePath` in order: parent = SHA-256(left || right) over the raw 32-byte values, where `oapr:position` is the side the sibling is on. The result is `oapr:merkleRoot`.",
+      "type": "object",
+      "properties": {
+        "oapr:treeAlgorithm": {
+          "const": "hashfn:sha256"
+        },
+        "oapr:merkleRoot": {
+          "$ref": "#/$defs/hex32"
+        },
+        "oapr:merklePath": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/merkleStep"
+          }
+        }
+      },
+      "dependentRequired": {
+        "oapr:merkleRoot": ["oapr:treeAlgorithm", "oapr:merklePath"],
+        "oapr:merklePath": ["oapr:treeAlgorithm", "oapr:merkleRoot"],
+        "oapr:treeAlgorithm": ["oapr:merkleRoot", "oapr:merklePath"]
+      }
+    },
+    "proof": {
+      "$comment": "What is signed. Signed form: the record without top-level `oapr:commitment` and `oapr:timestamp`, and without these members of `sec:proof`: `oapr:signature`, `oapr:authenticatorData`, `oapr:clientDataJSON`, `oapr:batchId`, `oapr:treeAlgorithm`, `oapr:merkleRoot`, `oapr:merklePath`. Serialise it with RFC 8785 (JCS), with the property names exactly as they stand in the record, and take its SHA-256: this is the signing leaf. The WebAuthn challenge is `oapr:merkleRoot`, or the signing leaf when no tree is stated. The Ed25519 signature covers authenticatorData || SHA-256(clientDataJSON).",
+      "type": "object",
+      "$ref": "#/$defs/merkleMembers",
+      "required": ["@type", "dcterms:created", "sec:verificationMethod", "oapr:publicKeyHex", "oapr:signature", "oapr:authenticatorData", "oapr:clientDataJSON"],
+      "properties": {
+        "@type": {
+          "const": "oapr:AttestationProof"
+        },
+        "dcterms:created": {
+          "$ref": "#/$defs/dateTime"
+        },
+        "sec:verificationMethod": {
+          "type": "string",
+          "pattern": "^did:[a-z0-9]+:[^#]+#.+$"
+        },
+        "oapr:publicKeyHex": {
+          "$ref": "#/$defs/hex32"
+        },
+        "oapr:signature": {
+          "type": "string",
+          "pattern": "^ed25519:[0-9a-f]{128}$"
+        },
+        "oapr:authenticatorData": {
+          "$ref": "#/$defs/base64"
+        },
+        "oapr:clientDataJSON": {
+          "$ref": "#/$defs/base64"
+        },
+        "oapr:batchId": {
+          "$ref": "#/$defs/uuidUrn"
+        }
+      },
+      "unevaluatedProperties": false
+    },
+    "commitment": {
+      "$comment": "What is timestamped. `oapr:documentDigest` is the SHA-256 of the RFC 8785 (JCS) form of the whole record, signature included, without top-level `oapr:commitment` and `oapr:timestamp`. The anchored value is `oapr:merkleRoot`, or the document digest when no tree is stated.",
+      "type": "object",
+      "$ref": "#/$defs/merkleMembers",
+      "required": ["oapr:documentDigest"],
+      "properties": {
+        "oapr:documentDigest": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "unevaluatedProperties": false
+    },
+    "tsa": {
+      "type": "object",
+      "required": ["foaf:name"],
+      "properties": {
+        "@type": {
+          "const": "premis:SoftwareAgent"
+        },
+        "premis:identifier": {
+          "$ref": "#/$defs/identifiers"
+        },
+        "foaf:name": {
+          "type": "string"
+        },
+        "sdo:url": {
+          "$ref": "#/$defs/url"
+        },
+        "prov:actedOnBehalfOf": {
+          "type": "object",
+          "properties": {
+            "@type": {
+              "const": "prov:Organization"
+            },
+            "foaf:name": {
+              "type": "string"
+            },
+            "sdo:addressCountry": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}$"
+            }
+          },
+          "additionalProperties": false
+        },
+        "oapr:policyOid": {
+          "type": "string",
+          "pattern": "^[0-9]+(\\.[0-9]+)+$"
+        },
+        "oapr:qualifiedClaim": {
+          "type": "boolean"
+        },
+        "oapr:trustedListSnapshot": {
+          "type": "object",
+          "required": ["sdo:url", "oapr:digest", "oapr:checkedAt"],
+          "properties": {
+            "sdo:url": {
+              "$ref": "#/$defs/url"
+            },
+            "oapr:sequenceNumber": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "oapr:digest": {
+              "$ref": "#/$defs/digest"
+            },
+            "oapr:checkedAt": {
+              "$ref": "#/$defs/dateTime"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "validationData": {
+      "type": "object",
+      "properties": {
+        "oapr:certificate": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/base64"
+          }
+        },
+        "oapr:revocationEvidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["@type", "oapr:issuedAt"],
+            "properties": {
+              "@type": {
+                "enum": ["oapr:Crl", "oapr:OcspResponse"]
+              },
+              "oapr:issuedAt": {
+                "$ref": "#/$defs/dateTime"
+              },
+              "prov:atLocation": {
+                "$ref": "#/$defs/url"
+              },
+              "oapr:digest": {
+                "$ref": "#/$defs/digest"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "timestamp": {
+      "$comment": "`oapr:messageImprint` and the value inside `oapr:otsProof` must equal the anchored value.",
+      "type": "object",
+      "required": ["@id", "@type", "oapr:anchorStatus", "oapr:trustBasis", "oapr:reliesOn", "dcterms:dateSubmitted"],
+      "properties": {
+        "@id": {
+          "$ref": "#/$defs/uuidUrn"
+        },
+        "@type": {
+          "enum": ["oapr:OpenTimestampsProof", "oapr:Rfc3161TimeStampToken"]
+        },
+        "oapr:anchorStatus": {
+          "enum": ["oapr:Pending", "oapr:Complete"]
+        },
+        "oapr:trustBasis": {
+          "enum": ["oapr:PublicBlockchain", "oapr:TrustedThirdParty", "oapr:QualifiedTrustService"]
+        },
+        "oapr:reliesOn": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^oapr:[A-Z][A-Za-z0-9]*$"
+          }
+        },
+        "dcterms:dateSubmitted": {
+          "$ref": "#/$defs/dateTime"
+        },
+        "oapr:attestedTime": {
+          "$ref": "#/$defs/dateTime"
+        },
+        "oapr:accuracy": {
+          "type": "string",
+          "pattern": "^P(T?[0-9]+(\\.[0-9]+)?[YMDHS])+$"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "@type": {
+                "const": "oapr:OpenTimestampsProof"
+              }
+            },
+            "required": ["@type"]
+          },
+          "then": {
+            "required": ["oapr:otsProof"],
+            "properties": {
+              "oapr:trustBasis": {
+                "const": "oapr:PublicBlockchain"
+              },
+              "oapr:calendar": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/url"
+                }
+              },
+              "oapr:otsProof": {
+                "$ref": "#/$defs/base64"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "@type": {
+                "const": "oapr:Rfc3161TimeStampToken"
+              }
+            },
+            "required": ["@type"]
+          },
+          "then": {
+            "required": ["oapr:messageImprint", "prov:wasAttributedTo"],
+            "properties": {
+              "oapr:trustBasis": {
+                "enum": ["oapr:TrustedThirdParty", "oapr:QualifiedTrustService"]
+              },
+              "oapr:messageImprint": {
+                "$ref": "#/$defs/digest"
+              },
+              "oapr:timeStampToken": {
+                "$ref": "#/$defs/base64"
+              },
+              "prov:wasAttributedTo": {
+                "$ref": "#/$defs/tsa"
+              },
+              "oapr:validationData": {
+                "$ref": "#/$defs/validationData"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "@type": {
+                "const": "oapr:Rfc3161TimeStampToken"
+              },
+              "oapr:anchorStatus": {
+                "const": "oapr:Complete"
+              }
+            },
+            "required": ["@type", "oapr:anchorStatus"]
+          },
+          "then": {
+            "properties": {
+              "oapr:timeStampToken": true,
+              "oapr:attestedTime": true
+            },
+            "required": ["oapr:timeStampToken", "oapr:attestedTime"]
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    }
+  }
+}

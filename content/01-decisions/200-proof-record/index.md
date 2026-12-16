@@ -4,7 +4,7 @@ modified: 2026-12-15
 ---
 # Proof record
 
-Authentic Memory creates proof records that attest to a fact in the real world. In this case the existence of a digital file, byte by byte, at a particular point in time.
+Authentic Memory creates proof records that attest to a fact in the real world. In this case the pre-existence of a digital file, byte by byte, at a particular point in time.
 
 The proof record is serialized as a JSON record ([ADR-399](../300-tech-stack/ADR-399-json-schema-linked-data.md)).
 

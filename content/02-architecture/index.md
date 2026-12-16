@@ -7,7 +7,7 @@ This document provides several viewpoints from which to understand how the syste
 
 # System Architecture Document
 
-Version 2.1 · 14 December 2026
+Version 2.1 · 15 December 2026
 
 ## 1. Introduction
 
@@ -33,7 +33,7 @@ It follows ISO/IEC/IEEE 42010. Each viewpoint section names the concerns it addr
 | GAMI Verify, independent CLI verifier | `authenticmemory/gami-cli-verifier` | 0.4.3 | Built, released |
 | Deployment code | `authenticmemory/gami-infra` | not stated | Built; production path disputed |
 | GAMI Local, workstation app for the sovereign path | `authenticmemory/gami-local` | 0.1.0 | In development, not production-ready |
-| Proof record format | GPR v1 in code; **OAPR v1** as draft | v1 / OAPR v1 draft | v1 built; OAPR v1 not implemented |
+| Proof record format | GPR v1 in code; **OAPR v1** approved ([ADR-120](../01-decisions/200-proof-record/ADR-120-OAPR.md)) | GPR v1 / OAPR v1.0 | GPR v1 built; OAPR v1 not implemented |
 | Public website and documentation | Astro site on Netlify; static docs on GitHub Pages | — | Built, live |
 
 Out of scope: the institutions' own preservation systems, the OpenTimestamps calendars, Bitcoin, the time-stamping authorities and the EU trusted lists. They appear as external actors.
@@ -59,14 +59,14 @@ These are the principles the stack is built on. Each comes from the product visi
 | 1 | **Files never leave the institution.** Only hashes, identifiers and chosen metadata are sent. | No upload path for content exists anywhere in the stack. | ADR-009-read-only-post-ingestion-integration.md) |
 | 2 | **Read-only towards preservation systems.** | Integration is by exported manifest. Write-back is an institution-side act. | ADR-009-read-only-post-ingestion-integration.md) |
 | 3 | **Authentic Memory is not on the validity path.** A proof must verify with the file, the record, the institution's key and public anchor data. | Discovery (the index) is kept apart from validity (the record). An independent verifier must exist. | 
-| 4 | **The institution is its own trust root.** Keys live on hardware it holds; identity is published on its own domain. | Authentic Memory never holds a private key. OAPR v1 makes `custodian` a required DID. | 
-| 5 | **Authority from the institution, time from the anchors.** | Anchors sit in `anchoring`, outside both canonical forms, and can be added without re-signing. | 
+| 4 | **The institution is its own trust root.** Keys live on hardware it holds; identity is published on its own domain. | Authentic Memory never holds a private key. OAPR v1 requires the custodian's DID, in `prov:wasAttributedTo`. | 
+| 5 | **Authority from the institution, time from the anchors.** | Anchors sit in `oapr:timestamp`, outside both canonical forms, and can be added without re-signing. | 
 | 6 | **A proof record attests conformity, not truth.** It proves integrity, attestation, inclusion and existence in time, and nothing about content or authorship. | Verifier output separates what is proven from what the custodian declares. | 
-| 7 | **Independent witnesses, each named with its trust basis.** Copies of one trace are one witness. | Every anchor entry names `trust_basis` and `relies_on`. The verifier reports each anchor on its own line and never merges them. | 
+| 7 | **Independent witnesses, each named with its trust basis.** Copies of one trace are one witness. | Every anchor entry names `oapr:trustBasis` and `oapr:reliesOn`. The verifier reports each anchor on its own line and never merges them. | 
 | 8 | **Evidence outranks the fields that describe it.** | Where a token or `.ots` proof and its descriptive fields disagree, the verifier believes the evidence. | 
-| 9 | **Append-only evidence.** A signed form is never changed. | Corrections are new records that name their predecessor in `parent`; withdrawal is a separate signed notice. | 
-| 10 | **Every digest and signature names its algorithm.** | One digest shape, `{algorithm, value}`, plus `tree_algorithm` for Merkle trees, so algorithms can be renewed without a format break. | 
-| 11 | **Verification never depends on JSON-LD.** | The short-key JSON is what is signed and checked. The namespaced form is a linked-data view. | 
+| 9 | **Append-only evidence.** A signed form is never changed. | Corrections are new records that name their predecessor in `prov:wasRevisionOf`. | 
+| 10 | **Every digest and signature names its algorithm.** | One digest shape, with the hash function as its `@type` and the digest in `rdf:value`, plus `oapr:treeAlgorithm` for Merkle trees, so algorithms can be renewed without a format break. | 
+| 11 | **Verification never depends on JSON-LD.** | Signatures and timestamps are checked over the record's JSON bytes, with its namespaced names exactly as written. Format validation is reported separately. | 
 | 12 | **Open standards, open source.** | Published specification, portable per-file proof, permissive licences. | 
 | 13 | **Procedure over technology.** A digital signature alone is not enough over the long term. | The record carries identity and custody as signed data and is evidence toward the InterPARES requirements, not a certificate of authenticity. | 
 
@@ -461,148 +461,133 @@ erDiagram
 erDiagram
     PROOF_RECORD ||--|| FILE : "subject"
     PROOF_RECORD ||--|| ATTESTATION_PROOF : "proof"
-    PROOF_RECORD ||--o| ANCHORING : "anchoring, outside both forms"
-    PROOF_RECORD |o--o| PROOF_RECORD : "parent replaces"
-    WITHDRAWAL_NOTICE }o--|| PROOF_RECORD : "withdraws"
+    PROOF_RECORD ||--o| COMMITMENT : "commitment, outside both forms"
+    PROOF_RECORD ||--o{ TIMESTAMP : "timestamp, outside both forms"
+    PROOF_RECORD |o--o| PROOF_RECORD : "wasRevisionOf"
     ANCHOR_SET }o..o{ PROOF_RECORD : "matches by anchored value"
+    ANCHOR_SET ||--|{ TIMESTAMP : "timestamp"
 
-    FILE ||--|{ IDENTIFIER : "identifiers"
-    FILE ||--|{ FIXITY_ENTRY : "fixity, one equals file_hash"
-    FILE ||--o| FORMAT_DETAIL : "format_detail"
-    FILE ||--o| CUSTODY : "custody"
-    CUSTODY ||--o| COLLECTION : "collection"
-    CUSTODY ||--o| EXPORT : "export"
-    CUSTODY ||--o{ EVENT : "events"
-    FILE ||--o{ DESCRIPTION_BLOCK : "descriptions"
+    FILE ||--o{ IDENTIFIER : "identifier"
+    FILE ||--|{ FIXITY_ENTRY : "fixity, one equals fileHash"
+    FILE ||--o| FILE_FORMAT : "format"
+    FILE ||--o| COLLECTION : "isPartOf"
+    FILE ||--o| SOURCE_RECORD : "provenance"
+    FILE ||--o{ EVENT : "used by"
+    FILE ||--o{ DESCRIPTION_BLOCK : "description"
 
-    EVENT ||--|| IDENTIFIER : "identifier"
-    EVENT }o--o| SOFTWARE_AGENT : "source_system"
-    FIXITY_ENTRY }o--o| SOFTWARE_AGENT : "computed_by"
+    EVENT ||--o{ IDENTIFIER : "identifier"
+    EVENT }o--o| SOFTWARE_AGENT : "wasAssociatedWith, executed by"
+    FIXITY_ENTRY }o--o| SOFTWARE_AGENT : "creator"
     DESCRIPTION_BLOCK ||--o| CONTENT_COMMITMENT : "encrypted or withheld"
 
-    ANCHORING ||--|| COMMITMENT : "commitment"
-    ANCHORING ||--|{ ANCHOR_ENTRY : "timestamps"
-    ANCHOR_SET ||--|{ ANCHOR_ENTRY : "timestamps"
-    ANCHOR_ENTRY ||--o{ RENEWAL : "renewals"
-
     PROOF_RECORD {
-        uri context "versioned, frozen"
+        uri context "one fixed address"
         string id "urn:uuid"
         string type "ProofRecord"
-        string custodian "DID, required"
-        string parent "nullable"
+        string wasAttributedTo "custodian DID, required"
     }
     FILE {
-        string file_hash "sha256 + 64 hex"
-        string filename
-        int size_bytes
-        string format "MIME type"
-        map metadata "declared"
+        string fileHash "sha256 + 64 hex"
+        string originalName
+        string size "digits as text"
+        string hasMimeType
+        map declaredMetadata "declared"
     }
     IDENTIFIER {
-        string scheme
+        string propertyID
         string value
-        string origin "source or generated"
+        string identifierOrigin "source or generated"
     }
     FIXITY_ENTRY {
-        string checksum_type "sha256 sha3-256 md5"
+        string type "sha256 sha3-256 md5 and others"
         string value
     }
-    FORMAT_DETAIL {
+    FILE_FORMAT {
         string label
         string version
-        uri registry "PRONOM"
+        uri exactMatch "PRONOM"
     }
     EVENT {
         string id "urn:uuid"
-        string type "accession ingestion fixity_check"
-        datetime ended_at "or ended_on"
-        string outcome "success fail"
+        string type "Library of Congress code"
+        datetime endedAtTime "or date"
+        string outcome "success failure warning"
     }
     DESCRIPTION_BLOCK {
         string label "always public"
-        string format
-        uri conforms_to
+        string hasMimeType
+        uri conformsTo
         json content "public only"
-        string content_encrypted "JWE"
+        json contentEncrypted "JWE"
     }
     CONTENT_COMMITMENT {
-        string method "hmac-sha256"
+        string commitmentMethod "HMAC based"
         string value
     }
     ATTESTATION_PROOF {
         datetime created
-        string key_id "DID URL"
+        string verificationMethod "DID URL"
         string signature "ed25519"
-        string batch_id
-        string tree_algorithm "sha256"
-        string merkle_root "signing tree"
+        string batchId
+        string treeAlgorithm "sha256"
+        string merkleRoot "signing tree"
+        list merklePath
     }
     COMMITMENT {
-        digest document_digest "algorithm + value"
-        string tree_algorithm "sha256"
-        string merkle_root "anchored value"
-        list merkle_path
+        digest documentDigest "type + value"
+        string treeAlgorithm "sha256"
+        string merkleRoot "anchored value"
+        list merklePath
     }
-    ANCHOR_ENTRY {
+    TIMESTAMP {
         string id "urn:uuid"
         string type "OpenTimestampsProof or Rfc3161TimeStampToken"
-        string status "pending or complete"
-        string trust_basis "public-blockchain, trusted-third-party, qualified"
-        list relies_on "bitcoin, x509-pki, eu-trusted-list"
-        datetime submitted_at
-        datetime attested_time
+        string anchorStatus "Pending or Complete"
+        string trustBasis
+        list reliesOn
+        datetime dateSubmitted
+        datetime attestedTime
         duration accuracy
-        bytes ots_proof "detached .ots"
-        bytes token "DER TimeStampToken"
-    }
-    RENEWAL {
-        string covers
-        datetime attested_time
-    }
-    WITHDRAWAL_NOTICE {
-        string type "opr-withdrawal"
-        string withdraws "urn:uuid"
-        string withdrawal_reason
+        bytes otsProof "detached .ots"
+        bytes timeStampToken "DER"
     }
     ANCHOR_SET {
-        string type "gami-anchor-set"
-        string anchored_value
-        string batch_id
+        string type "AnchorSet"
+        string anchoredValue
     }
 ```
 
-*Figure 4. Entities of OAPR v1 as revised in December 2026. Attribute lists are abridged to the fields that carry the design.*
+*Figure 4. Entities of OAPR v1.0. Names are shown without their prefixes, and attribute lists are abridged. The [JSON Schema](../01-decisions/200-proof-record/OAPR-v1.0/01-schema.md) has the full definition.*
 
 What OAPR v1 changes from GPR v1:
 
 | Area | GPR v1 as built | OAPR v1 |
 |---|---|---|
-| Identity of the record | `type: gami-proof`, `schema: v1` | `type: ProofRecord`; the version is carried by the context address |
-| Custodian | Only inside `proof.key_id` | `custodian`, a DID, required |
-| Fixity | One `file_hash` | `file_hash` kept, plus a PREMIS `fixity` list that must contain one entry equal to it and may add SHA3-256 and others |
-| File | Hash and filename | Required `identifiers` (each with `origin`: source or generated), `size_bytes`, `format`, `format_detail` linking PRONOM |
-| Custody | None | Optional `collection`, `export` and `events` imported from the source system, each event with an identifier |
-| Description | Flat map, all public | Description blocks, each public, encrypted (JWE, with a mandatory `content_commitment`) or withheld (HMAC commitment) |
-| Signature | `proof` holds signature and timestamp | `proof` is an `AttestationProof` and holds the signature only, with `tree_algorithm` |
-| Anchors | One `proof.timestamp`, OpenTimestamps only | Top-level `anchoring`: one `commitment` and a `timestamps` list of typed entries |
-| Anchor evidence | Base64 `ots_data` | Ecosystem-native evidence: `ots_proof` holds the detached `.ots` bytes, `token` holds the DER TimeStampToken |
-| Digests | Prefixed strings | One shape, `{algorithm, value}`, for every new digest |
-| Correction | `parent` written, never read | `parent` names the replaced record; a separate signed withdrawal notice with a reason from six values |
-| Old records | — | A v1 batch gets its second anchor in a separate anchor-set file that names the batch's anchored value |
-| Vocabulary | A context that matches 10 of 25 terms | A JSON-LD 1.1 context with scoped, protected terms, mapping 91 properties to 12 vocabularies |
+| Identity of the record | `type: gami-proof`, `schema: v1` | `@type: oapr:ProofRecord`; the version is carried by the context address |
+| Custodian | Only inside `proof.key_id` | `prov:wasAttributedTo`, a DID, required |
+| Fixity | One `file_hash` | `oapr:fileHash`, plus a `premis:fixity` list that must contain one entry equal to it and may add SHA3-256 and others |
+| File | Hash and filename | Optional `premis:identifier` (with its origin: source or generated), `premis:size`, `ebucore:hasMimeType`, and `dcterms:format` linking PRONOM |
+| Custody | None | Optional collection (`dcterms:isPartOf`), source (`dcterms:provenance`) and events imported from the source system, each event with a `urn:uuid` |
+| Description | Flat map, all public | Description blocks, each public, encrypted (JWE, with a mandatory `oapr:contentCommitment`) or withheld (HMAC commitment) |
+| Signature | `proof` holds signature and timestamp | `sec:proof` is an `oapr:AttestationProof` and holds the signature only, with its signing tree |
+| Anchors | One `proof.timestamp`, OpenTimestamps only | Two top-level members: one `oapr:commitment` and an `oapr:timestamp` list of typed entries |
+| Anchor evidence | Base64 `ots_data` | Ecosystem-native evidence: `oapr:otsProof` holds the detached `.ots` bytes, `oapr:timeStampToken` holds the DER TimeStampToken |
+| Digests | Prefixed strings | One shape, `@type` and `rdf:value`, for every new digest |
+| Correction | `parent` written, never read | `prov:wasRevisionOf` names the replaced record. There is no withdrawal notice. |
+| Old records | — | A v1 batch gets its second anchor in a separate `oapr:AnchorSet` document that names the batch's anchored value |
+| Vocabulary | A context that matches 10 of 25 terms | A [JSON-LD 1.1 context](../01-decisions/200-proof-record/OAPR-v1.0/02-context.md) that covers every name in the approved example |
 
 **The two canonical forms and the anchored value.** This is the part of the format most often misread.
 
 | Step | Bytes | Result |
 |---|---|---|
-| Signed form | The record without `anchoring`, without the signature and WebAuthn fields and without the batch fields, serialised with JCS (RFC 8785) | SHA-256 gives the signing leaf |
-| Signing tree | Leaves of one signing batch | Root is `proof.merkle_root` and is the WebAuthn challenge |
-| Timestamp form | The whole record without `anchoring`, serialised with JCS | SHA-256 gives `commitment.document_digest` |
-| Stamping tree | Document digests of one stamping batch | Root is `commitment.merkle_root`, the **anchored value** |
-| Anchors | Each entry in `timestamps` | Each attests the anchored value on its own. For a record stamped alone, the anchored value is the document digest. |
+| Signed form | The record without `oapr:commitment` and `oapr:timestamp`, and without the signature, WebAuthn and batch members of `sec:proof`, serialised with JCS (RFC 8785) | SHA-256 gives the signing leaf |
+| Signing tree | Leaves of one signing batch | Root is `oapr:merkleRoot` in `sec:proof` and is the WebAuthn challenge |
+| Timestamp form | The whole record without `oapr:commitment` and `oapr:timestamp`, serialised with JCS | SHA-256 gives `oapr:documentDigest` |
+| Stamping tree | Document digests of one stamping batch | Root is `oapr:merkleRoot` in `oapr:commitment`, the **anchored value** |
+| Anchors | Each entry in `oapr:timestamp` | Each attests the anchored value on its own. For a record stamped alone, the anchored value is the document digest. |
 
-The timestamp form covers the signature; the signature does not cover the anchors. That is what lets a second anchor, or a renewal, be added to records already signed.
+The timestamp form covers the signature; the signature does not cover the anchors. That is what lets a second anchor be added to records already signed.
 
 ![Figure 3a: Three nested boxes: signed form, signature, anchors](./assets/fig-03a-what-each-layer-covers.svg)
 
@@ -614,54 +599,58 @@ Every anchor entry names what it is, how far along it is, and what it relies on:
 
 | Field | Meaning |
 |---|---|
-| `id` | A `urn:uuid`, so other entries and renewals can refer to it |
-| `type` | `OpenTimestampsProof` or `Rfc3161TimeStampToken`; an entry of an unknown type carries its own `@context` |
-| `status` | `pending` or `complete` |
-| `trust_basis` | `public-blockchain`, `trusted-third-party` or, for an eIDAS-qualified token, a qualified basis |
-| `relies_on` | What must hold for the entry to count: `bitcoin`, `x509-pki`, `eu-trusted-list` |
-| `submitted_at`, `attested_time`, `accuracy` | When it was sent, the time it attests, and the stated precision (Bitcoin: `PT2H`) |
-| `ots_proof` or `token` | The evidence itself, in the form its own ecosystem's tools read |
-| `qualified_claim` | `false` for FreeTSA tokens; the verifier labels them "trusted third party" |
-| `renewals` | Later anchors over the same value with stronger algorithms |
+| `@id` | A `urn:uuid`, so the entry can be referred to |
+| `@type` | `oapr:OpenTimestampsProof` or `oapr:Rfc3161TimeStampToken`. The schema accepts no other type, so a new kind of anchor needs a new schema version. |
+| `oapr:anchorStatus` | `oapr:Pending` or `oapr:Complete` |
+| `oapr:trustBasis` | `oapr:PublicBlockchain`, `oapr:TrustedThirdParty` or, for an eIDAS-qualified token, `oapr:QualifiedTrustService` |
+| `oapr:reliesOn` | What must hold for the entry to count, such as `oapr:Bitcoin` or `oapr:X509Pki` |
+| `dcterms:dateSubmitted`, `oapr:attestedTime`, `oapr:accuracy` | When it was sent, the time it attests, and the stated precision (Bitcoin: `PT2H`) |
+| `oapr:otsProof` or `oapr:timeStampToken` | The evidence itself, in the form its own ecosystem's tools read |
+| `oapr:qualifiedClaim` | Stated on the authority (`prov:wasAttributedTo`). `false` for FreeTSA tokens; the verifier labels them "trusted third party" |
+| `oapr:validationData` | For a token: the certificates and revocation evidence behind it |
 
-**The dual-anchor profile.** A record is **complete** when it has at least one complete Bitcoin anchor and at least one complete anchor that does not rely on Bitcoin. A record whose token is complete and whose Bitcoin proof is still pending is **issued**: it can be published, and it states a time, but it is not yet complete. The profile is a rule over the record, not part of the record's syntax, so records that hold only one anchor remain valid OAPR.
+**The dual-anchor profile.** A record is **complete** when it has at least one complete Bitcoin anchor and at least one complete anchor that does not rely on Bitcoin. A record whose token is complete and whose Bitcoin proof is still pending is **issued**: it can be published, and it states a time, but it is not yet complete. The profile is a rule over the record, not part of the record's syntax, so records that hold only one anchor remain valid OAPR. The v1.0 schema does not check the profile; a verifier has to.
+
+**Renewal.** OAPR v1.0 has no member for renewing an anchor. A later timestamp over the same anchored value can be added to the list. A renewal that covers an earlier token, as [ADR-030](../01-decisions/000-anchoring/ADR-030-eidas-rfc-3161-time-anchor.md) plans, has no defined form yet.
 
 **Two releases of the second anchor** ([ADR-030](../01-decisions/000-anchoring/ADR-030-eidas-rfc-3161-time-anchor.md), interim plan):
 
 | Release | Authority | Entry | State |
 |---|---|---|---|
-| RFC 3161 v1 | FreeTSA, rate-limited to 1 request per second, revocation by CRL | `trust_basis: trusted-third-party`, `qualified_claim: false` | In progress on a branch. FreeTSA answered every request with HTTP 500 on 9 December 2026. |
-| RFC 3161 v2 | An eIDAS-qualified authority: Disig primary, Izenpe standby (proposed) | Qualified, with a trusted-list snapshot digest | Planned; committed for 31 December 2026 |
+| RFC 3161 v1 | FreeTSA, rate-limited to 1 request per second, revocation by CRL | `oapr:TrustedThirdParty`, `oapr:qualifiedClaim: false` | In progress on a branch. FreeTSA answered every request with HTTP 500 on 9 December 2026. |
+| RFC 3161 v2 | An eIDAS-qualified authority: Disig primary, Izenpe standby (proposed) | `oapr:QualifiedTrustService`, with a trusted-list snapshot digest | Planned; committed for 31 December 2026 |
 
 ADR-030 delivers this in two stages. **Stage A** writes anchor-set files beside the v1 records the service still issues. **Stage B** adds the OAPR v1 writer, which puts the entries into the record itself.
 
 ### 4.3 Vocabulary, Context and Validation
 
-**Vocabulary layers.** PROV-O supplies entity, activity and agent. PREMIS 3 with the Library of Congress vocabularies supplies file, event, fixity, identifier and format. DCMI, EBU Core (`ebucore:hasMimeType`), SKOS and schema.org fill the rest, and the W3C Security vocabulary covers the proof. The `oapr:` namespace adds only record, proof, commitment and anchor terms. In the 2.0.2 draft it was `opr:`. C2PA is not a layer: a manifest is evidence a record may refer to by hash.
+**Vocabulary layers.** PROV-O supplies entity, activity and agent. PREMIS 3 with the Library of Congress vocabularies supplies file, event, fixity, identifier and format. DCMI, EBU Core (`ebucore:hasMimeType`), SKOS and schema.org fill the rest, and the W3C Security vocabulary covers the proof. The `oapr:` namespace adds only record, proof, commitment and anchor terms. C2PA is not a layer: a manifest is evidence a record may refer to by hash.
 
 ![Figure 4a: Three stacked vocabulary layers with C2PA beside them](./assets/fig-04a-vocabulary-layers.svg)
 
 *Figure 4a. The vocabulary layers. C2PA stands beside the stack and is not part of it.*
 
-**Short keys are signed; namespaced keys are a view.** The record is signed and checked in its short-key JSON form. The context maps each key to its namespaced property, so a linked-data consumer can expand it. The compliance report found the December sample to be sound JSON-LD (393 statements). It also found that the namespaced form hides typos and that the draft context needs four repairs. The context's placeholder address, `https://authenticmemory.org/ns/oapr/draft-2026-12`, returns 404.
+**One form, signed as written.** OAPR v1.0 uses namespaced names, such as `premis:size`, and the record is signed and checked with those names. There is no separate short-key form. The [context](../01-decisions/200-proof-record/OAPR-v1.0/02-context.md) binds each prefix to its vocabulary and gives the type of values that are not plain text. In a test of the approved example, all 78 names survived expansion, giving 394 statements.
 
-**Context rules** (from the context drift report):
+JSON-LD alone would hide typing mistakes: a misspelt name such as `oapr:fileHsh` expands as if it were a new property. The closed JSON Schema rejects it. This is why both checks are needed ([ADR-399](../01-decisions/300-tech-stack/ADR-399-json-schema-linked-data.md)).
 
-- Terms are scoped and protected, so one record cannot redefine another's keys.
+**Context rules:**
+
+- The schema fixes `@context` to one address, so a record cannot add a context of its own or redefine a name.
 - Contexts are immutable and versioned, and verifiers bundle them instead of fetching them at check time.
-- Every entry in a list carries an `id`. A `timestamps` list may hold a reference to an entry stored elsewhere, such as an anchor set.
-- Mutation rules are exact: only `anchoring` may change after signing, and only by adding entries, completing a pending entry or adding renewals.
+- Every timestamp carries an `@id`, and is held in full. A record cannot point to a timestamp stored elsewhere.
+- Mutation rules are exact: only `oapr:commitment` and `oapr:timestamp` may change after signing, and only by adding them, adding entries or completing a pending entry.
 
-**Validation in four stages.** There is no real OAPR JSON Schema yet. The 2.0.2 schema rejects all six December samples. In the compliance test, JSON-LD processing caught 1 of 10 damaged copies of a record, and a trial JSON Schema caught 9. The report proposes:
+**Validation in four stages.** The [JSON Schema](../01-decisions/200-proof-record/OAPR-v1.0/01-schema.md) is approved, and the approved example is valid against it. The software that applies it is not built. In an earlier compliance test, JSON-LD processing caught 1 of 10 damaged copies of a record, and a trial JSON Schema caught 9. Validation has four stages:
 
 | Stage | Checks | At signing | At verification |
 |---|---|---|---|
-| 1. JSON | Parses, UTF-8, no duplicate keys | Blocks | Advisory |
-| 2. JSON Schema | Required members, types, enumerations | Blocks | Advisory |
-| 3. Consistency | Fixity contains `file_hash`; digests agree; entry ids unique; profile rules | Blocks | Advisory |
-| 4. JSON-LD | Expands without loss against the bundled context | Blocks | Advisory |
+| 1. JSON | Parses, UTF-8, no duplicate keys | Blocks | Required, reported |
+| 2. JSON Schema | Required members, types, enumerations | Blocks | Required, reported |
+| 3. Consistency | Fixity contains `oapr:fileHash`; digests agree; each `@id` names one thing; profile rules | Blocks | Required, reported |
+| 4. JSON-LD | Expands without loss against the bundled context | Blocks | Required, reported |
 
-Rules have stable IDs (`OAPR-S-nnn` for schema, `OAPR-C-nnn` for consistency) and ship as one package, `@authenticmemory/oapr-validate`, shared by the builder, the portal verifier and gami-verify. At verification the stages are advisory, because a record that fails a schema rule may still carry a valid signature and valid anchors, and the verifier must report those.
+Rules have stable IDs (`OAPR-S-nnn` for schema, `OAPR-C-nnn` for consistency) and ship as one package, `@authenticmemory/oapr-validate`, shared by the builder, the portal verifier and gami-verify. Every verifier runs the stages and reports the result on its own line. A failure never changes the signature or anchor results, because a record that breaks a schema rule may still carry a valid signature and valid anchors, and the verifier must report those.
 
 **Other data objects**
 
@@ -671,9 +660,8 @@ Rules have stable IDs (`OAPR-S-nnn` for schema, `OAPR-C-nnn` for consistency) an
 | Submission package | `manifest.json` plus `records.csv` or `records.xlsx` | Institution, then portal |
 | DID log | `did.jsonl`, hash-chained, with pre-rotation | Institution domain; a copy in `did_log_entries` |
 | Detached timestamp | `.ots` file | Portal, institution |
-| Time-stamp token | DER `.tsr` or the `token` member | Portal (once per batch), institution, record |
-| Anchor-set file | `gami-anchor-set` JSON for a v1 batch | Portal, `/api/public/anchor-sets/…` |
-| Withdrawal notice | Signed and anchored `opr-withdrawal` JSON | Institution, portal |
+| Time-stamp token | DER `.tsr` or the `oapr:timeStampToken` member | Portal (once per batch), institution, record |
+| Anchor-set file | JSON for a v1 batch: `gami-anchor-set` on the RFC 3161 branch, to become `oapr:AnchorSet` | Portal, `/api/public/anchor-sets/…` |
 | Trusted-list snapshot | Archived XML and its digest | Portal, trust-list steward |
 
 ### 4.4 Database Decisions
@@ -682,14 +670,14 @@ Rules have stable IDs (`OAPR-S-nnn` for schema, `OAPR-C-nnn` for consistency) an
 - **Queue:** pg-boss in the same database ([ADR-320](../01-decisions/300-tech-stack/ADR-320-worker-process-pg-boss-queue.md)), so a job and the rows it changes can be committed together.
 - **Object storage:** a private S3-compatible bucket at Hetzner (Falkenstein) for bulk uploads and backups ([ADR-325](../01-decisions/300-tech-stack/ADR-325-object-storage-presigned-bulk-upload.md)).
 - **Caching Strategy:** no cache layer. DID resolution is cached inside the verification engine. Contexts are to be bundled with verifiers.
-- **Retention:** records are meant to be permanent. Withdrawal does not delete; it adds a notice.
+- **Retention:** records are meant to be permanent. OAPR v1.0 has no way to withdraw a record without replacing it.
 - **Sizing (design estimates):** 1 to 3 KB per v1 record. An OAPR record with a full custody history is larger; token evidence is stored once per batch, not per record.
 
 ### 4.5 What a Record Proves
 
 | Claim | Evidence in the record | Limit |
 |---|---|---|
-| Integrity | SHA-256 of the file, repeated in `fixity` | Exact bytes only |
+| Integrity | SHA-256 of the file, repeated in `premis:fixity` | Exact bytes only |
 | Attestation | Ed25519 signature by a key in the custodian's DID log | The link from key to institution rests on control of a domain |
 | Inclusion | The two Merkle paths | None |
 | Existence in time | Each anchor entry, checked on its own | A bound: no later than the attested time. Bitcoin to about two hours; a token to its stated accuracy. |
@@ -881,11 +869,11 @@ sequenceDiagram
         Pub-->>RB: Not found, which is not a verdict of fake
     else Record found
         DB-->>Eng: Record and anchor evidence
-        Eng->>Eng: 0. Validate: JSON, schema, consistency (advisory)
-        Eng->>Eng: 1. File hash equals subject.file_hash
+        Eng->>Eng: 0. Validate: JSON, schema, consistency, JSON-LD (reported apart)
+        Eng->>Eng: 1. File hash equals the hash in the record
         Eng->>Eng: 2. Signed form, leaf, signing path to root
         Eng->>Eng: 3. Root equals WebAuthn challenge, verify Ed25519
-        Eng->>Domain: 4. Resolve key_id, check key status
+        Eng->>Domain: 4. Resolve the signing key, check key status
         Domain-->>Eng: did.jsonl
         Eng->>Eng: 5. Timestamp form, document digest, stamping path to anchored value
         par Each anchor on its own
@@ -932,7 +920,7 @@ sequenceDiagram
 | Record to time, authority | RFC 3161 token: nonce, imprint, chain, revocation, trusted-list status at issuance | In progress |
 | Authority to qualified status | Trusted-list snapshot archived and its digest stored; a trust-list steward | Planned for RFC 3161 v2 |
 | Verifier result to reader | Per-check results, proven and declared kept apart | Partial. Gating the top-level result on key status was rated critical (T-02). |
-| Record to linked-data consumer | Frozen, bundled, protected contexts | Proposed. The v1 context is inaccurate; the OAPR context address returns 404. |
+| Record to linked-data consumer | Frozen, bundled contexts at one fixed address | The OAPR v1.0 context is approved, but its address returned 404 on 15 December 2026. The GPR v1 context is inaccurate. |
 
 ![Figure 7b: Institution, key, record and time joined in a row, with a red link from the record down to the reader](./assets/fig-07b-four-links-of-trust.svg)
 
@@ -941,10 +929,10 @@ sequenceDiagram
 - **Privacy:**
   - No content is stored. Public records still disclose holdings.
   - OAPR v1 lets each description block be public, encrypted or withheld. Labels are always public, so the label itself must not carry personal data.
-  - A withdrawal notice with reason `published-in-error` or `no-longer-held` stops a record being shown as current. It cannot recall copies already made.
+  - A record published in error can be replaced by a corrected one, but OAPR v1.0 cannot mark it as withdrawn. Copies already made cannot be recalled.
 - **Cryptographic lifetime:**
   - Ed25519 is not quantum-safe. Each anchor bounds the damage, because a later forgery cannot be placed before the attested time.
-  - `renewals` hold later anchors with stronger algorithms; SHA3-256 can already appear in `fixity` ([ADR-100](../01-decisions/100-cryptography/ADR-100-sha256-file-fingerprint.md)).
+  - Later anchors can be added to a signed record. How a renewal with stronger algorithms is recorded is still open (section 4.2). SHA3-256 can already appear in `premis:fixity` ([ADR-100](../01-decisions/100-cryptography/ADR-100-sha256-file-fingerprint.md)).
   - A qualified token's presumption lasts while it can be validated, so chain, revocation and trusted-list evidence are kept and renewal is planned.
 
 ## 7. Performance & Concurrency Viewpoint (ISO 42010)
@@ -970,9 +958,8 @@ stateDiagram-v2
     Anchoring --> Issued: token complete, Bitcoin pending
     Issued --> Complete: Bitcoin complete
     Anchoring --> Complete: both complete
-    Complete --> Renewed: renewal added (PLANNED)
-    Complete --> Replaced: successor names it in parent
-    Complete --> Withdrawn: signed withdrawal notice
+    Complete --> Renewed: renewal added (PLANNED, no form in v1.0)
+    Complete --> Replaced: successor names it in wasRevisionOf
 
     note right of Issued
         Publishable, with a time.
@@ -981,7 +968,7 @@ stateDiagram-v2
     note right of Complete
         At least one complete Bitcoin anchor and
         one complete anchor that does not rely on Bitcoin.
-        Only anchoring may change from here.
+        Only the timestamps may change from here.
     end note
 ```
 

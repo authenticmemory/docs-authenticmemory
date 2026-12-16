@@ -1,0 +1,575 @@
+{
+  "@context": "https://authenticmemory.org/ns/oapr/v1/oapr.jsonld",
+  "@id": "urn:uuid:ce5ae46c-bb6d-465e-973a-dc9cf7864c10",
+  "@type": "oapr:ProofRecord",
+  "prov:wasAttributedTo": "did:webvh:QmVrTipCDw1UuYUeMkk67xoWm9GxfGT7dKXj7eRNrkTrVG:archive.example.org",
+  "oapr:subject": {
+    "@id": "urn:uuid:f3b1c2d4-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+    "oapr:fileHash": "sha256:b3a0abb7bd678b30b0950f2d8e36a91319f710f8eca95452999639f066a34f8a",
+    "premis:originalName": "EMA-1945-0412_0007.png",
+    "oapr:declaredMetadata": {
+      "relative_path": "objects/1945-0412/EMA-1945-0412_0007.png",
+      "mtime_utc": "2014-05-12T09:31:07Z",
+      "manifest_row": "7"
+    },
+    "premis:size": "31846127",
+    "ebucore:hasMimeType": "image/png",
+    "dcterms:format": {
+      "@type": "dcterms:FileFormat",
+      "rdfs:label": "Portable Network Graphics",
+      "premis:version": "1.2",
+      "skos:exactMatch": "http://www.nationalarchives.gov.uk/PRONOM/fmt/13"
+    },
+    "premis:fixity": [
+      {
+        "@type": "hashfn:sha256",
+        "rdf:value": "b3a0abb7bd678b30b0950f2d8e36a91319f710f8eca95452999639f066a34f8a",
+        "dcterms:creator": {
+          "@type": "premis:SoftwareAgent",
+          "premis:identifier": {
+            "sdo:propertyID": "software",
+            "rdf:value": "gami-hash/1.3.0",
+            "oapr:identifierOrigin": "oapr:GeneratedOnImport"
+          },
+          "foaf:name": "gami-hash",
+          "premis:version": "1.3.0"
+        }
+      },
+      {
+        "@type": "oapr:sha3-256",
+        "rdf:value": "a8e04bd27f12f2455953f983371056ac495d19e38a3827281e1518926f81944f",
+        "dcterms:creator": {
+          "@type": "premis:SoftwareAgent",
+          "premis:identifier": {
+            "sdo:propertyID": "software",
+            "rdf:value": "gami-hash/1.3.0",
+            "oapr:identifierOrigin": "oapr:GeneratedOnImport"
+          },
+          "foaf:name": "gami-hash",
+          "premis:version": "1.3.0"
+        }
+      }
+    ],
+    "premis:identifier": [
+      {
+        "sdo:propertyID": "archivematica-file-uuid",
+        "rdf:value": "f3b1c2d4-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+        "oapr:identifierOrigin": "oapr:FromSourceSystem"
+      },
+      {
+        "sdo:propertyID": "reference-code",
+        "rdf:value": "EMA/1945-0412/7",
+        "oapr:identifierOrigin": "oapr:FromSourceSystem"
+      },
+      {
+        "sdo:propertyID": "ark",
+        "rdf:value": "ark:/99999/fk4x07q2z",
+        "oapr:identifierOrigin": "oapr:FromSourceSystem"
+      }
+    ],
+    "dcterms:isPartOf": {
+      "@type": "dcmitype:Collection",
+      "premis:identifier": [
+        {
+          "sdo:propertyID": "reference-code",
+          "rdf:value": "EMA/1945-0412"
+        },
+        {
+          "sdo:propertyID": "atom-slug",
+          "rdf:value": "registry-office-files-1942-1945"
+        }
+      ],
+      "dcterms:title": "Registry office files, 1942-1945",
+      "oapr:levelOfDescription": "series"
+    },
+    "dcterms:provenance": {
+      "prov:wasAttributedTo": {
+        "@type": "premis:SoftwareAgent",
+        "premis:identifier": {
+          "sdo:propertyID": "software",
+          "rdf:value": "Archivematica/1.17",
+          "oapr:identifierOrigin": "oapr:GeneratedOnImport"
+        },
+        "foaf:name": "Archivematica",
+        "premis:version": "1.17",
+        "sdo:url": "https://preservation.archive.example.org"
+      },
+      "dcterms:identifier": "AIP 2a1c9e04-77b0-4f6c-9d1e-5c0a8b7d6e3f",
+      "oapr:sourcePath": "METS.2a1c9e04-77b0-4f6c-9d1e-5c0a8b7d6e3f.xml",
+      "prov:generatedAtTime": "2026-11-25T08:00:00Z",
+      "premis:fixity": {
+        "@type": "hashfn:sha256",
+        "rdf:value": "4cb5506b97404b2bb879d6138f8ed8a927a79fae622165c4d0dc901462845860"
+      }
+    },
+    "@reverse": {
+      "prov:used": [
+        {
+          "@id": "urn:uuid:7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "@type": "evt:acc",
+          "premis:identifier": {
+            "sdo:propertyID": "UUID",
+            "rdf:value": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+            "oapr:identifierOrigin": "oapr:GeneratedOnImport"
+          },
+          "dcterms:date": "2014-05-20",
+          "premis:note": "Transferred by the municipal archive; accession register entry 2014-031.",
+          "premis:outcome": "evo:suc",
+          "prov:wasAssociatedWith": {
+            "@type": "premis:SoftwareAgent",
+            "premis:identifier": {
+              "sdo:propertyID": "software",
+              "rdf:value": "AtoM/2.0",
+              "oapr:identifierOrigin": "oapr:GeneratedOnImport"
+            },
+            "foaf:name": "AtoM",
+            "premis:version": "2.0"
+          },
+          "prov:generated": {
+            "dcterms:identifier": "2014-031",
+            "prov:atLocation": "https://archive.example.org/accession/2014-031"
+          }
+        },
+        {
+          "@id": "urn:uuid:5e0b7f3c-2a19-4d8e-b6c4-1f2a3b4c5d6e",
+          "@type": "evt:ing",
+          "premis:identifier": {
+            "sdo:propertyID": "UUID",
+            "rdf:value": "5e0b7f3c-2a19-4d8e-b6c4-1f2a3b4c5d6e",
+            "oapr:identifierOrigin": "oapr:FromSourceSystem"
+          },
+          "prov:endedAtTime": "2014-05-20T14:10:12Z",
+          "premis:outcome": "evo:suc",
+          "prov:wasAssociatedWith": {
+            "@type": "premis:SoftwareAgent",
+            "premis:identifier": {
+              "sdo:propertyID": "software",
+              "rdf:value": "Archivematica/1.1",
+              "oapr:identifierOrigin": "oapr:GeneratedOnImport"
+            },
+            "foaf:name": "Archivematica",
+            "premis:version": "1.1"
+          }
+        },
+        {
+          "@id": "urn:uuid:3d6f4e2a-9b1c-4f7e-8a2d-5c0b9e1f7a63",
+          "@type": "evt:mes",
+          "premis:identifier": {
+            "sdo:propertyID": "UUID",
+            "rdf:value": "3d6f4e2a-9b1c-4f7e-8a2d-5c0b9e1f7a63",
+            "oapr:identifierOrigin": "oapr:FromSourceSystem"
+          },
+          "prov:endedAtTime": "2014-05-20T14:11:00Z",
+          "premis:outcome": "evo:suc",
+          "prov:generated": {
+            "@type": "hashfn:md5",
+            "rdf:value": "8c9c83fccc806dd0c054465e0841b5bc"
+          },
+          "prov:wasAssociatedWith": {
+            "@type": "premis:SoftwareAgent",
+            "premis:identifier": {
+              "sdo:propertyID": "software",
+              "rdf:value": "Archivematica/1.1",
+              "oapr:identifierOrigin": "oapr:GeneratedOnImport"
+            },
+            "foaf:name": "Archivematica",
+            "premis:version": "1.1"
+          },
+          "arole:exe": {
+            "@type": "premis:SoftwareAgent",
+            "premis:identifier": {
+              "sdo:propertyID": "software",
+              "rdf:value": "md5deep/4.3",
+              "oapr:identifierOrigin": "oapr:GeneratedOnImport"
+            },
+            "foaf:name": "md5deep",
+            "premis:version": "4.3"
+          }
+        },
+        {
+          "@id": "urn:uuid:9a2c4e6f-8b0d-4a1c-9e3f-5b7d9f1a3c5e",
+          "@type": "evt:mes",
+          "premis:identifier": {
+            "sdo:propertyID": "UUID",
+            "rdf:value": "9a2c4e6f-8b0d-4a1c-9e3f-5b7d9f1a3c5e",
+            "oapr:identifierOrigin": "oapr:FromSourceSystem"
+          },
+          "prov:endedAtTime": "2021-09-03T02:14:00Z",
+          "premis:outcome": "evo:suc",
+          "premis:outcomeNote": "SHA-256 added beside the MD5 value during storage migration.",
+          "prov:generated": {
+            "@type": "hashfn:sha256",
+            "rdf:value": "b3a0abb7bd678b30b0950f2d8e36a91319f710f8eca95452999639f066a34f8a"
+          },
+          "prov:wasAssociatedWith": {
+            "@type": "premis:SoftwareAgent",
+            "premis:identifier": {
+              "sdo:propertyID": "software",
+              "rdf:value": "Archivematica/1.13",
+              "oapr:identifierOrigin": "oapr:GeneratedOnImport"
+            },
+            "foaf:name": "Archivematica",
+            "premis:version": "1.13"
+          },
+          "arole:exe": {
+            "@type": "premis:SoftwareAgent",
+            "premis:identifier": {
+              "sdo:propertyID": "software",
+              "rdf:value": "Python hashlib/3.6",
+              "oapr:identifierOrigin": "oapr:GeneratedOnImport"
+            },
+            "foaf:name": "Python hashlib",
+            "premis:version": "3.6"
+          }
+        },
+        {
+          "@id": "urn:uuid:c1d2e3f4-a5b6-4c7d-8e9f-0a1b2c3d4e5f",
+          "@type": "evt:fix",
+          "premis:identifier": {
+            "sdo:propertyID": "UUID",
+            "rdf:value": "c1d2e3f4-a5b6-4c7d-8e9f-0a1b2c3d4e5f",
+            "oapr:identifierOrigin": "oapr:FromSourceSystem"
+          },
+          "prov:endedAtTime": "2021-09-03T02:15:00Z",
+          "premis:outcome": "evo:suc",
+          "prov:generated": [
+            {
+              "@type": "hashfn:md5",
+              "rdf:value": "8c9c83fccc806dd0c054465e0841b5bc"
+            },
+            {
+              "dcterms:identifier": "fixity-2021-09-03/8841",
+              "prov:atLocation": "https://archive.example.org/logs/fixity-2021-09.csv",
+              "premis:fixity": {
+                "@type": "hashfn:sha256",
+                "rdf:value": "8424fe30be44199c5a57c5161a4b7c4cd202290015f53aa7d1002ce00993288c"
+              }
+            }
+          ],
+          "prov:wasAssociatedWith": {
+            "@type": "premis:SoftwareAgent",
+            "premis:identifier": {
+              "sdo:propertyID": "software",
+              "rdf:value": "Archivematica Storage Service/0.18",
+              "oapr:identifierOrigin": "oapr:GeneratedOnImport"
+            },
+            "foaf:name": "Archivematica Storage Service",
+            "premis:version": "0.18"
+          },
+          "arole:exe": {
+            "@type": "premis:SoftwareAgent",
+            "premis:identifier": {
+              "sdo:propertyID": "software",
+              "rdf:value": "fixity/0.4",
+              "oapr:identifierOrigin": "oapr:GeneratedOnImport"
+            },
+            "foaf:name": "fixity",
+            "premis:version": "0.4"
+          }
+        },
+        {
+          "@id": "urn:uuid:d4c3b2a1-f6e5-4b8a-9c7d-6e5f4a3b2c1d",
+          "@type": "evt:fix",
+          "premis:identifier": {
+            "sdo:propertyID": "UUID",
+            "rdf:value": "d4c3b2a1-f6e5-4b8a-9c7d-6e5f4a3b2c1d",
+            "oapr:identifierOrigin": "oapr:FromSourceSystem"
+          },
+          "prov:endedAtTime": "2024-03-11T02:15:09Z",
+          "premis:outcome": "evo:suc",
+          "prov:generated": {
+            "@type": "hashfn:sha256",
+            "rdf:value": "b3a0abb7bd678b30b0950f2d8e36a91319f710f8eca95452999639f066a34f8a"
+          },
+          "prov:wasAssociatedWith": {
+            "@type": "premis:SoftwareAgent",
+            "premis:identifier": {
+              "sdo:propertyID": "software",
+              "rdf:value": "Archivematica Storage Service/0.21",
+              "oapr:identifierOrigin": "oapr:GeneratedOnImport"
+            },
+            "foaf:name": "Archivematica Storage Service",
+            "premis:version": "0.21"
+          },
+          "arole:exe": {
+            "@type": "premis:SoftwareAgent",
+            "premis:identifier": {
+              "sdo:propertyID": "software",
+              "rdf:value": "fixity/0.7",
+              "oapr:identifierOrigin": "oapr:GeneratedOnImport"
+            },
+            "foaf:name": "fixity",
+            "premis:version": "0.7"
+          }
+        },
+        {
+          "@id": "urn:uuid:b81e5a90-4c2f-4d3b-9e6a-0f1d2c3b4a59",
+          "@type": "evt:fix",
+          "premis:identifier": {
+            "sdo:propertyID": "UUID",
+            "rdf:value": "b81e5a90-4c2f-4d3b-9e6a-0f1d2c3b4a59",
+            "oapr:identifierOrigin": "oapr:FromSourceSystem"
+          },
+          "prov:endedAtTime": "2026-11-24T02:15:31Z",
+          "premis:outcome": "evo:suc",
+          "premis:outcomeNote": "Computed SHA-256 matches the stored value.",
+          "prov:generated": [
+            {
+              "@type": "hashfn:sha256",
+              "rdf:value": "b3a0abb7bd678b30b0950f2d8e36a91319f710f8eca95452999639f066a34f8a"
+            },
+            {
+              "dcterms:identifier": "fixity-2026-11-24/8841",
+              "prov:atLocation": "https://archive.example.org/logs/fixity-2026-11.csv",
+              "premis:fixity": {
+                "@type": "hashfn:sha256",
+                "rdf:value": "a20baa2a971b88c6f28ec1f781171e2cf78d137b45c848d8adb17b9939985a71"
+              }
+            }
+          ],
+          "prov:wasAssociatedWith": {
+            "@type": "premis:SoftwareAgent",
+            "premis:identifier": {
+              "sdo:propertyID": "software",
+              "rdf:value": "Archivematica Storage Service/0.23",
+              "oapr:identifierOrigin": "oapr:GeneratedOnImport"
+            },
+            "foaf:name": "Archivematica Storage Service",
+            "premis:version": "0.23"
+          },
+          "arole:exe": {
+            "@type": "premis:SoftwareAgent",
+            "premis:identifier": {
+              "sdo:propertyID": "software",
+              "rdf:value": "fixity/0.9",
+              "oapr:identifierOrigin": "oapr:GeneratedOnImport"
+            },
+            "foaf:name": "fixity",
+            "premis:version": "0.9"
+          }
+        }
+      ]
+    },
+    "oapr:description": [
+      {
+        "rdfs:label": "Dublin Core description from the public catalogue",
+        "ebucore:hasMimeType": "application/ld+json",
+        "dcterms:conformsTo": "http://purl.org/dc/terms/",
+        "prov:wasQuotedFrom": {
+          "prov:wasAttributedTo": {
+            "@type": "premis:SoftwareAgent",
+            "premis:identifier": {
+              "sdo:propertyID": "software",
+              "rdf:value": "AtoM/2.8",
+              "oapr:identifierOrigin": "oapr:GeneratedOnImport"
+            },
+            "foaf:name": "AtoM",
+            "premis:version": "2.8"
+          },
+          "dcterms:identifier": "2014-031/7",
+          "prov:atLocation": "https://archive.example.org/item/2014-031-7",
+          "prov:generatedAtTime": "2026-11-25T08:02:11Z"
+        },
+        "oapr:content": {
+          "@context": {
+            "dcterms": "http://purl.org/dc/terms/"
+          },
+          "@id": "https://archive.example.org/item/2014-031-7",
+          "dcterms:title": "Prisoner registration card, front",
+          "dcterms:creator": "Camp registry office",
+          "dcterms:created": "1944-03",
+          "dcterms:description": "Registration card recording arrival and transfer.",
+          "dcterms:extent": "1 card, 2 images",
+          "dcterms:language": "de",
+          "dcterms:subject": ["registration", "transfer"],
+          "dcterms:rights": "No known copyright. Personal data: access on request.",
+          "dcterms:isPartOf": "https://archive.example.org/series/registry-office-files-1942-1945"
+        }
+      },
+      {
+        "rdfs:label": "ISAD(G) fields as held in the archival management system",
+        "ebucore:hasMimeType": "application/json",
+        "dcterms:conformsTo": "https://www.ica.org/standards/isad-g",
+        "prov:wasQuotedFrom": {
+          "prov:wasAttributedTo": {
+            "@type": "premis:SoftwareAgent",
+            "premis:identifier": {
+              "sdo:propertyID": "software",
+              "rdf:value": "AtoM/2.8",
+              "oapr:identifierOrigin": "oapr:GeneratedOnImport"
+            },
+            "foaf:name": "AtoM",
+            "premis:version": "2.8"
+          },
+          "dcterms:identifier": "2014-031/7",
+          "prov:generatedAtTime": "2026-11-25T08:02:11Z"
+        },
+        "oapr:content": {
+          "3.1.1_reference_code": "EMA/1945-0412/7",
+          "3.1.4_level_of_description": "Item",
+          "3.2.1_name_of_creator": "Camp registry office",
+          "3.2.4_immediate_source_of_acquisition": "Transferred by the municipal archive, 2014.",
+          "3.4.1_conditions_governing_access": "Restricted: contains personal data of named individuals.",
+          "3.5.1_existence_and_location_of_originals": "Paper original held on site, box 12.",
+          "3.7.3_dates_of_description": ["2014-06-02", "2023-01-17"]
+        }
+      },
+      {
+        "rdfs:label": "Restricted index of named persons (encrypted)",
+        "ebucore:hasMimeType": "application/json",
+        "oapr:contentCommitment": {
+          "oapr:commitmentMethod": "hmac-sha256",
+          "oapr:canonicalization": "jcs",
+          "rdf:value": "6deaf75b79dfdea3b5ebb88d05ce8e2d60815826035b77be1114c9633ed5a672"
+        },
+        "oapr:contentEncrypted": {
+          "aad": "dXJuOnV1aWQ6Y2U1YWU0NmMtYmI2ZC00NjVlLTk3M2EtZGM5Y2Y3ODY0YzEw",
+          "ciphertext": "wEUBMP1XYmNPrhftR3LfYgjsv8k5oyXI3fTsvmz8fX-trlHky58DbjmhcSNpZX6UQVAKH2DlbaaHmnf01DTnz7C0rYxVWkuNMitkfencn7nDvVk5NXhmqtnyk9bZktpqFN0sld0R4yx5fX8KbF1Zy-vTfiBiANeNYP4kJMMFw7cMn-Vmu4dc_IbigYaT1q5KTNXg9oBA4kvqLnBVz2tCuA9-Potvwo4iQsNSS5CA3qWScJfmQARysfkdyJIRJ9bcxyObiZcmEJnSsQ",
+          "iv": "4-QQ2Wxiyu7ZS-9m",
+          "protected": "eyJlbmMiOiJBMjU2R0NNIiwidHlwIjoib2Fwci1ibG9jaytqd2UifQ",
+          "recipients": [
+            {
+              "encrypted_key": "LrB9mvUqPM8_XNwtCLt8HrG28KQiY7WAZGJ8dbAZ7f0S9U2nDK0a-A",
+              "header": {
+                "alg": "ECDH-ES+A256KW",
+                "epk": {
+                  "crv": "X25519",
+                  "kty": "OKP",
+                  "x": "gmgp6ZVucc7qAxnvPt84ZDdcj2jTXjMuKa6tWuj21VY"
+                },
+                "kid": "did:web:archive.example.org#key-agreement-1"
+              }
+            },
+            {
+              "encrypted_key": "xtfsizM2F25-4FDwDMRn17I2fg4k3J3JjYTJNm_946iJHk1WEbDwiQ",
+              "header": {
+                "alg": "ECDH-ES+A256KW",
+                "epk": {
+                  "crv": "X25519",
+                  "kty": "OKP",
+                  "x": "UuTVU2zh2tsT1f76q0BMRRZjgpHkYi9krzRPr_-Nfwk"
+                },
+                "kid": "did:web:successor.example.net#key-agreement-1"
+              }
+            }
+          ],
+          "tag": "zgxfa_rP6ufT-mgJhX--ZQ"
+        }
+      },
+      {
+        "rdfs:label": "Donor correspondence (content withheld)",
+        "ebucore:hasMimeType": "application/pdf",
+        "oapr:contentCommitment": {
+          "oapr:commitmentMethod": "hmac-sha256",
+          "oapr:canonicalization": "bytes",
+          "rdf:value": "adee57e03853963ac470aa25d0b4aa37f9fbf003dc36cbe49019aa921d2edea9"
+        }
+      }
+    ]
+  },
+  "sec:proof": {
+    "@type": "oapr:AttestationProof",
+    "dcterms:created": "2026-12-15T23:58:19Z",
+    "sec:verificationMethod": "did:webvh:QmVrTipCDw1UuYUeMkk67xoWm9GxfGT7dKXj7eRNrkTrVG:archive.example.org?versionId=1-QmQnj7HKn1cykhTu44Ctk2mQx7mCorN9i9si7fPWAtZNT8#g9isy9ef",
+    "oapr:publicKeyHex": "61f5ed02810f98e31cfe9f7c2b2cca51b3721aeb09e75ad4cdfdadc9d21b15d3",
+    "oapr:signature": "ed25519:aba31a871fcc95588f7c8ee536087d38c030cd494d3bc19b5ce7294f0ff2fa60f439ec69c71cd21e56d201a8e327cbd2f4fe2642daa3779f803f60bedfd43305",
+    "oapr:authenticatorData": "Jsa0WTgZh9QCog7jNiFyQTMBeqdznM6+m/cL8LJJ7MwFAAAAKg==",
+    "oapr:clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiX2R6TWhKek80RkNBb05LUU4tLXJMM3FsenRhdlBEeVJzWDJsc3JLV29ZNCIsIm9yaWdpbiI6Imh0dHBzOi8vcG9ydGFsLmV4YW1wbGUub3JnIiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ==",
+    "oapr:batchId": "urn:uuid:9497ba56-095c-4b02-9ac7-d840f25c8586",
+    "oapr:treeAlgorithm": "hashfn:sha256",
+    "oapr:merkleRoot": "fddccc849ccee05080a0d29037efab2f7aa5ced6af3c3c91b17da5b2b296a18e",
+    "oapr:merklePath": [
+      {
+        "oapr:siblingDigest": "038cd14123ed848a5b25a4397fac560b5581461491a1ca3627e67e498438db22",
+        "oapr:position": "left"
+      },
+      {
+        "oapr:siblingDigest": "87181a26db383b45ce1d6f21d2e93c6debe4783fa8d01eb8faa3e2fd6e24edeb",
+        "oapr:position": "right"
+      },
+      {
+        "oapr:siblingDigest": "8209fbdb999b0d17ce3d59c96fac9d6011ca1f9b2e5e79d03e79943cb9bf9759",
+        "oapr:position": "right"
+      }
+    ]
+  },
+  "oapr:commitment": {
+    "oapr:documentDigest": {
+      "@type": "hashfn:sha256",
+      "rdf:value": "58887ea51a1ecc3728247702965bebf675c4c7dfe9981ace39058a83395fad7d"
+    },
+    "oapr:treeAlgorithm": "hashfn:sha256",
+    "oapr:merkleRoot": "678fabd70842c58425acf0de3f400c024e9b3991fee2ab2800feaad9d3bd9e0c",
+    "oapr:merklePath": [
+      {
+        "oapr:siblingDigest": "fb1d537c60c3df5d6a55da70862f57ae66d6b3c5a379f28671e993b3a20ed783",
+        "oapr:position": "right"
+      },
+      {
+        "oapr:siblingDigest": "64e51f713c822a65b720d6aeebb95f1a46441df6d1ba3686c11df6de8507b87d",
+        "oapr:position": "left"
+      },
+      {
+        "oapr:siblingDigest": "49da74348320df3ceef095d32dcc64c440adca3c66d4a3fa8b7f96765446af25",
+        "oapr:position": "right"
+      }
+    ]
+  },
+  "oapr:timestamp": [
+    {
+      "@id": "urn:uuid:d4193868-6b32-4e06-8a49-21867e3326d0",
+      "@type": "oapr:OpenTimestampsProof",
+      "oapr:anchorStatus": "oapr:Pending",
+      "oapr:trustBasis": "oapr:PublicBlockchain",
+      "oapr:reliesOn": ["oapr:Bitcoin"],
+      "dcterms:dateSubmitted": "2026-12-15T23:58:19Z",
+      "oapr:calendar": ["https://alice.btc.calendar.opentimestamps.org", "https://bob.btc.calendar.opentimestamps.org"],
+      "oapr:otsProof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIZ4+r1whCxYQlrPDeP0AMAk6bOZH+4qsoAP6q2dO9ngzwEA1duPPvAeaq8i3UG9k70TMI//EE8Kiya/AITY1OP/3ml4MIAIPf4w0u+QyOLi1odHRwczovL2FsaWNlLmJ0Yy5jYWxlbmRhci5vcGVudGltZXN0YW1wcy5vcmfxBDWtXDPwCHQACLAc9+MbCACD3+MNLvkMjiwraHR0cHM6Ly9ib2IuYnRjLmNhbGVuZGFyLm9wZW50aW1lc3RhbXBzLm9yZw=="
+    },
+    {
+      "@id": "urn:uuid:e8fa714c-dd92-414d-97a7-4eedf4bc5d10",
+      "@type": "oapr:Rfc3161TimeStampToken",
+      "oapr:anchorStatus": "oapr:Complete",
+      "oapr:trustBasis": "oapr:TrustedThirdParty",
+      "oapr:reliesOn": ["oapr:X509Pki"],
+      "dcterms:dateSubmitted": "2026-12-15T23:58:19Z",
+      "oapr:attestedTime": "2026-12-15T23:58:19Z",
+      "oapr:messageImprint": {
+        "@type": "hashfn:sha256",
+        "rdf:value": "678fabd70842c58425acf0de3f400c024e9b3991fee2ab2800feaad9d3bd9e0c"
+      },
+      "oapr:timeStampToken": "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",
+      "prov:wasAttributedTo": {
+        "@type": "premis:SoftwareAgent",
+        "premis:identifier": {
+          "sdo:propertyID": "url",
+          "rdf:value": "https://tsa-interim.fixture.example/tsr",
+          "oapr:identifierOrigin": "oapr:FromSourceSystem"
+        },
+        "foaf:name": "OAPR sample interim TSA 2026",
+        "sdo:url": "https://tsa-interim.fixture.example/tsr",
+        "prov:actedOnBehalfOf": {
+          "@type": "prov:Organization",
+          "foaf:name": "OAPR Sample Interim Authority (stand-in for FreeTSA)",
+          "sdo:addressCountry": "ZZ"
+        },
+        "oapr:policyOid": "1.2.3.4.1",
+        "oapr:qualifiedClaim": false
+      },
+      "oapr:validationData": {
+        "oapr:certificate": ["MIICljCCAh2gAwIBAgIUKlTErIum/EBBbOZ/EC4roaruHs8wCgYIKoZIzj0EAwMwgYkxCzAJBgNVBAYTAlpaMT0wOwYDVQQKDDRPQVBSIFNhbXBsZSBJbnRlcmltIEF1dGhvcml0eSAoc3RhbmQtaW4gZm9yIEZyZWVUU0EpMRAwDgYDVQQLDAdSb290IENBMSkwJwYDVQQDDCB0c2EtaW50ZXJpbS5maXh0dXJlLmV4YW1wbGUgcm9vdDAgFw0yNjEyMTUyMzU4MTlaGA8yMDUxMTIwOTIzNTgxOVowgYkxCzAJBgNVBAYTAlpaMT0wOwYDVQQKDDRPQVBSIFNhbXBsZSBJbnRlcmltIEF1dGhvcml0eSAoc3RhbmQtaW4gZm9yIEZyZWVUU0EpMRAwDgYDVQQLDAdSb290IENBMSkwJwYDVQQDDCB0c2EtaW50ZXJpbS5maXh0dXJlLmV4YW1wbGUgcm9vdDB2MBAGByqGSM49AgEGBSuBBAAiA2IABDue7uoyqEYm8Vg9vywlbXKLftt/JOP10mWVsy+vd20QZn3ocfW2XRnjcAvuTC3scbpNj7FMRAlhiOJjt5Q+Su8pYW9jsNYEpnNQUXlY1pAI3nUxwFuEDCrJkiJ3volgZaNCMEAwDwYDVR0TAQH/BAUwAwEB/zAOBgNVHQ8BAf8EBAMCAQYwHQYDVR0OBBYEFI7ksaA2v4HGs5Gz5uK3osnnfcdeMAoGCCqGSM49BAMDA2cAMGQCMDxWyCGBZ+jCksZ4Vla0fEdvd+CzZ5co0tvN3WPHCK4AlYbunxh0RhGPEEef4xW9IwIwaTp9bQ+7BXC+HPhfLkTso3gS/frmCZTGKgpSdsqcxe6l2ltTCShsKjRqFMDjhOXz"],
+        "oapr:revocationEvidence": [
+          {
+            "@type": "oapr:Crl",
+            "oapr:issuedAt": "2026-12-15T23:58:19Z",
+            "prov:atLocation": "http://tsa-interim.fixture.example/crl/root_ca.crl",
+            "oapr:digest": {
+              "@type": "hashfn:sha256",
+              "rdf:value": "6f1be540ec39f24133411bda89aa59d6b50c35f1381f8191b3048e5f997ba93c"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,167 +1,107 @@
 ---
-version: 0.1
+version: 1.0
 modified: 2026-12-15
-
+subpages: OAPR-v1.0
 ---
 # Open Archival Proof Record (OAPR) v1
+Architectural Decision Record (ADR) **120**
 
-The Open Archival Proof Record (OAPR) v1 is the successor to [GPR v1](../GPR-v1-.md). Like GPR v1, it is one JSON record about one file, made and signed by the institution that holds the file. It adds what GPR v1 could not hold: several independent time anchors, a named custodian, PREMIS fixity, identifiers and custody history, private metadata, and a way to withdraw a record.
+## Description
 
-OAPR v1 is a working draft. It is the Open Proof Record 2.0.2 draft of 26 November 2026, under the name the record will be published with. The service still writes GPR v1. The choice of JSON Schema for the record's shape and a JSON-LD context for its meaning is recorded in [ADR-399](../../300-tech-stack/ADR-399-json-schema-linked-data.md).
+Adopt the Open Archival Proof Record (OAPR) v1 as the format of Authentic Memory proof records: one signed JSON record about one digital file, with a list of independent timestamps.
 
-This section has three further pages:
+## Status
 
-| Page | Document |
-|------|----------|
-| [JSON Schema](./01-schema.md) | [OAPR-v1-schema.json](./OAPR-v1-schema.json): the shape of a record, an anchor set and a withdrawal notice |
-| [JSON-LD context](./02-context.md) | [OAPR-v1-context.jsonld](./OAPR-v1-context.jsonld): what each key means, and the vocabulary review behind it |
-| [Example documents](./03-examples.md) | [OAPR-v1-example.json](./OAPR-v1-example.json) and [OAPR-v1-withdrawal-example.json](./OAPR-v1-withdrawal-example.json) |
+Accepted. Supersedes [ADR-100](./ADR-100-GPR.md) (GPR v1). 
 
-**Names still to change.** The draft files carry the draft's names: the type string `gami-proof`, `schema: v2`, the context address `https://authenticmemory.org/schema/v2` and the namespace `opr:`. These follow from the record's final name and will change with it. The pages here describe the files as they are.
+## Context / Requirement Reference
 
-## Why a new version
-
-GPR v1 holds exactly one timestamp:
-
-    "proof": {
-      "created": "...", "key_id": "did:...", "signature": "ed25519:...",
-      "batch_id": "...", "merkle_root": "...", "merkle_path": [ ... ],
-      "timestamp": {
-        "type": "OpenTimestamps",
-        "document_hash": "sha256:...",
-        "submitted_at": "...", "upgraded": true,
-        "calendar": "https://...", "ots_data": "...",
-        "merkle_root": "...", "merkle_path": [ ... ]
-      }
-    }
+GPR v1 proved that a file can be fingerprinted, signed by its custodian and anchored in time without the file leaving the institution. Its format could not carry what came next:
 
 | Limit of GPR v1 | Consequence |
 |-----------------|-------------|
-| One timestamp object with one fixed type | A second anchor cannot be added |
-| Shared and anchor-specific fields are mixed | `document_hash`, `merkle_root` and `merkle_path` say what was stamped; `calendar` and `ots_data` say how. A second anchor would repeat the first group. |
-| `upgraded` and `calendar` are OpenTimestamps ideas | They mean nothing for a signed token |
-| Nothing says what the evidence relies on | A verifier cannot tell whether two anchors are independent |
-| No place for certificates, revocation data or renewals | A signed token cannot be kept verifiable |
-| The attested time is not recorded | A reader must parse the proof to learn when |
-| The published v1 context does not define the keys the code writes | A v1 record read as linked data loses almost all of its content |
+| Room for one timestamp, of one fixed type | The second, Bitcoin-independent anchor of [ADR-030](../000-anchoring/ADR-030-eidas-rfc-3161-time-anchor.md) cannot be added |
+| Nothing says what a timestamp relies on | A reader cannot tell whether two timestamps are independent |
+| No place for certificates or revocation evidence | An RFC 3161 token cannot be kept verifiable |
+| The custodian is known only through a key identifier | The record does not name the institution that vouches for the file |
+| Metadata is one flat, public map | No custody history or PREMIS fixity, and no way to include restricted descriptions |
+| The published context does not match the keys in the record | Read as linked data, a record loses almost all of its content |
 
-## Design rules
+The new format therefore has to:
 
-1. **One commitment, many anchors.** Say once what was stamped. Every anchor stamps that value unless it says otherwise.
-2. **A list typed by anchor.** Each entry has a type that selects its remaining properties.
-3. **Unknown types are tolerated.** A verifier skips and reports an entry whose type it does not know.
-4. **Each entry is self-contained evidence.** It holds everything needed to check it offline.
-5. **Each entry declares its trust basis and what it relies on.** Independence becomes something a schema can require and a verifier can show.
-6. **Anchors stay outside the institution's signature.** A pending proof can be completed and renewals added without touching what the institution signed.
-7. **Entries are append-only.** An entry may gain evidence. Its attested time and token are never altered.
-8. **The record states facts; the verifier applies policy.** A record may say a token claims to be qualified. Only the verifier decides.
-9. **Every digest and signature names its algorithm.**
+- hold several timestamps of different kinds, each with the evidence needed to check it offline;
+- name the custodian and carry custody history in terms that archives already use;
+- let an institution publish, encrypt or withhold each block of description;
+- stay verifiable by anyone, without Authentic Memory;
+- have a published schema and context that match the records exactly.
 
-![One stamped value and three anchors. The Bitcoin anchor and the two authorities rely on different things.](../assets/opr-v2.0.2/fig-02-three-anchors.svg)
+## Decision
 
-*Figure 1.* One stamped value and three anchors. The Bitcoin anchor and the two authorities rely on different things.
+Adopt OAPR v1 as defined by three approved documents:
 
-## Shape
+| Document | Purpose |
+|----------|---------|
+| [JSON Schema](./OAPR-v1.0/01-schema.md) | What a valid record looks like |
+| [JSON-LD context](./OAPR-v1.0/02-context.md) | What each name in a record means |
+| [Example record](./OAPR-v1.0/03-example.md) | A complete record, signed and timestamped |
 
-In GPR v1 the timestamp sits inside `proof`. In OAPR v1 `proof` holds the institution's signature and nothing else, and the commitment and anchors sit beside it in `anchoring`.
+The main choices are:
 
-    {
-      "custodian": "did:...",
-      "subject":   { "...": "the file, its custody history, its metadata blocks" },
-      "proof":     { "type": "AttestationProof", "...": "the signature only" },
-      "anchoring": {
-        "commitment": { "document_hash": "sha256:...", "merkle_root": "...", "merkle_path": [ ... ] },
-        "timestamps": [
-          { "type": "OpenTimestamps", ... },
-          { "type": "RFC3161", ... },
-          { "type": "RFC3161", ... }
-        ]
-      }
-    }
+- **The custodian is named.** `prov:wasAttributedTo` holds the institution's DID ([ADR-130](../100-cryptography/ADR-130-did-web-institutional-identity.md)) and is required.
+- **The signature stands alone.** `sec:proof` holds the institution's signature only. What was timestamped (`oapr:commitment`) and the timestamps (`oapr:timestamp`) sit beside it.
+- **One commitment, many timestamps.** The record says once what was timestamped. Every entry in the list covers that value.
+- **Two timestamp types.** Bitcoin through OpenTimestamps ([ADR-010](../000-anchoring/ADR-010-bitcoin-blockchain-time-anchor.md), [ADR-020](../000-anchoring/ADR-020-opentimestamps-time-anchor.md)), and RFC 3161 tokens ([ADR-030](../000-anchoring/ADR-030-eidas-rfc-3161-time-anchor.md)). Each entry states its trust basis and what it relies on.
+- **Shared vocabularies first.** Names come from PREMIS, PROV-O, Dublin Core and similar vocabularies. The `oapr:` namespace adds only what they lack. Names are written with their prefix, such as `premis:fixity`, and are signed in that form.
+- **Three treatments for description.** Each block is public, encrypted or withheld. Encrypted and withheld blocks carry a commitment, so the institution can later show what they said.
+- **Corrections are new records.** A signed record is never changed. Its replacement names it in `prov:wasRevisionOf`.
+- **Anchor sets.** A separate document type, `oapr:AnchorSet`, adds timestamps to a value outside a record, such as the root of an earlier batch.
 
-| GPR v1 | OAPR v1 |
-|--------|---------|
-| `proof.timestamp.document_hash`, `.merkle_root`, `.merkle_path` | `anchoring.commitment` |
-| `proof.timestamp.type`, `.submitted_at`, `.ots_data` | `anchoring.timestamps[0]` |
-| `proof.timestamp.upgraded: true` | `status: complete` on that entry |
-| `proof.timestamp.calendar` | `calendars[0]` on that entry |
+### What is signed and what is timestamped
 
-Existing records cannot be rewritten into the new shape: `@context` and `schema` are inside the signed form, and the v1 document hash covers every member except `proof.timestamp`. An OAPR reader maps a GPR v1 record to this model in memory. A batch issued under GPR v1 receives its second anchor in a separate anchor-set file that names the batch's stamped root.
+Both forms are serialised with the JSON Canonicalization Scheme (RFC 8785) and hashed with SHA-256.
 
-## Canonical forms
+| Form | The record without… | Its hash is |
+|------|---------------------|-------------|
+| Signed form | `oapr:commitment`, `oapr:timestamp`, and the signature, WebAuthn and batch members of `sec:proof` | The leaf of the signing tree. The hardware key signs the root ([ADR-120, WebAuthn signing](../100-cryptography/ADR-120-hardware-key-webauthn-signing.md)). |
+| Timestamped form | `oapr:commitment` and `oapr:timestamp` | `oapr:documentDigest`, the leaf of the timestamping tree. The root is sent to the time anchors. |
 
-| Form | Rule |
-|------|------|
-| Signed form | The record without the top-level `anchoring` member and without `proof.signature`, `authenticator_data`, `client_data_json`, `batch_id`, `merkle_root` and `merkle_path`, serialised with RFC 8785 |
-| Timestamp form | The whole record without the top-level `anchoring` member, serialised with RFC 8785 |
-| Document hash | SHA-256 of the timestamp form, stored as `anchoring.commitment.document_hash` |
-| Anchored value | `anchoring.commitment.merkle_root` when present, otherwise the document hash |
+A record signed or timestamped on its own has no tree, and its own hash takes the place of the root.
 
-The bundle, in the PROV-O sense, is the timestamp form: everything the institution signed, with its signature. Anchors are evidence about that bundle. Completing or renewing an anchor therefore does not create a new bundle.
+## Rationale
 
-## Anchor entries
+- **Independent anchors fail for different reasons.** Bitcoin relies on proof of work, and an RFC 3161 token on an authority's key and certificates. Stating this in each entry lets a verifier show whether a record's anchors are really independent.
+- **Evidence can be added without touching the signature.** Timestamps lie outside both hashed forms. A pending Bitcoin proof can be completed later and nothing the institution signed changes.
+- **The timestamp dates the signature too.** The timestamped form includes the signature, so the timestamp shows that the signed record existed by that time.
+- **Records can be checked offline.** An entry can hold the proof or token itself, with the certificates behind it and a reference to the revocation evidence.
+- **Archives can use the records directly.** A record in PREMIS and PROV-O terms can join an institution's preservation metadata without a custom crosswalk.
+- **Mistakes are caught before signing.** The schema rejects unknown names. This matters because a misspelt name would otherwise pass as a new linked-data property, and a signed record cannot be corrected in place.
+- **Personal data can stay private.** Archives hold descriptions they may not publish. Encrypting or withholding a block keeps it under the signature without disclosing it.
 
-| Short key | Property | Required | Meaning |
-|-----------|----------|----------|---------|
-| `type` | `@type` | Yes | `opr:OpenTimestampsProof`, `opr:Rfc3161TimeStampToken`, or a later type |
-| `id` | `@id` | No | Identifier of the entry |
-| `trust_basis` | `opr:trustBasis` | Yes | `public-blockchain`, `qualified-trust-service`, `trusted-third-party`, `transparency-log` or `linked-hash-chain` |
-| `relies_on` | `opr:reliesOn` | Yes | What must hold for the evidence to stand, for example `bitcoin`, `x509-pki` or `eu-trusted-list` |
-| `status` | `opr:anchorStatus` | Yes | `pending` or `complete` |
-| `submitted_at` | `dcterms:dateSubmitted` | Yes | When the anchor was requested |
-| `attested_time` | `opr:attestedTime` | When complete | The time the anchor itself asserts |
-| `accuracy` | `opr:accuracy` | No | Stated precision, as an ISO 8601 duration. For a Bitcoin anchor it is two hours, the tolerance the network allows on a block's time. |
-| `commitment` | `opr:commitment` | No | Only when this entry stamps a value other than the record's anchored value |
-| `renewals` | `opr:renewedBy` | No | Later time-stamps over this entry |
+### What a record proves
 
-| Type | Further properties |
-|------|--------------------|
-| OpenTimestamps | Calendars, the `.ots` proof, the block height |
-| RFC 3161 | The message imprint, the DER time-stamp token, the authority (identifier, name, URL, policy OID, whether it claims to be qualified, a trusted-list snapshot, and its operator as an organisation with a name and country), and validation data (certificates, revocation evidence) |
-| Certificate Transparency | Reserved; terms not yet defined |
+![Three things are proven by cryptography and anchors. What happened before is declared by the custodian.](./assets/opr-v2.0.2/fig-05-what-is-proven.svg)
 
-**The dual-anchor profile.** A record is complete when it has at least one complete anchor that relies on Bitcoin and at least one complete anchor that does not. The profile is a rule over the record, held in the schema as a separate definition, so a record with one anchor is still a valid OAPR record.
+*Figure 1.* Three things are proven. What happened before is declared by the custodian.
 
-## Withdrawal
+| Proof | What it establishes | Rests on |
+|-------|---------------------|----------|
+| Integrity | The record is about a file with exactly these bytes | SHA-256 |
+| Attestation | The holder of the named key signed this record | Ed25519, and the institution's control of its domain |
+| Existence in time | The signed record existed no later than a stated time | Bitcoin, or a time-stamping authority |
 
-A signed record cannot be changed or deleted, and copies are held by others. GPR v1 can replace a record, through `parent`, but only when a successor exists. OAPR v1 adds a withdrawal notice: a small document, signed and anchored like a record, that says a record should no longer be relied on.
+A record does not prove that the custody history or description is accurate, that the file was unaltered before it was first hashed, or that its content is true. The custodian declares the history and description, and signs that declaration.
 
-![Replace or withdraw](../assets/opr-v2.0.2/fig-08-replace-and-withdraw.svg)
+## Assumptions
 
-*Figure 2.* A replacement points back at the record it replaces. A withdrawal notice needs no successor.
+- The schema and context will be available at their published addresses.
+- Software that writes and verifies records carries its own copy of both the OAPR Schema and Context documents, so an unreachable address never affects verification ([ADR-399](../300-tech-stack/ADR-399-json-schema-linked-data.md)).
+- The borrowed vocabularies keep their identifiers stable.
+- SHA-256 and Ed25519 remain secure, or records are anchored again before they weaken.
+- GPR records stay valid and are not reissued. They keep their own format and verification path.
 
-| Member | Rule |
-|--------|------|
-| `withdraws` | The identifier of exactly one record of the same custodian |
-| `withdrawal_reason` | One of `wrong-file`, `wrong-metadata`, `published-in-error`, `key-compromise`, `no-longer-held`, `other` |
-| `note` | Optional free text. It is public. |
-| Time of withdrawal | The earliest attested time among the notice's anchors |
+## Alternatives Considered
 
-| Limit | Consequence |
-|-------|-------------|
-| A reader holding only the old record cannot know it was withdrawn | Withdrawals must be discoverable: in the record index, and in the institution's own published list |
-| The old record's proofs stay valid | A withdrawal is a statement about reliance. It does not undo the fact that the record was signed and dated. |
-| A compromised key could sign a false withdrawal | The rule for who may withdraw, and with which key, must tie to the institution's key history |
-| The institution may no longer exist | Someone else, such as a successor or Authentic Memory, would need a defined right to mark records |
-
-## What the record proves
-
-| Proof | What it establishes | Checked by | Rests on |
-|-------|--------------------|-----------|----------|
-| **Integrity** | The record is about a file with exactly these bytes | Hashing the file and comparing | SHA-256 |
-| **Attestation** | The holder of the named key signed this record: the file hash, the custody data and the metadata blocks | The signature | Ed25519; and, separately, that the key belongs to the institution, which rests on control of its domain |
-| **Inclusion** | This record is one of the signed batch, and one of the stamped batch | The two Merkle paths | SHA-256 |
-| **Existence in time** | The signed record existed no later than a stated time | Each anchor | Bitcoin proof of work; or a time-stamping authority's key, clock and supervision |
-
-| Not proven | Status |
-|------------|--------|
-| The custody history and the descriptive metadata are accurate | Declared by the custodian and signed; not checked by anyone |
-| The file was unaltered before it was first hashed | Imported fixity history is a declaration |
-| The content of the file is true, or was made by a named person | Not claimed |
-| The institution is trustworthy | Not claimed |
-
-![Three things are proven by cryptography and anchors. What happened before is declared by the custodian.](../assets/opr-v2.0.2/fig-05-what-is-proven.svg)
-
-*Figure 3.* Three things are proven by cryptography and anchors. What happened before is declared by the custodian.
-
-A proof record, in this sense, is a custodian's signed statement about one file, carrying independently verifiable proofs of three things: which exact bytes the statement is about, which key signed it, and a time by which it existed. A verifier names each proof by its kind and never shows a bare "proven" or "authentic".
+- **Extending GPR v1 with a second timestamp.** Rejected: its single timestamp object mixes what was stamped with how it was stamped, so a second would repeat half of the first. Existing records cannot be rewritten in any case, because their format version is part of what was signed.
+- **Keeping timestamps inside the proof.** Rejected: `sec:proof` holds exactly one proof, the institution's signature. Timestamps are evidence about the signed record and not part of the signature.
+- **A W3C Data Integrity proof.** Rejected: it needs a registered cryptosuite, and none is registered for a WebAuthn hardware-key signature. The proof is therefore typed `oapr:AttestationProof`. Registering a cryptosuite remains open.
+- **A W3C Verifiable Credential as the primary format.** Not adopted.

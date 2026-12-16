@@ -22,6 +22,10 @@ HTML never falls behind the Markdown.
 
 - **A page** is a `.md` file. Its first `# Heading` is its title in the navigation.
 - **A section** is a folder. Its `index.md` is the section's own page; folders can nest.
+- **Sub-pages of a page**: add `subpages: folder-name` to a page's front matter, and the pages
+  in that sibling folder appear under it in the navigation.
+- **A file shown in a page**: an empty code block that opens with ` ```json file=schema.json `
+  is filled at build time with the file of that name next to the page.
 - **Order** comes from the numeric prefix: `01-installation.md`, `02-configuration.md`.
   The prefix is dropped from the URL, so pages can be reordered without breaking links.
 - **Images** and other files go in `content/` next to the pages that use them.

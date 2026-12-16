@@ -92,6 +92,15 @@ function scan(dir, rel = '') {
       nodes.push({ title: readTitle(abs, humanize(e.name)), src, id: toOut(src), children: [] });
     }
   }
+  // A page with "subpages: some-folder" in its front matter takes the pages of that
+  // sibling folder as its own sub-pages, in place of a separate section for the folder.
+  for (const node of nodes.filter((n) => n.src && !n.src.endsWith('/index.md'))) {
+    const { subpages } = readSource(path.join(DOCS, node.src)).meta;
+    if (!subpages) continue;
+    const at = nodes.findIndex((n) => n.id === toOut(posix.join(rel, subpages)));
+    if (at < 0) console.warn(`  warning: subpages folder "${subpages}" not found for ${node.src}`);
+    else node.children = nodes.splice(at, 1)[0].children;
+  }
   return nodes;
 }
 
@@ -131,6 +140,9 @@ for (const [rule, attr] of [['link_open', 'href'], ['image', 'src']]) {
 const defaultFence = md.renderer.rules.fence;
 md.renderer.rules.fence = (tokens, idx, options, env, self) => {
   const token = tokens[idx];
+  // ```json file=schema.json shows a file that sits next to the page, read at build time.
+  const file = token.info.match(/\sfile=(\S+)/);
+  if (file) token.content = fs.readFileSync(path.join(DOCS, posix.dirname(env.page.src), file[1]), 'utf8');
   if (token.info.trim().split(/\s+/)[0] !== 'mermaid') return defaultFence(tokens, idx, options, env, self);
   env.page.hasMermaid = true;
   return `<pre class="mermaid">${md.utils.escapeHtml(token.content)}</pre>\n`;
