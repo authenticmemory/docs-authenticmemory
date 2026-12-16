@@ -8,9 +8,9 @@ The approved JSON Schema for the Open Archival Proof Record ([ADR-120](../ADR-12
 
 | | |
 |---|---|
-| Download | [oapr-v1-schema.json](./oapr-v1-schema.json) |
-| Address (`$id`) | `https://authenticmemory.org/schema/oapr/v1/oapr.json` |
-| Published | Live since 16 December 2026 (UTC) |
+| Address (`$id`) | [`https://authenticmemory.org/schema/oapr/v1/oapr.json`](https://authenticmemory.org/schema/oapr/v1/oapr.json) |
+| Version | 1 |
+| Published | 2026-12-16 |
 | SHA-256 | `1b996e68c0d70f62feb100cf0e6471d1358ea3598f7b3c960fcce96613831b08` |
 | Dialect | JSON Schema 2020-12 |
 | Licence | Apache-2.0 |

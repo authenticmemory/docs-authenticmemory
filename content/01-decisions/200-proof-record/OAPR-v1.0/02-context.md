@@ -8,11 +8,12 @@ The approved JSON-LD context for the Open Archival Proof Record ([ADR-120](../AD
 
 | | |
 |---|---|
-| Download | [oapr-v1-schema.jsonld](./oapr-v1-schema.jsonld) |
-| Address | `https://authenticmemory.org/ns/oapr/v1/oapr.jsonld` |
-| Published | Live since 16 December 2026 (UTC) |
-| SHA-256 | `5baaaf6346336cdc037945ba38dd4f289f47df32b76b780ee6ec86c575378b0a` |
-| Own namespace | `oapr:` at `https://authenticmemory.org/ns/oapr#`, defined in the [vocabulary](https://authenticmemory.org/ns/oapr) |
+| Address | [`https://authenticmemory.org/ns/oapr/v1/oapr.jsonld`](https://authenticmemory.org/ns/oapr/v1/oapr.jsonld) |
+| Published | 2026-12-16 |
+| Version | 1 |
+| SHA-256 | 
+`5baaaf6346336cdc037945ba38dd4f289f47df32b76b780ee6ec86c575378b0a` |
+| Namespace | `oapr:` at [`https://authenticmemory.org/ns/oapr`](https://authenticmemory.org/ns/oapr) |
 | Version | JSON-LD 1.1 |
 | Licence | Apache-2.0 |
 
