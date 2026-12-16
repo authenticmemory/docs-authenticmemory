@@ -1,5 +1,5 @@
 ---
-version: 1.8
+version: 1.7
 modified: 2026-12-16
 ---
 # OAPR v1 sample records
@@ -39,11 +39,13 @@ It was signed and timestamped on its own, so it has no Merkle paths. It proves a
 
 For more user-friendly review, use the version below.
 
-Each section starts closed. Click a line with a triangle to open it, or use *Expand all*. Hover over a line to see where the property comes from and how it is used.
+Hover over a line to see where the property comes from and how it is used. 
 
-Scroll inside the frame, or [open this annotated record in a full window](./assets/oapr-v1-sample1-minimal.svg).
+Scroll inside the frame, or [open this annotated record in a full window.](./assets/oapr-v1-sample1-minimal.svg).
 
-<iframe class="record-view" src="./assets/oapr-v1-sample1-minimal.svg" title="The minimal record, annotated"></iframe>
+<div class="record-view" role="region" aria-label="The minimal record, annotated" tabindex="0">
+<object type="image/svg+xml" data="./assets/oapr-v1-sample1-minimal.svg" aria-label="The minimal record, annotated"><a href="./assets/oapr-v1-sample1-minimal.svg">The minimal record, annotated</a></object>
+</div>
 
 *Figure 1.* The minimal record, annotated. Colours show the vocabulary each property comes from.
 
@@ -63,12 +65,14 @@ The same file, now described: a scanned prisoner registration card, front side. 
 
 For more user-friendly review, use the version below.
 
-Each section starts closed. Click a line with a triangle to open it, or use *Expand all*. Hover over a line to see where the property comes from and how it is used.
+Hover over a line to see where the property comes from and how it is used. 
 
-Scroll inside the frame, or [open this annotated record in a full window](./assets/oapr-v1-sample1-full.svg).
+Scroll inside the frame, or [open this annotated record in a full window.](./assets/oapr-v1-sample1-full.svg).
 
 
-<iframe class="record-view" src="./assets/oapr-v1-sample1-full.svg" title="The full record, annotated"></iframe>
+<div class="record-view" role="region" aria-label="The full record, annotated" tabindex="0">
+<object type="image/svg+xml" data="./assets/oapr-v1-sample1-full.svg" aria-label="The full record, annotated"><a href="./assets/oapr-v1-sample1-full.svg">The full record, annotated</a></object>
+</div>
 
 *Figure 2.* The full record, annotated. Colours show the vocabulary each property comes from.
 
