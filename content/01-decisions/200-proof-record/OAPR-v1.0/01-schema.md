@@ -41,7 +41,7 @@ The `@type` of a document selects the rules that apply to it.
 
 An anchor set names the timestamped value in `oapr:anchoredValue` and lists its timestamps in `oapr:timestamp`. It has no signature of its own. A reader matches it to a record by comparing the value with the Merkle root, or the document digest, in the record's `oapr:commitment`.
 
-This example covers the batch root of [sample 1](./03-example.md). The token is shortened and the optional validation data left out; sample 1 holds both in full.
+This example covers the batch root of the [full sample record](./03-example.md#full-record). The token is shortened and the optional validation data left out; the sample record holds both in full.
 
 ```json
 {

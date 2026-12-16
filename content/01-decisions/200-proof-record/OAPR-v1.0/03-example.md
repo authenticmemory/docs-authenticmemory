@@ -1,33 +1,52 @@
 ---
-version: 1.4
+version: 1.5
 modified: 2026-12-15
 ---
 # OAPR v1 sample records
 
-Two sample records in the Open Archival Proof Record format ([ADR-120](../ADR-120-OAPR.md)): one full, one minimal. Both are about the same file. The [schema page](./01-schema.md) has examples of anchor sets and disclosures.
+Two sample records in the Open Archival Proof Record format ([ADR-120](../ADR-120-OAPR.md)): one minimal, one full. Both are about the same file, so the second shows what the optional parts add to the first. The [schema page](./01-schema.md) has examples of anchor sets and disclosures.
 
-| Sample | Type | What it shows |
-|--------|------|---------------|
-| [1. Archival image](#sample-1%3A-archival-image) | `oapr:ProofRecord` | A full record, signed and timestamped in a batch |
-| [2. Minimal record](#sample-2%3A-minimal-record) | `oapr:ProofRecord` | A record with almost no optional members |
+| Record | What it shows |
+|--------|---------------|
+| [Minimal record](#minimal-record) | A signed and timestamped record with almost nothing optional |
+| [Full record](#full-record) | The same file with its custody history, description and source, signed and timestamped in a batch |
 
 **What is real and what is not.** The institutions, files and people are invented. The Bitcoin proofs are synthetic, and each says so inside its own data, so they will not match a real Bitcoin block. The RFC 3161 tokens name two qualified authorities, Sectigo and DigiCert, and their signatures verify against the certificates they carry.
 
-**What was checked.** In both samples, the document digest and the institution's signature recompute, and so do the Merkle paths in sample 1. Every timestamp covers the right value. Both samples are valid against the [OAPR v1 JSON Schema](./01-schema.md).
+**What was checked.** In both samples, the document digest and the institution's signature recompute, and so do the Merkle paths in the full record. Every timestamp covers the right value. Both samples are valid against the [OAPR v1 JSON Schema](./01-schema.md).
 
-## Sample 1: archival image
+## Minimal record
 
-One scanned registration card, from a batch of records signed with one touch and timestamped together.
+The format at its simplest: a custodian states that it holds a file with this hash, signs the statement, and has it timestamped.
+
+Download: [OAPR-v1-sample2-minimal.json](./OAPR-v1-sample2-minimal.json)
+
+| Part | In the record |
+|------|---------------|
+| Custodian | The institution's DID, in `prov:wasAttributedTo` |
+| File | Its SHA-256 hash, in `oapr:fileHash` and again in `premis:fixity` |
+| Signature | The institution's signature, in `sec:proof` |
+| What is timestamped | The digest of the signed record, in `oapr:commitment` |
+| Timestamps | One Bitcoin proof and one RFC 3161 token, in `oapr:timestamp` |
+
+It was signed and timestamped on its own, so it has no Merkle paths. It proves as much about the file's hash as the full record does. It does not say what the file is, where it came from or what has happened to it.
+
+```json file=OAPR-v1-sample2-minimal.json
+```
+
+## Full record
+
+The same file, now described: a scanned prisoner registration card, front side. This record adds the file's name, format and identifiers, its custody history and its description. It belongs to a batch of records signed with one touch and timestamped together, so it also has Merkle paths.
 
 Download: [OAPR-v1-sample1.json](./OAPR-v1-sample1.json)
 
-![Example record as a graph](./assets/fig-04-record-graph.svg)
+![The full record as a graph](./assets/fig-04-record-graph.svg)
 
 *Figure 1.* The parts of a record. The custodian, file, events and proof are signed. The timestamps are added afterwards.
 
 ### The file
 
-| Part | In the example |
+| Part | In the record |
 |------|----------------|
 | Hash | SHA-256 in `oapr:fileHash`, repeated in `premis:fixity` beside a SHA3-256 value |
 | Format | `image/png`, linked to its PRONOM entry |
@@ -72,20 +91,9 @@ All three cover the same value, the Merkle root in `oapr:commitment`.
 | RFC 3161 | Sectigo (Europe) SL, Spain | Qualified trust service | 16 December 2026, 01:51:39 |
 | RFC 3161 | DigiCert Europe Netherlands B.V. | Qualified trust service | 16 December 2026, 01:51:40 |
 
-[ADR-030](../../000-anchoring/ADR-030-eidas-rfc-3161-time-anchor.md) requires one RFC 3161 token from a qualified authority. This sample carries two, which the format allows. `oapr:qualifiedClaim` records what the authority claims; a verifier checks it against the EU trusted lists.
+[ADR-030](../../000-anchoring/ADR-030-eidas-rfc-3161-time-anchor.md) requires one RFC 3161 token from a qualified authority. This record carries two, which the format allows. `oapr:qualifiedClaim` records what the authority claims; a verifier checks it against the EU trusted lists.
 
 ### The record
 
 ```json file=OAPR-v1-sample1.json
-```
-
-## Sample 2: minimal record
-
-A record for the same file as sample 1, with almost nothing optional. It has the custodian, the file's hash and the signature, with one Bitcoin proof and one RFC 3161 token.
-
-Download: [OAPR-v1-sample2-minimal.json](./OAPR-v1-sample2-minimal.json)
-
-It leaves out the file name, identifiers, custody history and description, and gives only the authority's name for the token. The proof is as strong as in sample 1, but the record says nothing about what the file is.
-
-```json file=OAPR-v1-sample2-minimal.json
 ```

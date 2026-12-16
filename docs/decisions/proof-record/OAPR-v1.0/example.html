@@ -39,41 +39,131 @@
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../../index.html">Introduction</a></li><li><a href="../../index.html">Architectural decisions</a></li><li><a href="../index.html">Proof record</a></li><li><a href="../ADR-120-OAPR.html">Open Archival Proof Record (OAPR) v1</a></li><li aria-current="page">OAPR v1 sample records</li></ol></nav>
 <article>
 <h1 id="oapr-v1-sample-records" tabindex="-1">OAPR v1 sample records</h1>
-<p>Two sample records in the Open Archival Proof Record format (<a href="../ADR-120-OAPR.html">ADR-120</a>): one full, one minimal. Both are about the same file. The <a href="schema.html">schema page</a> has examples of anchor sets and disclosures.</p>
+<p>Two sample records in the Open Archival Proof Record format (<a href="../ADR-120-OAPR.html">ADR-120</a>): one minimal, one full. Both are about the same file, so the second shows what the optional parts add to the first. The <a href="schema.html">schema page</a> has examples of anchor sets and disclosures.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Sample</th>
-<th>Type</th>
+<th>Record</th>
 <th>What it shows</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><a href="#sample-1%3A-archival-image">1. Archival image</a></td>
-<td><code>oapr:ProofRecord</code></td>
-<td>A full record, signed and timestamped in a batch</td>
+<td><a href="#minimal-record">Minimal record</a></td>
+<td>A signed and timestamped record with almost nothing optional</td>
 </tr>
 <tr>
-<td><a href="#sample-2%3A-minimal-record">2. Minimal record</a></td>
-<td><code>oapr:ProofRecord</code></td>
-<td>A record with almost no optional members</td>
+<td><a href="#full-record">Full record</a></td>
+<td>The same file with its custody history, description and source, signed and timestamped in a batch</td>
 </tr>
 </tbody>
 </table></div>
 <p><strong>What is real and what is not.</strong> The institutions, files and people are invented. The Bitcoin proofs are synthetic, and each says so inside its own data, so they will not match a real Bitcoin block. The RFC 3161 tokens name two qualified authorities, Sectigo and DigiCert, and their signatures verify against the certificates they carry.</p>
-<p><strong>What was checked.</strong> In both samples, the document digest and the institution’s signature recompute, and so do the Merkle paths in sample 1. Every timestamp covers the right value. Both samples are valid against the <a href="schema.html">OAPR v1 JSON Schema</a>.</p>
-<h2 id="sample-1%3A-archival-image" tabindex="-1">Sample 1: archival image</h2>
-<p>One scanned registration card, from a batch of records signed with one touch and timestamped together.</p>
+<p><strong>What was checked.</strong> In both samples, the document digest and the institution’s signature recompute, and so do the Merkle paths in the full record. Every timestamp covers the right value. Both samples are valid against the <a href="schema.html">OAPR v1 JSON Schema</a>.</p>
+<h2 id="minimal-record" tabindex="-1">Minimal record</h2>
+<p>The format at its simplest: a custodian states that it holds a file with this hash, signs the statement, and has it timestamped.</p>
+<p>Download: <a href="OAPR-v1-sample2-minimal.json">OAPR-v1-sample2-minimal.json</a></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>In the record</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Custodian</td>
+<td>The institution’s DID, in <code>prov:wasAttributedTo</code></td>
+</tr>
+<tr>
+<td>File</td>
+<td>Its SHA-256 hash, in <code>oapr:fileHash</code> and again in <code>premis:fixity</code></td>
+</tr>
+<tr>
+<td>Signature</td>
+<td>The institution’s signature, in <code>sec:proof</code></td>
+</tr>
+<tr>
+<td>What is timestamped</td>
+<td>The digest of the signed record, in <code>oapr:commitment</code></td>
+</tr>
+<tr>
+<td>Timestamps</td>
+<td>One Bitcoin proof and one RFC 3161 token, in <code>oapr:timestamp</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>It was signed and timestamped on its own, so it has no Merkle paths. It proves as much about the file’s hash as the full record does. It does not say what the file is, where it came from or what has happened to it.</p>
+<pre><code class="language-json">{
+  &quot;@context&quot;: &quot;https://authenticmemory.org/ns/oapr/v1/oapr.jsonld&quot;,
+  &quot;@id&quot;: &quot;urn:uuid:dbe662bb-a86d-46d9-80a5-140d47ebaaa1&quot;,
+  &quot;@type&quot;: &quot;oapr:ProofRecord&quot;,
+  &quot;prov:wasAttributedTo&quot;: &quot;did:webvh:QmVrTipCDw1UuYUeMkk67xoWm9GxfGT7dKXj7eRNrkTrVG:archive.example.org&quot;,
+  &quot;oapr:subject&quot;: {
+    &quot;oapr:fileHash&quot;: &quot;sha256:b3a0abb7bd678b30b0950f2d8e36a91319f710f8eca95452999639f066a34f8a&quot;,
+    &quot;premis:fixity&quot;: [
+      {
+        &quot;@type&quot;: &quot;hashfn:sha256&quot;,
+        &quot;rdf:value&quot;: &quot;b3a0abb7bd678b30b0950f2d8e36a91319f710f8eca95452999639f066a34f8a&quot;
+      }
+    ]
+  },
+  &quot;sec:proof&quot;: {
+    &quot;@type&quot;: &quot;oapr:AttestationProof&quot;,
+    &quot;dcterms:created&quot;: &quot;2026-12-16T02:03:08Z&quot;,
+    &quot;sec:verificationMethod&quot;: &quot;did:webvh:QmVrTipCDw1UuYUeMkk67xoWm9GxfGT7dKXj7eRNrkTrVG:archive.example.org?versionId=1-QmQnj7HKn1cykhTu44Ctk2mQx7mCorN9i9si7fPWAtZNT8#g9isy9ef&quot;,
+    &quot;oapr:publicKeyHex&quot;: &quot;61f5ed02810f98e31cfe9f7c2b2cca51b3721aeb09e75ad4cdfdadc9d21b15d3&quot;,
+    &quot;oapr:signature&quot;: &quot;ed25519:f927af5d9f01afa48ba9c59ebc562198cc065cd4e5a9d909c0f20f981749d1d655a0bf6558119702ada6ebbb3f986ff14e897c8782cc3b25ab60f1e185aa4400&quot;,
+    &quot;oapr:authenticatorData&quot;: &quot;Jsa0WTgZh9QCog7jNiFyQTMBeqdznM6+m/cL8LJJ7MwFAAAAKg==&quot;,
+    &quot;oapr:clientDataJSON&quot;: &quot;eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiZzJmLWFGdWNHTGExNFZmckVZVlNNLTFJQnJRcHU1aHNHVkVzMjNuY3owNCIsIm9yaWdpbiI6Imh0dHBzOi8vcG9ydGFsLmV4YW1wbGUub3JnIiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ==&quot;
+  },
+  &quot;oapr:commitment&quot;: {
+    &quot;oapr:documentDigest&quot;: {
+      &quot;@type&quot;: &quot;hashfn:sha256&quot;,
+      &quot;rdf:value&quot;: &quot;a9cb058c3ad3e8177c947d47e1870b8f32696707ff7c656b0e962b1686042e48&quot;
+    }
+  },
+  &quot;oapr:timestamp&quot;: [
+    {
+      &quot;@id&quot;: &quot;urn:uuid:e6612891-dd7d-4020-9af8-9a626100282f&quot;,
+      &quot;@type&quot;: &quot;oapr:OpenTimestampsProof&quot;,
+      &quot;oapr:anchorStatus&quot;: &quot;oapr:Complete&quot;,
+      &quot;oapr:trustBasis&quot;: &quot;oapr:PublicBlockchain&quot;,
+      &quot;oapr:reliesOn&quot;: [&quot;oapr:Bitcoin&quot;],
+      &quot;dcterms:dateSubmitted&quot;: &quot;2026-12-16T02:10:55Z&quot;,
+      &quot;oapr:otsProof&quot;: &quot;AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIqcsFjDrT6Bd8lH1H4YcLjzJpZwf/fGVrDpYrFoYELkjwEKWZsSAZt7Za8mDtrltJAuYI8C9TWU5USEVUSUMgT0FQUiBTQU1QTEUsIE5PVCBBIFJFQUwgQklUQ09JTiBQUk9PRgjxIFP/CHRxfDyujA6fmLOHwuLyhg4YramrkyynfYaF4ao+CPAguLdVu6zTj0YpXOkdBKrniHNXCX+Z1JxKcxCifUau6U0I8SDEYogqbNnHfzOlpVk1tGfNzbXBgY8kve1ibRTZMBo0lAjwIOdPqJDdfC0itvCZ+i19empn1FYIBg4surxQZaPp3sW9CPEgrpnSrFPrKNtqujreC8nwfoXPZqS59Uaa1S7ghzWQP2gI8CDocOZmGE6Of7d8IcuUbmwiOH73vID32qND6z/Tc3syNAjxWQEAAAABjKOw9lBdG3bUPQz9tllGRVWYSvhlrWEDDhIyb8B8w0AAAAAAAP3///8Cr/I5qGV99k4WABSrjCCh2MMPeplwvhMaVHE7BiPv2QAAAAAAAAAAImog8AQAAAAACAjwIFGBcXvqh+5w47WgF1oupuF+DT7CB+9o8jZDAqQ0zyyDCAjxIDHqlxIAznUV/lshBXEzYvgHcxyRZN4TyylPs0kkhD3FCAjxIPunDF5c+bLI3KKs58wIrz+iaYCBXTOFZx5bhGdN8QSBCAjwIGd4E5x37oXMdMLJdDJ+eYfUjx2DkkxyNnGUrDujMdg5CAjxIEoddBrYH1f/2XeaoJEK7EnTehAflnIQGhdSsNDHUAiOCAjxINLViCf4dd1kocbDNeo0CF2shBQqwz67Mf7eG4oaOjZdCAjwIBmM3ijcsXDWgyVcmJEeY0jp40Sq+xb4VKdjljD/JgZ3CAjxIPOwyxu6MObF4SDmGDOXeYzW0Z0dZoFkQ4Kw3GyR5yvuCAjxIMXjMdbj521gasW9n9ab3iTmYZ29BcyCe/XmPiiqUudXCAjwIBXuj7S+JaGxTs3d14xAFp0mzoY4JwhcARmcFfa6m45RCAjxIDMOihue/fmQM6hIaQfrPhRiDs7qRfempCn55UtqGP0NCAjxIM03RMDGa7rwKKUoiKgxO4waBERrZFdlJkoa3kl/QuP4CAgABYiWDXPXGQEE/6ziBA==&quot;
+    },
+    {
+      &quot;@id&quot;: &quot;urn:uuid:2cea83fe-195f-4b14-bd30-1902ed4c8ffd&quot;,
+      &quot;@type&quot;: &quot;oapr:Rfc3161TimeStampToken&quot;,
+      &quot;oapr:anchorStatus&quot;: &quot;oapr:Complete&quot;,
+      &quot;oapr:trustBasis&quot;: &quot;oapr:QualifiedTrustService&quot;,
+      &quot;oapr:reliesOn&quot;: [&quot;oapr:X509Pki&quot;, &quot;oapr:EuTrustedList&quot;],
+      &quot;dcterms:dateSubmitted&quot;: &quot;2026-12-16T02:10:58Z&quot;,
+      &quot;oapr:attestedTime&quot;: &quot;2026-12-16T02:10:59Z&quot;,
+      &quot;oapr:messageImprint&quot;: {
+        &quot;@type&quot;: &quot;hashfn:sha256&quot;,
+        &quot;rdf:value&quot;: &quot;a9cb058c3ad3e8177c947d47e1870b8f32696707ff7c656b0e962b1686042e48&quot;
+      },
+      &quot;oapr:timeStampToken&quot;: &quot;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&quot;,
+      &quot;prov:wasAttributedTo&quot;: {
+        &quot;foaf:name&quot;: &quot;tsaeu2025rsa3.digicert.eu&quot;
+      }
+    }
+  ]
+}
+</code></pre>
+<h2 id="full-record" tabindex="-1">Full record</h2>
+<p>The same file, now described: a scanned prisoner registration card, front side. This record adds the file’s name, format and identifiers, its custody history and its description. It belongs to a batch of records signed with one touch and timestamped together, so it also has Merkle paths.</p>
 <p>Download: <a href="OAPR-v1-sample1.json">OAPR-v1-sample1.json</a></p>
-<p><img src="assets/fig-04-record-graph.svg" alt="Example record as a graph"></p>
+<p><img src="assets/fig-04-record-graph.svg" alt="The full record as a graph"></p>
 <p><em>Figure 1.</em> The parts of a record. The custodian, file, events and proof are signed. The timestamps are added afterwards.</p>
 <h3 id="the-file" tabindex="-1">The file</h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Part</th>
-<th>In the example</th>
+<th>In the record</th>
 </tr>
 </thead>
 <tbody>
@@ -208,7 +298,7 @@
 </tr>
 </tbody>
 </table></div>
-<p><a href="../../anchoring/ADR-030-eidas-rfc-3161-time-anchor.html">ADR-030</a> requires one RFC 3161 token from a qualified authority. This sample carries two, which the format allows. <code>oapr:qualifiedClaim</code> records what the authority claims; a verifier checks it against the EU trusted lists.</p>
+<p><a href="../../anchoring/ADR-030-eidas-rfc-3161-time-anchor.html">ADR-030</a> requires one RFC 3161 token from a qualified authority. This record carries two, which the format allows. <code>oapr:qualifiedClaim</code> records what the authority claims; a verifier checks it against the EU trusted lists.</p>
 <h3 id="the-record" tabindex="-1">The record</h3>
 <pre><code class="language-json">{
   &quot;@context&quot;: &quot;https://authenticmemory.org/ns/oapr/v1/oapr.jsonld&quot;,
@@ -842,72 +932,9 @@
   ]
 }
 </code></pre>
-<h2 id="sample-2%3A-minimal-record" tabindex="-1">Sample 2: minimal record</h2>
-<p>A record for the same file as sample 1, with almost nothing optional. It has the custodian, the file’s hash and the signature, with one Bitcoin proof and one RFC 3161 token.</p>
-<p>Download: <a href="OAPR-v1-sample2-minimal.json">OAPR-v1-sample2-minimal.json</a></p>
-<p>It leaves out the file name, identifiers, custody history and description, and gives only the authority’s name for the token. The proof is as strong as in sample 1, but the record says nothing about what the file is.</p>
-<pre><code class="language-json">{
-  &quot;@context&quot;: &quot;https://authenticmemory.org/ns/oapr/v1/oapr.jsonld&quot;,
-  &quot;@id&quot;: &quot;urn:uuid:dbe662bb-a86d-46d9-80a5-140d47ebaaa1&quot;,
-  &quot;@type&quot;: &quot;oapr:ProofRecord&quot;,
-  &quot;prov:wasAttributedTo&quot;: &quot;did:webvh:QmVrTipCDw1UuYUeMkk67xoWm9GxfGT7dKXj7eRNrkTrVG:archive.example.org&quot;,
-  &quot;oapr:subject&quot;: {
-    &quot;oapr:fileHash&quot;: &quot;sha256:b3a0abb7bd678b30b0950f2d8e36a91319f710f8eca95452999639f066a34f8a&quot;,
-    &quot;premis:fixity&quot;: [
-      {
-        &quot;@type&quot;: &quot;hashfn:sha256&quot;,
-        &quot;rdf:value&quot;: &quot;b3a0abb7bd678b30b0950f2d8e36a91319f710f8eca95452999639f066a34f8a&quot;
-      }
-    ]
-  },
-  &quot;sec:proof&quot;: {
-    &quot;@type&quot;: &quot;oapr:AttestationProof&quot;,
-    &quot;dcterms:created&quot;: &quot;2026-12-16T02:03:08Z&quot;,
-    &quot;sec:verificationMethod&quot;: &quot;did:webvh:QmVrTipCDw1UuYUeMkk67xoWm9GxfGT7dKXj7eRNrkTrVG:archive.example.org?versionId=1-QmQnj7HKn1cykhTu44Ctk2mQx7mCorN9i9si7fPWAtZNT8#g9isy9ef&quot;,
-    &quot;oapr:publicKeyHex&quot;: &quot;61f5ed02810f98e31cfe9f7c2b2cca51b3721aeb09e75ad4cdfdadc9d21b15d3&quot;,
-    &quot;oapr:signature&quot;: &quot;ed25519:f927af5d9f01afa48ba9c59ebc562198cc065cd4e5a9d909c0f20f981749d1d655a0bf6558119702ada6ebbb3f986ff14e897c8782cc3b25ab60f1e185aa4400&quot;,
-    &quot;oapr:authenticatorData&quot;: &quot;Jsa0WTgZh9QCog7jNiFyQTMBeqdznM6+m/cL8LJJ7MwFAAAAKg==&quot;,
-    &quot;oapr:clientDataJSON&quot;: &quot;eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiZzJmLWFGdWNHTGExNFZmckVZVlNNLTFJQnJRcHU1aHNHVkVzMjNuY3owNCIsIm9yaWdpbiI6Imh0dHBzOi8vcG9ydGFsLmV4YW1wbGUub3JnIiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ==&quot;
-  },
-  &quot;oapr:commitment&quot;: {
-    &quot;oapr:documentDigest&quot;: {
-      &quot;@type&quot;: &quot;hashfn:sha256&quot;,
-      &quot;rdf:value&quot;: &quot;a9cb058c3ad3e8177c947d47e1870b8f32696707ff7c656b0e962b1686042e48&quot;
-    }
-  },
-  &quot;oapr:timestamp&quot;: [
-    {
-      &quot;@id&quot;: &quot;urn:uuid:e6612891-dd7d-4020-9af8-9a626100282f&quot;,
-      &quot;@type&quot;: &quot;oapr:OpenTimestampsProof&quot;,
-      &quot;oapr:anchorStatus&quot;: &quot;oapr:Complete&quot;,
-      &quot;oapr:trustBasis&quot;: &quot;oapr:PublicBlockchain&quot;,
-      &quot;oapr:reliesOn&quot;: [&quot;oapr:Bitcoin&quot;],
-      &quot;dcterms:dateSubmitted&quot;: &quot;2026-12-16T02:10:55Z&quot;,
-      &quot;oapr:otsProof&quot;: &quot;AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIqcsFjDrT6Bd8lH1H4YcLjzJpZwf/fGVrDpYrFoYELkjwEKWZsSAZt7Za8mDtrltJAuYI8C9TWU5USEVUSUMgT0FQUiBTQU1QTEUsIE5PVCBBIFJFQUwgQklUQ09JTiBQUk9PRgjxIFP/CHRxfDyujA6fmLOHwuLyhg4YramrkyynfYaF4ao+CPAguLdVu6zTj0YpXOkdBKrniHNXCX+Z1JxKcxCifUau6U0I8SDEYogqbNnHfzOlpVk1tGfNzbXBgY8kve1ibRTZMBo0lAjwIOdPqJDdfC0itvCZ+i19empn1FYIBg4surxQZaPp3sW9CPEgrpnSrFPrKNtqujreC8nwfoXPZqS59Uaa1S7ghzWQP2gI8CDocOZmGE6Of7d8IcuUbmwiOH73vID32qND6z/Tc3syNAjxWQEAAAABjKOw9lBdG3bUPQz9tllGRVWYSvhlrWEDDhIyb8B8w0AAAAAAAP3///8Cr/I5qGV99k4WABSrjCCh2MMPeplwvhMaVHE7BiPv2QAAAAAAAAAAImog8AQAAAAACAjwIFGBcXvqh+5w47WgF1oupuF+DT7CB+9o8jZDAqQ0zyyDCAjxIDHqlxIAznUV/lshBXEzYvgHcxyRZN4TyylPs0kkhD3FCAjxIPunDF5c+bLI3KKs58wIrz+iaYCBXTOFZx5bhGdN8QSBCAjwIGd4E5x37oXMdMLJdDJ+eYfUjx2DkkxyNnGUrDujMdg5CAjxIEoddBrYH1f/2XeaoJEK7EnTehAflnIQGhdSsNDHUAiOCAjxINLViCf4dd1kocbDNeo0CF2shBQqwz67Mf7eG4oaOjZdCAjwIBmM3ijcsXDWgyVcmJEeY0jp40Sq+xb4VKdjljD/JgZ3CAjxIPOwyxu6MObF4SDmGDOXeYzW0Z0dZoFkQ4Kw3GyR5yvuCAjxIMXjMdbj521gasW9n9ab3iTmYZ29BcyCe/XmPiiqUudXCAjwIBXuj7S+JaGxTs3d14xAFp0mzoY4JwhcARmcFfa6m45RCAjxIDMOihue/fmQM6hIaQfrPhRiDs7qRfempCn55UtqGP0NCAjxIM03RMDGa7rwKKUoiKgxO4waBERrZFdlJkoa3kl/QuP4CAgABYiWDXPXGQEE/6ziBA==&quot;
-    },
-    {
-      &quot;@id&quot;: &quot;urn:uuid:2cea83fe-195f-4b14-bd30-1902ed4c8ffd&quot;,
-      &quot;@type&quot;: &quot;oapr:Rfc3161TimeStampToken&quot;,
-      &quot;oapr:anchorStatus&quot;: &quot;oapr:Complete&quot;,
-      &quot;oapr:trustBasis&quot;: &quot;oapr:QualifiedTrustService&quot;,
-      &quot;oapr:reliesOn&quot;: [&quot;oapr:X509Pki&quot;, &quot;oapr:EuTrustedList&quot;],
-      &quot;dcterms:dateSubmitted&quot;: &quot;2026-12-16T02:10:58Z&quot;,
-      &quot;oapr:attestedTime&quot;: &quot;2026-12-16T02:10:59Z&quot;,
-      &quot;oapr:messageImprint&quot;: {
-        &quot;@type&quot;: &quot;hashfn:sha256&quot;,
-        &quot;rdf:value&quot;: &quot;a9cb058c3ad3e8177c947d47e1870b8f32696707ff7c656b0e962b1686042e48&quot;
-      },
-      &quot;oapr:timeStampToken&quot;: &quot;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&quot;,
-      &quot;prov:wasAttributedTo&quot;: {
-        &quot;foaf:name&quot;: &quot;tsaeu2025rsa3.digicert.eu&quot;
-      }
-    }
-  ]
-}
-</code></pre>
 
 </article>
-<footer class="page-meta"><span>Version 1.4</span><span><a href="https://github.com/authenticmemory/docs-authenticmemory/commits/main/content/01-decisions/200-proof-record/OAPR-v1.0/03-example.md" title="Change history of this page on GitHub">Last modified <time datetime="2026-12-15">2026-12-15</time></a></span></footer>
+<footer class="page-meta"><span>Version 1.5</span><span><a href="https://github.com/authenticmemory/docs-authenticmemory/commits/main/content/01-decisions/200-proof-record/OAPR-v1.0/03-example.md" title="Change history of this page on GitHub">Last modified <time datetime="2026-12-15">2026-12-15</time></a></span></footer>
 <nav class="pager" aria-label="Previous and next page"><a class="prev" href="context.html"><span>Previous</span>OAPR v1 JSON-LD context</a><a class="next" href="../../tech-stack/index.html"><span>Next</span>Tech stack</a></nav>
 </main>
 <script defer src="../../../assets/lunr.min.js"></script>
