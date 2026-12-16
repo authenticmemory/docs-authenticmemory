@@ -1,25 +1,19 @@
 ---
-version: 1.2
+version: 1.4
 modified: 2026-12-15
 ---
 # OAPR v1 sample records
 
-Six sample documents for the Open Archival Proof Record ([ADR-120](../ADR-120-OAPR.md)). Three are proof records, two disclose content that a record withholds, and one is an anchor set.
+Two sample records in the Open Archival Proof Record format ([ADR-120](../ADR-120-OAPR.md)): one full, one minimal. Both are about the same file. The [schema page](./01-schema.md) has examples of anchor sets and disclosures.
 
 | Sample | Type | What it shows |
 |--------|------|---------------|
 | [1. Archival image](#sample-1%3A-archival-image) | `oapr:ProofRecord` | A full record, signed and timestamped in a batch |
-| [2. Oral history](#sample-2%3A-oral-history) | `oapr:ProofRecord` | A record signed on its own that replaces an earlier one, with a failed fixity check and withheld content |
-| [3. Transcript disclosure](#sample-3%3A-transcript-disclosure) | `oapr:Disclosure` | Revealing a whole withheld block from sample 2 |
-| [4. Year of birth disclosure](#sample-4%3A-year-of-birth-disclosure) | `oapr:Disclosure` | Revealing one value from a withheld block in sample 2 |
-| [5. Anchor set](#sample-5%3A-anchor-set) | `oapr:AnchorSet` | Timestamps over a batch, held outside its records |
-| [6. Minimal record](#sample-6%3A-minimal-record) | `oapr:ProofRecord` | A record with almost no optional members |
+| [2. Minimal record](#sample-2%3A-minimal-record) | `oapr:ProofRecord` | A record with almost no optional members |
 
 **What is real and what is not.** The institutions, files and people are invented. The Bitcoin proofs are synthetic, and each says so inside its own data, so they will not match a real Bitcoin block. The RFC 3161 tokens name two qualified authorities, Sectigo and DigiCert, and their signatures verify against the certificates they carry.
 
-**What was checked.** In samples 1, 2 and 6, the document digest, the Merkle paths where there are any, and the institution's signature all recompute. Every timestamp covers the right value. Both disclosures match the commitments in sample 2.
-
-All six samples are valid against the [OAPR v1 JSON Schema](./01-schema.md).
+**What was checked.** In both samples, the document digest and the institution's signature recompute, and so do the Merkle paths in sample 1. Every timestamp covers the right value. Both samples are valid against the [OAPR v1 JSON Schema](./01-schema.md).
 
 ## Sample 1: archival image
 
@@ -85,91 +79,13 @@ All three cover the same value, the Merkle root in `oapr:commitment`.
 ```json file=OAPR-v1-sample1.json
 ```
 
-## Sample 2: oral history
-
-One video file from a recorded interview. It shows several things that sample 1 does not.
-
-Download: [OAPR-v1-sample2-oral-history.oapr.json](./OAPR-v1-sample2-oral-history.oapr.json)
-
-| Feature | In the sample |
-|---------|---------------|
-| Replaces an earlier record | `prov:wasRevisionOf` names the record it replaces |
-| Signed and timestamped alone | There are no Merkle paths. The document digest itself is what the timestamps cover. |
-| Institution's own metadata | `oapr:declaredMetadata` carries four fields as the source system held them |
-| Description in XML | An EAD3 component is carried as text in `oapr:content` |
-| Two withheld blocks | The full transcript, and five details about the interviewee |
-
-### Custody history
-
-Twelve events, from transfer in February 2026 to a fixity check in November. They include a failure and its repair, which the record keeps:
-
-| Date | Event | Outcome |
-|------|-------|---------|
-| 1 August 2026 | Fixity check | Failure: the copy on storage node B had changed, and was quarantined |
-| 2 August 2026 | Replication | Success: the copy was replaced from storage node A |
-| 2 August 2026 | Fixity check | Success |
-
-### Two ways to withhold
-
-| Block | Method | What can be revealed later |
-|-------|--------|----------------------------|
-| Full transcript | `hmac-sha256` | The whole block only (sample 3) |
-| Interviewee details | `merkle-hmac-sha256` | One value at a time (sample 4) |
-
-### The record
-
-```json file=OAPR-v1-sample2-oral-history.oapr.json
-```
-
-## Sample 3: transcript disclosure
-
-A withheld block can be revealed later to a chosen reader. The institution sends the content with its salt, a secret random value that never appears in the record.
-
-Download: [OAPR-v1-sample3-disclosure-transcript.json](./OAPR-v1-sample3-disclosure-transcript.json)
-
-To check it, compute the HMAC-SHA-256 of the content's exact bytes, with the salt as the key. The result must equal the commitment in this document and in the transcript block of sample 2, the record named in `oapr:discloses`. The reader then knows that this is the text the institution committed to when it signed.
-
-```json file=OAPR-v1-sample3-disclosure-transcript.json
-```
-
-## Sample 4: year of birth disclosure
-
-This reveals one of the five interviewee details. The other four stay hidden.
-
-Download: [OAPR-v1-sample4-disclosure-year-of-birth.json](./OAPR-v1-sample4-disclosure-year-of-birth.json)
-
-To check it:
-
-1. Write the name and value as a JSON array in canonical form: `["year_of_birth",1931]`.
-2. Compute its HMAC-SHA-256, with the salt as the key.
-3. Follow `oapr:merklePath`. At each step, hash the byte `0x01`, the left value and the right value with SHA-256.
-4. The result must equal the commitment in this document and in the interviewee block of sample 2.
-
-The `0x01` byte is used only in these trees. The signing and timestamping trees of a record do not have it. The [schema](./01-schema.md) states this rule.
-
-```json file=OAPR-v1-sample4-disclosure-year-of-birth.json
-```
-
-## Sample 5: anchor set
-
-An anchor set adds timestamps to a value without changing any record. It is meant for batches whose records cannot hold another timestamp, such as those issued as [GPR v1](../ADR-100-GPR.md).
-
-Download: [OAPR-v1-sample5-anchor-set-for-v1-batch.oapr.json](./OAPR-v1-sample5-anchor-set-for-v1-batch.oapr.json)
-
-It names the value in `oapr:anchoredValue` and lists two RFC 3161 tokens over it. It carries no signature of its own. A reader matches it to a record by comparing the anchored value with the record's timestamped Merkle root.
-
-Despite its file name, this sample uses the batch root of sample 1, and its two tokens are the same ones. The file shows the form an anchor set would take for a GPR v1 batch.
-
-```json file=OAPR-v1-sample5-anchor-set-for-v1-batch.oapr.json
-```
-
-## Sample 6: minimal record
+## Sample 2: minimal record
 
 A record for the same file as sample 1, with almost nothing optional. It has the custodian, the file's hash and the signature, with one Bitcoin proof and one RFC 3161 token.
 
-Download: [OAPR-v1-sample6-minimal.json](./OAPR-v1-sample6-minimal.json)
+Download: [OAPR-v1-sample2-minimal.json](./OAPR-v1-sample2-minimal.json)
 
-It leaves out the file name, identifiers, custody history and description, and gives only the authority's name for the token. The proof is as strong as in the other samples, but the record says nothing about what the file is.
+It leaves out the file name, identifiers, custody history and description, and gives only the authority's name for the token. The proof is as strong as in sample 1, but the record says nothing about what the file is.
 
-```json file=OAPR-v1-sample6-minimal.json
+```json file=OAPR-v1-sample2-minimal.json
 ```

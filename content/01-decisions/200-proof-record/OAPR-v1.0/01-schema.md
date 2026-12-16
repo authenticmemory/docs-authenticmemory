@@ -1,5 +1,5 @@
 ---
-version: 1.1
+version: 1.2
 modified: 2026-12-15
 ---
 # OAPR v1 JSON Schema
@@ -37,6 +37,47 @@ The `@type` of a document selects the rules that apply to it.
 | `oapr:commitment` | The document digest and, for a batch, its Merkle path: what is timestamped | When there are timestamps |
 | `oapr:timestamp` | One or more timestamps | No |
 
+## Members of an anchor set
+
+An anchor set names the timestamped value in `oapr:anchoredValue` and lists its timestamps in `oapr:timestamp`. It has no signature of its own. A reader matches it to a record by comparing the value with the Merkle root, or the document digest, in the record's `oapr:commitment`.
+
+This example covers the batch root of [sample 1](./03-example.md). The token is shortened and the optional validation data left out; sample 1 holds both in full.
+
+```json
+{
+  "@context": "https://authenticmemory.org/ns/oapr/v1/oapr.jsonld",
+  "@id": "urn:uuid:eaa02018-567a-482e-ab0d-d3eb2321df71",
+  "@type": "oapr:AnchorSet",
+  "oapr:anchoredValue": "678fabd70842c58425acf0de3f400c024e9b3991fee2ab2800feaad9d3bd9e0c",
+  "oapr:timestamp": [
+    {
+      "@id": "urn:uuid:f002f2ce-4d36-4774-8322-0b1e1c76507f",
+      "@type": "oapr:Rfc3161TimeStampToken",
+      "oapr:anchorStatus": "oapr:Complete",
+      "oapr:trustBasis": "oapr:QualifiedTrustService",
+      "oapr:reliesOn": [
+        "oapr:X509Pki",
+        "oapr:EuTrustedList"
+      ],
+      "dcterms:dateSubmitted": "2026-12-16T01:51:39Z",
+      "oapr:attestedTime": "2026-12-16T01:51:39Z",
+      "oapr:accuracy": "PT1S",
+      "oapr:messageImprint": {
+        "@type": "hashfn:sha256",
+        "rdf:value": "678fabd70842c58425acf0de3f400c024e9b3991fee2ab2800feaad9d3bd9e0c"
+      },
+      "oapr:timeStampToken": "MIIRpgYJKoZIhvcNAQcCoIIR…",
+      "prov:wasAttributedTo": {
+        "@type": "premis:SoftwareAgent",
+        "foaf:name": "Sectigo Qualified Time Stamping Signer #3",
+        "oapr:policyOid": "0.4.0.2023.1.1",
+        "oapr:qualifiedClaim": true
+      }
+    }
+  ]
+}
+```
+
 ## Members of a disclosure
 
 A disclosure names the record in `oapr:discloses` and repeats the commitment of the withheld block in `oapr:contentCommitment`. The commitment method decides what else it holds:
@@ -46,7 +87,57 @@ A disclosure names the record in `oapr:discloses` and repeats the commitment of 
 | `hmac-sha256` | The whole block | `oapr:salt` and `oapr:content` |
 | `merkle-hmac-sha256` | One or more values from the block | `oapr:disclosedMember`: for each value, `oapr:memberName`, `oapr:content`, `oapr:salt` and `oapr:merklePath` |
 
-It carries no signature. Its authority comes from the commitment in the signed record. [Samples 3 and 4](./03-example.md) show both methods.
+It carries no signature. Its authority comes from the commitment in the signed record.
+
+The two examples below are complete and recompute to the commitments they hold. They come from an invented oral history record that is not published here, so the link to a signed record cannot be checked.
+
+**A whole block.** This reveals an interview transcript:
+
+```json
+{
+  "@context": "https://authenticmemory.org/ns/oapr/v1/oapr.jsonld",
+  "@id": "urn:uuid:645be794-47bf-49ec-9cf2-70018006a1c0",
+  "@type": "oapr:Disclosure",
+  "oapr:discloses": "urn:uuid:c41d9a70-6e1b-4a2f-8b93-2f5e7d1a0c66",
+  "oapr:contentCommitment": {
+    "oapr:commitmentMethod": "hmac-sha256",
+    "oapr:canonicalization": "bytes",
+    "rdf:value": "c6770c53e7817d9ae1298ab65e9615d4dd99b02763293aa87382488ea4937bc5"
+  },
+  "oapr:salt": "rEq/+HS4mwGFtyWxQTesW9O/Iewvvl5pSCjGa66KVZ0=",
+  "oapr:content": "INTERVIEWER: Could you tell us where you were in the winter of 1944?\nINTERVIEWEE: We were told to leave the village on a Tuesday ...\n"
+}
+```
+
+**A single value.** This reveals one of five details about the interviewee. The other four stay hidden:
+
+```json
+{
+  "@context": "https://authenticmemory.org/ns/oapr/v1/oapr.jsonld",
+  "@id": "urn:uuid:0d201d7d-1594-42f8-a48c-c9648edb45f6",
+  "@type": "oapr:Disclosure",
+  "oapr:discloses": "urn:uuid:c41d9a70-6e1b-4a2f-8b93-2f5e7d1a0c66",
+  "oapr:contentCommitment": {
+    "oapr:commitmentMethod": "merkle-hmac-sha256",
+    "oapr:canonicalization": "jcs",
+    "rdf:value": "f157f7cd94d3289da3da9c2c5575db4972985bcd908adc11f3cf92ad765e0f1f",
+    "oapr:leafCount": 5
+  },
+  "oapr:disclosedMember": [
+    {
+      "oapr:memberName": "year_of_birth",
+      "oapr:content": 1931,
+      "oapr:salt": "J0v3O4B9hEkOuGAJBMAC6d2Wo7VGF5O/lSMKGzz47tA=",
+      "oapr:merklePath": [
+        {
+          "oapr:siblingDigest": "3d2fc0487c95091e1698d0fb6615a2351442c46b9b851bc67e796cb198d34096",
+          "oapr:position": "left"
+        }
+      ]
+    }
+  ]
+}
+```
 
 ## Rules the schema enforces
 

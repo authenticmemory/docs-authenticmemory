@@ -151,6 +151,42 @@
 </tr>
 </tbody>
 </table></div>
+<h2 id="members-of-an-anchor-set" tabindex="-1">Members of an anchor set</h2>
+<p>An anchor set names the timestamped value in <code>oapr:anchoredValue</code> and lists its timestamps in <code>oapr:timestamp</code>. It has no signature of its own. A reader matches it to a record by comparing the value with the Merkle root, or the document digest, in the record’s <code>oapr:commitment</code>.</p>
+<p>This example covers the batch root of <a href="example.html">sample 1</a>. The token is shortened and the optional validation data left out; sample 1 holds both in full.</p>
+<pre><code class="language-json">{
+  &quot;@context&quot;: &quot;https://authenticmemory.org/ns/oapr/v1/oapr.jsonld&quot;,
+  &quot;@id&quot;: &quot;urn:uuid:eaa02018-567a-482e-ab0d-d3eb2321df71&quot;,
+  &quot;@type&quot;: &quot;oapr:AnchorSet&quot;,
+  &quot;oapr:anchoredValue&quot;: &quot;678fabd70842c58425acf0de3f400c024e9b3991fee2ab2800feaad9d3bd9e0c&quot;,
+  &quot;oapr:timestamp&quot;: [
+    {
+      &quot;@id&quot;: &quot;urn:uuid:f002f2ce-4d36-4774-8322-0b1e1c76507f&quot;,
+      &quot;@type&quot;: &quot;oapr:Rfc3161TimeStampToken&quot;,
+      &quot;oapr:anchorStatus&quot;: &quot;oapr:Complete&quot;,
+      &quot;oapr:trustBasis&quot;: &quot;oapr:QualifiedTrustService&quot;,
+      &quot;oapr:reliesOn&quot;: [
+        &quot;oapr:X509Pki&quot;,
+        &quot;oapr:EuTrustedList&quot;
+      ],
+      &quot;dcterms:dateSubmitted&quot;: &quot;2026-12-16T01:51:39Z&quot;,
+      &quot;oapr:attestedTime&quot;: &quot;2026-12-16T01:51:39Z&quot;,
+      &quot;oapr:accuracy&quot;: &quot;PT1S&quot;,
+      &quot;oapr:messageImprint&quot;: {
+        &quot;@type&quot;: &quot;hashfn:sha256&quot;,
+        &quot;rdf:value&quot;: &quot;678fabd70842c58425acf0de3f400c024e9b3991fee2ab2800feaad9d3bd9e0c&quot;
+      },
+      &quot;oapr:timeStampToken&quot;: &quot;MIIRpgYJKoZIhvcNAQcCoIIR…&quot;,
+      &quot;prov:wasAttributedTo&quot;: {
+        &quot;@type&quot;: &quot;premis:SoftwareAgent&quot;,
+        &quot;foaf:name&quot;: &quot;Sectigo Qualified Time Stamping Signer #3&quot;,
+        &quot;oapr:policyOid&quot;: &quot;0.4.0.2023.1.1&quot;,
+        &quot;oapr:qualifiedClaim&quot;: true
+      }
+    }
+  ]
+}
+</code></pre>
 <h2 id="members-of-a-disclosure" tabindex="-1">Members of a disclosure</h2>
 <p>A disclosure names the record in <code>oapr:discloses</code> and repeats the commitment of the withheld block in <code>oapr:contentCommitment</code>. The commitment method decides what else it holds:</p>
 <div class="table-wrap"><table>
@@ -174,7 +210,50 @@
 </tr>
 </tbody>
 </table></div>
-<p>It carries no signature. Its authority comes from the commitment in the signed record. <a href="example.html">Samples 3 and 4</a> show both methods.</p>
+<p>It carries no signature. Its authority comes from the commitment in the signed record.</p>
+<p>The two examples below are complete and recompute to the commitments they hold. They come from an invented oral history record that is not published here, so the link to a signed record cannot be checked.</p>
+<p><strong>A whole block.</strong> This reveals an interview transcript:</p>
+<pre><code class="language-json">{
+  &quot;@context&quot;: &quot;https://authenticmemory.org/ns/oapr/v1/oapr.jsonld&quot;,
+  &quot;@id&quot;: &quot;urn:uuid:645be794-47bf-49ec-9cf2-70018006a1c0&quot;,
+  &quot;@type&quot;: &quot;oapr:Disclosure&quot;,
+  &quot;oapr:discloses&quot;: &quot;urn:uuid:c41d9a70-6e1b-4a2f-8b93-2f5e7d1a0c66&quot;,
+  &quot;oapr:contentCommitment&quot;: {
+    &quot;oapr:commitmentMethod&quot;: &quot;hmac-sha256&quot;,
+    &quot;oapr:canonicalization&quot;: &quot;bytes&quot;,
+    &quot;rdf:value&quot;: &quot;c6770c53e7817d9ae1298ab65e9615d4dd99b02763293aa87382488ea4937bc5&quot;
+  },
+  &quot;oapr:salt&quot;: &quot;rEq/+HS4mwGFtyWxQTesW9O/Iewvvl5pSCjGa66KVZ0=&quot;,
+  &quot;oapr:content&quot;: &quot;INTERVIEWER: Could you tell us where you were in the winter of 1944?\nINTERVIEWEE: We were told to leave the village on a Tuesday ...\n&quot;
+}
+</code></pre>
+<p><strong>A single value.</strong> This reveals one of five details about the interviewee. The other four stay hidden:</p>
+<pre><code class="language-json">{
+  &quot;@context&quot;: &quot;https://authenticmemory.org/ns/oapr/v1/oapr.jsonld&quot;,
+  &quot;@id&quot;: &quot;urn:uuid:0d201d7d-1594-42f8-a48c-c9648edb45f6&quot;,
+  &quot;@type&quot;: &quot;oapr:Disclosure&quot;,
+  &quot;oapr:discloses&quot;: &quot;urn:uuid:c41d9a70-6e1b-4a2f-8b93-2f5e7d1a0c66&quot;,
+  &quot;oapr:contentCommitment&quot;: {
+    &quot;oapr:commitmentMethod&quot;: &quot;merkle-hmac-sha256&quot;,
+    &quot;oapr:canonicalization&quot;: &quot;jcs&quot;,
+    &quot;rdf:value&quot;: &quot;f157f7cd94d3289da3da9c2c5575db4972985bcd908adc11f3cf92ad765e0f1f&quot;,
+    &quot;oapr:leafCount&quot;: 5
+  },
+  &quot;oapr:disclosedMember&quot;: [
+    {
+      &quot;oapr:memberName&quot;: &quot;year_of_birth&quot;,
+      &quot;oapr:content&quot;: 1931,
+      &quot;oapr:salt&quot;: &quot;J0v3O4B9hEkOuGAJBMAC6d2Wo7VGF5O/lSMKGzz47tA=&quot;,
+      &quot;oapr:merklePath&quot;: [
+        {
+          &quot;oapr:siblingDigest&quot;: &quot;3d2fc0487c95091e1698d0fb6615a2351442c46b9b851bc67e796cb198d34096&quot;,
+          &quot;oapr:position&quot;: &quot;left&quot;
+        }
+      ]
+    }
+  ]
+}
+</code></pre>
 <h2 id="rules-the-schema-enforces" tabindex="-1">Rules the schema enforces</h2>
 <ul>
 <li><strong>Closed objects.</strong> An unknown or misspelt member is an error. Only the institution’s own metadata (<code>oapr:content</code> and <code>oapr:declaredMetadata</code>) is free-form.</li>
@@ -1338,7 +1417,7 @@
 </code></pre>
 
 </article>
-<footer class="page-meta"><span>Version 1.1</span><span><a href="https://github.com/authenticmemory/docs-authenticmemory/commits/main/content/01-decisions/200-proof-record/OAPR-v1.0/01-schema.md" title="Change history of this page on GitHub">Last modified <time datetime="2026-12-15">2026-12-15</time></a></span></footer>
+<footer class="page-meta"><span>Version 1.2</span><span><a href="https://github.com/authenticmemory/docs-authenticmemory/commits/main/content/01-decisions/200-proof-record/OAPR-v1.0/01-schema.md" title="Change history of this page on GitHub">Last modified <time datetime="2026-12-15">2026-12-15</time></a></span></footer>
 <nav class="pager" aria-label="Previous and next page"><a class="prev" href="../ADR-120-OAPR.html"><span>Previous</span>Open Archival Proof Record (OAPR) v1</a><a class="next" href="context.html"><span>Next</span>OAPR v1 JSON-LD context</a></nav>
 </main>
 <script defer src="../../../assets/lunr.min.js"></script>
