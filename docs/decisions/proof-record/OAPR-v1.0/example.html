@@ -58,12 +58,12 @@
 </tr>
 <tr>
 <td><a href="#anchor-set-from-izenpe">Anchor set from Izenpe</a></td>
-<td>One more timestamp for the minimal record, from a third qualified authority</td>
+<td>One more timestamp for the minimal record, from a third qualified authority, on its own and added to the record</td>
 </tr>
 </tbody>
 </table></div>
 <p><strong>What is real and what is not.</strong> The institutions, files and people are invented. The Bitcoin proofs are synthetic, and each says so inside its own data, so they will not match a real Bitcoin block. The RFC 3161 tokens name two qualified authorities, Sectigo and DigiCert, and their signatures verify against the certificates they carry. The token in the anchor set was issued by Izenpe on 16 December 2026 for the minimal record.</p>
-<p><strong>What was checked.</strong> In both samples, the document digest and the institution’s signature recompute, and so do the Merkle paths in the full record. Every timestamp covers the right value. Both samples and the anchor set are valid against the <a href="schema.html">OAPR v1 JSON Schema</a>.</p>
+<p><strong>What was checked.</strong> In both samples, the document digest and the institution’s signature recompute, and so do the Merkle paths in the full record. Every timestamp covers the right value. Both samples, the anchor set and the minimal record with the Izenpe entry are valid against the <a href="schema.html">OAPR v1 JSON Schema</a>.</p>
 <h2 id="minimal-record" tabindex="-1">Minimal record</h2>
 <p>The format at its simplest: a custodian states that it holds a file with this hash, signs the statement, and has it timestamped.</p>
 <p>Download: <a href="OAPR-v1-sample2-minimal.json">OAPR-v1-sample2-minimal.json</a></p>
@@ -989,7 +989,6 @@
 <p>The rest comes from other sources: the revocation lists from the addresses in the certificates, and the trusted-list snapshot from the Spanish trusted list.</p>
 <p><strong>What was checked.</strong> The token covers the right value, and its signature and certificates verify from the anchor set alone. Neither certificate below the root was on its revocation list. The Spanish trusted list, number 191, has the signing certificate under a qualified timestamping service with the status <em>granted</em>. The XML signature of the list itself was not checked.</p>
 <p><strong>Why the match is by certificate.</strong> The list has four timestamping services for Izenpe, and two of them are withdrawn. One of the withdrawn services has the name of the authority that issued the signing certificate, so a match by name could give the wrong answer.</p>
-<p>The entry can also be added to the <code>oapr:timestamp</code> list of the minimal record. The record stays valid, and its document digest and signature do not change.</p>
 <pre><code class="language-json">{
   &quot;@context&quot;: &quot;https://authenticmemory.org/ns/oapr/v1/oapr.jsonld&quot;,
   &quot;@id&quot;: &quot;urn:uuid:7ab1b666-e2ff-4dcb-a7f5-2509686196b2&quot;,
@@ -1065,6 +1064,31 @@
   ]
 }
 </code></pre>
+<h3 id="the-same-timestamp-in-the-record" tabindex="-1">The same timestamp in the record</h3>
+<p>The entry can also go into the record itself. This is the minimal record with the Izenpe entry added.</p>
+<p>Download: <a href="OAPR-v1-sample4-minimal-with-izenpe.json">OAPR-v1-sample4-minimal-with-izenpe.json</a></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Minimal record</th>
+<th>With Izenpe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>oapr:timestamp</code></td>
+<td>Two entries: Bitcoin and DigiCert</td>
+<td>Three entries: Bitcoin, DigiCert and Izenpe</td>
+</tr>
+<tr>
+<td>Everything else</td>
+<td>As published above</td>
+<td>The same</td>
+</tr>
+</tbody>
+</table></div>
+<p>The timestamps lie outside what the institution signs and what is timestamped. The signature and the document digest therefore still hold, and the record is valid against the same schema.</p>
 
 </article>
 <footer class="page-meta"><span>Version 1.6</span><span><a href="https://github.com/authenticmemory/docs-authenticmemory/commits/main/content/01-decisions/200-proof-record/OAPR-v1.0/03-example.md" title="Change history of this page on GitHub">Last modified <time datetime="2026-12-15">2026-12-15</time></a></span></footer>

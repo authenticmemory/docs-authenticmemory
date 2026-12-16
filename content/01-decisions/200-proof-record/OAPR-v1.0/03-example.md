@@ -10,11 +10,11 @@ Two sample records in the Open Archival Proof Record format ([ADR-120](../ADR-12
 |--------|---------------|
 | [Minimal record](#minimal-record) | A signed and timestamped record with almost nothing optional |
 | [Full record](#full-record) | The same file with its custody history, description and source, signed and timestamped in a batch |
-| [Anchor set from Izenpe](#anchor-set-from-izenpe) | One more timestamp for the minimal record, from a third qualified authority |
+| [Anchor set from Izenpe](#anchor-set-from-izenpe) | One more timestamp for the minimal record, from a third qualified authority, on its own and added to the record |
 
 **What is real and what is not.** The institutions, files and people are invented. The Bitcoin proofs are synthetic, and each says so inside its own data, so they will not match a real Bitcoin block. The RFC 3161 tokens name two qualified authorities, Sectigo and DigiCert, and their signatures verify against the certificates they carry. The token in the anchor set was issued by Izenpe on 16 December 2026 for the minimal record.
 
-**What was checked.** In both samples, the document digest and the institution's signature recompute, and so do the Merkle paths in the full record. Every timestamp covers the right value. Both samples and the anchor set are valid against the [OAPR v1 JSON Schema](./01-schema.md).
+**What was checked.** In both samples, the document digest and the institution's signature recompute, and so do the Merkle paths in the full record. Every timestamp covers the right value. Both samples, the anchor set and the minimal record with the Izenpe entry are valid against the [OAPR v1 JSON Schema](./01-schema.md).
 
 ## Minimal record
 
@@ -123,7 +123,18 @@ The rest comes from other sources: the revocation lists from the addresses in th
 
 **Why the match is by certificate.** The list has four timestamping services for Izenpe, and two of them are withdrawn. One of the withdrawn services has the name of the authority that issued the signing certificate, so a match by name could give the wrong answer.
 
-The entry can also be added to the `oapr:timestamp` list of the minimal record. The record stays valid, and its document digest and signature do not change.
-
 ```json file=OAPR-v1-sample3-izenpe-anchor-set.json
 ```
+
+### The same timestamp in the record
+
+The entry can also go into the record itself. This is the minimal record with the Izenpe entry added.
+
+Download: [OAPR-v1-sample4-minimal-with-izenpe.json](./OAPR-v1-sample4-minimal-with-izenpe.json)
+
+| Part | Minimal record | With Izenpe |
+|------|----------------|-------------|
+| `oapr:timestamp` | Two entries: Bitcoin and DigiCert | Three entries: Bitcoin, DigiCert and Izenpe |
+| Everything else | As published above | The same |
+
+The timestamps lie outside what the institution signs and what is timestamped. The signature and the document digest therefore still hold, and the record is valid against the same schema.
