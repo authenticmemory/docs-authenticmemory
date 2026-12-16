@@ -799,7 +799,7 @@ sequenceDiagram
 | Record to time, authority | RFC 3161 token: nonce, imprint, chain, revocation, trusted-list status at issuance | In progress |
 | Authority to qualified status | Trusted-list snapshot archived and its digest stored; a trust-list steward | Planned for RFC 3161 v2 |
 | Verifier result to reader | Per-check results, proven and declared kept apart | Partial. Gating the top-level result on key status was rated critical (T-02). |
-| Record to linked-data consumer | Frozen, bundled contexts at one fixed address | The OAPR v1.0 context is approved, but its address returned 404 on 15 December 2026. The GPR v1 context is inaccurate. |
+| Record to linked-data consumer | Frozen, bundled contexts at one fixed address | The OAPR v1.0 context is approved and has been live at its address since 16 December 2026 (UTC). The GPR v1 context is inaccurate. |
 
 ![Figure 7b: Institution, key, record and time joined in a row, with a red link from the record down to the reader](./assets/fig-07b-four-links-of-trust.svg)
 
