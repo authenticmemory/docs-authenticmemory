@@ -1,0 +1,13 @@
+{
+  "@context": "https://authenticmemory.org/ns/oapr/v1/oapr.jsonld",
+  "@id": "urn:uuid:645be794-47bf-49ec-9cf2-70018006a1c0",
+  "@type": "oapr:Disclosure",
+  "oapr:discloses": "urn:uuid:c41d9a70-6e1b-4a2f-8b93-2f5e7d1a0c66",
+  "oapr:contentCommitment": {
+    "oapr:commitmentMethod": "hmac-sha256",
+    "oapr:canonicalization": "bytes",
+    "rdf:value": "c6770c53e7817d9ae1298ab65e9615d4dd99b02763293aa87382488ea4937bc5"
+  },
+  "oapr:salt": "rEq/+HS4mwGFtyWxQTesW9O/Iewvvl5pSCjGa66KVZ0=",
+  "oapr:content": "INTERVIEWER: Could you tell us where you were in the winter of 1944?\nINTERVIEWEE: We were told to leave the village on a Tuesday ...\n"
+}

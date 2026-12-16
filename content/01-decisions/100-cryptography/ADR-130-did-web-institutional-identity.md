@@ -1,6 +1,6 @@
 ---
 version: 1.0
-modified: 2026-12-01
+modified: 2026-12-15
 ---
 # did:webvh institutional identity
 Architectural Decision Record (ADR) **130**
@@ -15,7 +15,7 @@ Accepted
 
 ## Context / Requirement Reference
 
-Verifiers need to find the public key that signed an Open Proof Record, know that it belongs to the named institution, and know which key was valid on the signing date, including after rotations, revocations and domain changes. Memory institutions, especially national archives and memorial sites, are unlikely to accept that the authenticity of their records depends on membership of a centrally governed trust list.
+Verifiers need to find the public key that signed an [Open Archival Proof Record (OAPR)](../200-proof-record/ADR-120-OAPR.md), know that it belongs to the named institution, and know which key was valid on the signing date, including after rotations, revocations and domain changes. Memory institutions, especially national archives and memorial sites, are unlikely to accept that the authenticity of their records depends on membership of a centrally governed trust list.
 
 The identity method therefore has to:
 
@@ -29,13 +29,14 @@ Each institution publishes its keys as a **Decentralized Identifier on its own p
 
 - **did:web.** Published at `/.well-known/did.json` for the first pilot institutions.
 - **did:webvh.** The target method (DIF "did:web + Verifiable History", version 1.0), published at `/.well-known/did.jsonl` alongside a plain `did.json` for compatibility. It provides a self-certifying identifier (SCID), a hash-chained log of every DID document version, pre-rotation and `portable: true` for domain moves.
-- **Key identifier.** The OPR's `key_id` is a DID URL (for example `did:web:kz-gedenkstaette-dachau.de#key-2026`).
+- **Custodian identifier.** The OAPR names the institution by its DID in `prov:wasAttributedTo`.
+- **Key identifier.** The OAPR names its signing key in `sec:verificationMethod`, which is a DID URL (for example `did:web:kz-gedenkstaette-dachau.de#key-2026`).
 - **Revocation and rotation.** Key revocation is published as a revocation date in the DID document, followed by rotation. Annual rotation is expected.
 
 ## Rationale
 
 - **Sovereignty.** Each institution is its own trust root. Verification checks the institution's own signature, not a central authorisation.
-- **Verifiable key history.** The key that signed an OPR is validated against the log entry authoritative at signing time, so records signed under retired keys stay verifiable.
+- **Verifiable key history.** The key that signed an OAPR is validated against the log entry authoritative at signing time, so records signed under retired keys stay verifiable.
 - **Resistance to domain takeover.** Whoever later controls the domain cannot forge a substitute identity or rewrite the log without breaking the chain.
 - **Pre-rotation.** A compromised signing key does not permit an unauthorised rotation.
 - **Backwards compatibility.** Existing did:web tooling keeps working, and did:web identities can be upgraded in place.

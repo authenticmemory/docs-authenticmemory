@@ -1,13 +1,13 @@
 ---
 version: 1.0
-modified: 2026-12-01
+modified: 2026-12-15
 ---
 # Opentimestamps time anchor
 Architectural Decision Record (ADR) **020**
 
 ## Description
 
-Anchor Open Proof Records (OPRs) to Bitcoin through OpenTimestamps calendars with Merkle aggregation.
+Anchor [Open Archival Proof Records (OAPRs)](../200-proof-record/ADR-120-OAPR.md) to Bitcoin through OpenTimestamps calendars with Merkle aggregation.
 
 ## Status
 
@@ -19,11 +19,11 @@ Authentic Memory has selected the Bitcoin blockchain network as its primary time
 
 ## Decision
 
-- The institutional portal aggregates the digests of signed OPRs in a signing batch into a Merkle tree and submits them to the public **OpenTimestamps (OTS) calendars**.
+- The institutional portal aggregates the digests (`oapr:documentDigest`) of signed OAPRs in a signing batch into a Merkle tree and submits them to the public **OpenTimestamps (OTS) calendars**.
 - The calendars aggregate submissions from all users into a further Merkle tree and commit its root in a Bitcoin transaction (C8).
 - Submission goes to **multiple calendar servers with automatic retry**.
 - The portal later **upgrades** pending proofs to complete Bitcoin proofs once the commitment is confirmed.
-- The OTS proof is stored in the OPR's `timestamps` array with its method, status, submission date and, once confirmed, block height.
+- The OTS proof is stored in the OAPR's `oapr:timestamp` list as an `oapr:OpenTimestampsProof`. The entry holds the proof itself (`oapr:otsProof`), its status (`oapr:anchorStatus`) and its submission date (`dcterms:dateSubmitted`). The Bitcoin block height is not a separate member; it is read from the completed proof.
 
 
 ## Rationale

@@ -43,7 +43,7 @@ Adopt OAPR v1 as defined by three approved documents:
 |----------|---------|
 | [JSON Schema](./OAPR-v1.0/01-schema.md) | What a valid record looks like |
 | [JSON-LD context](./OAPR-v1.0/02-context.md) | What each name in a record means |
-| [Example record](./OAPR-v1.0/03-example.md) | A complete record, signed and timestamped |
+| [Sample records](./OAPR-v1.0/03-example.md) | Complete records, signed and timestamped, with an anchor set and two disclosures |
 
 The main choices are:
 

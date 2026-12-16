@@ -629,7 +629,7 @@ ADR-030 delivers this in two stages. **Stage A** writes anchor-set files beside 
 
 *Figure 4a. The vocabulary layers. C2PA stands beside the stack and is not part of it.*
 
-**One form, signed as written.** OAPR v1.0 uses namespaced names, such as `premis:size`, and the record is signed and checked with those names. There is no separate short-key form. The [context](../01-decisions/200-proof-record/OAPR-v1.0/02-context.md) binds each prefix to its vocabulary and gives the type of values that are not plain text. In a test of the approved example, all 78 names survived expansion, giving 394 statements.
+**One form, signed as written.** OAPR v1.0 uses namespaced names, such as `premis:size`, and the record is signed and checked with those names. There is no separate short-key form. The [context](../01-decisions/200-proof-record/OAPR-v1.0/02-context.md) binds each prefix to its vocabulary and gives the type of values that are not plain text. In a test of the approved example (sample 1), all 82 names survived expansion, giving 439 statements.
 
 JSON-LD alone would hide typing mistakes: a misspelt name such as `oapr:fileHsh` expands as if it were a new property. The closed JSON Schema rejects it. This is why both checks are needed ([ADR-399](../01-decisions/300-tech-stack/ADR-399-json-schema-linked-data.md)).
 

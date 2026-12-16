@@ -1,6 +1,6 @@
 ---
 version: 1.0
-modified: 2026-12-01
+modified: 2026-12-15
 ---
 # Bitcoin blockchain time anchor
 Architectural Decision Record (ADR) **010**
@@ -15,7 +15,7 @@ Accepted
 
 ## Context / Requirement Reference
 
-The core guarantee of Authentic Memory's Open Proof Record is **existence**: a publicly verifiable lower bound on the date by which a file existed in exactly its current form. The evidentiary value of that lower bound depends on *when* it is created, because a timestamp made before indistinguishable synthetic media became possible supports an inference that a later one cannot.
+The core guarantee of Authentic Memory's [Open Archival Proof Record (OAPR)](../200-proof-record/ADR-120-OAPR.md) is **existence**: a publicly verifiable lower bound on the date by which a file existed in exactly its current form. The evidentiary value of that lower bound depends on *when* it is created, because a timestamp made before indistinguishable synthetic media became possible supports an inference that a later one cannot.
 
 The time anchor therefore has to:
 
@@ -26,7 +26,7 @@ The time anchor therefore has to:
 
 ## Decision
 
-Anchor every Open Proof Record in the Bitcoin blockchain. The hash of each signed OPR (or of a Merkle root over a batch of them) is committed to a Bitcoin transaction through the OpenTimestamps protocol. The resulting proof is stored in the OPR's `timestamps` array.
+Anchor every OAPR in the Bitcoin blockchain. The hash of each signed OAPR (or of a Merkle root over a batch of them) is committed to a Bitcoin transaction through the OpenTimestamps protocol. The resulting proof is stored in the OAPR's `oapr:timestamp` list.
 
 ## Rationale
 

@@ -8,10 +8,10 @@ Authentic Memory creates proof records that attest to a fact in the real world. 
 
 The proof record is serialized as a JSON record ([ADR-399](../300-tech-stack/ADR-399-json-schema-linked-data.md)).
 
-The first version of the proof record was referred to as the GPR.
+The first version of the proof record was referred to as the GAMI Proof Record ([GPR](ADR-100-GPR.md)).
 
-The current version is called the Open Archival Proof Record (OAPR)
+The current version is called the Open Archival Proof Record ([OAPR](ADR-120-OAPR.md))
 
-Each OAPR file is represented by a unique hash fingerprint with two timestamps to anchor them in time: a Bitcoin blockain transaction ([ADR 010](../000-anchoring/ADR-010-bitcoin-blockchain-time-anchor.md)) and a RFC 3161 timestamp ([ADR 030](../000-anchoring/ADR-030-eidas-rfc-3161-time-anchor.md)) certified by an EU-based eIDAS authority.
+Each file attested by an OAPR is represented by a unique hash fingerprint with two timestamps to anchor them in time: a Bitcoin blockain transaction ([ADR 010](../000-anchoring/ADR-010-bitcoin-blockchain-time-anchor.md)) and a RFC 3161 timestamp ([ADR 030](../000-anchoring/ADR-030-eidas-rfc-3161-time-anchor.md)) certified by an EU-based eIDAS authority.
 
 

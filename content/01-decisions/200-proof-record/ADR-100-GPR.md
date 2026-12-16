@@ -102,9 +102,9 @@ In outline, a finished record has this shape:
 
 ### A fully populated record
 
-This is a real record from the service, [GPR-v1-sample.json](GPR-v1/GPR-v1-sample.json). It was signed with a hardware key as part of a batch, stamped in a batch, and confirmed in Bitcoin.
+This is a real record from the service, [GPR-v1-sample1.json](GPR-v1/GPR-v1-sample1.json). It was signed with a hardware key as part of a batch, stamped in a batch, and confirmed in Bitcoin.
 
-```json file=GPR-v1/GPR-v1-sample.json
+```json file=GPR-v1/GPR-v1-sample1.json
 ```
 
 ### Members
@@ -248,7 +248,7 @@ GPR v1 does what it was designed to do. It was replaced because its format could
 
 | File | Content |
 |------|---------|
-| [GPR-v1-sample.json](GPR-v1/GPR-v1-sample.json) | A real record: batch-signed with a hardware key, batch-stamped and confirmed in Bitcoin. Its signature, both Merkle paths and its document hash verify. |
+| [GPR-v1-sample1.json](GPR-v1/GPR-v1-sample1.json) | A real record: batch-signed with a hardware key, batch-stamped and confirmed in Bitcoin. Its signature, both Merkle paths and its document hash verify. |
 | [GPRv1-sample2.json](GPR-v1/GPRv1-sample2.json) | An annotated record that names the code writing each member. Values are synthetic and will not verify. It contains comments, so it is not plain JSON. |
 | [GPR_v1_schema.pdf](GPR-v1/GPR_v1_schema.pdf) | The published linked-data context at `https://authenticmemory.org/schema/v1` |
 | [GPRv1-proof-record-source-code.pdf](GPR-v1/GPRv1-proof-record-source-code.pdf) | A walkthrough of the code that writes each member, as of 17 November 2026 |
