@@ -1,5 +1,5 @@
 ---
-version: 1.0
+version: 1.1
 modified: 2026-12-15
 ---
 # OAPR v1 JSON-LD context
@@ -22,7 +22,7 @@ Property names in a record are already namespaced, such as `premis:size`. The co
 
 | Prefix | Vocabulary | Used for |
 |--------|------------|----------|
-| `oapr` | The record's own terms | Record, proof, commitment and timestamps |
+| `oapr` | The record's own terms | Record, proof, commitment, timestamps and disclosures |
 | `prov` | W3C PROV-O | Custodian, events, sources and revisions |
 | `premis` | PREMIS 3 | Fixity, size, identifiers, outcomes and software agents |
 | `evt`, `evo`, `hashfn`, `arole` | Library of Congress preservation vocabularies | Event types, event outcomes, hash functions and agent roles |
@@ -38,10 +38,10 @@ Property names in a record are already namespaced, such as `premis:size`. The co
 |-----------|------------|--------|
 | Verbatim JSON (`@json`) | `oapr:content`, `oapr:declaredMetadata`, `oapr:contentEncrypted` | The institution's metadata and the encrypted content are carried unchanged, not interpreted |
 | Ordered list (`@list`) | `oapr:merklePath`, `oapr:certificate` | Order matters |
-| Unordered set (`@set`) | `premis:fixity`, `premis:identifier`, `oapr:description`, `oapr:timestamp` and others | One value and several values read the same way |
+| Unordered set (`@set`) | `premis:fixity`, `premis:identifier`, `oapr:description`, `oapr:timestamp`, `oapr:disclosedMember` and others | One value and several values read the same way |
 | Graph (`@graph`) | `sec:proof` | Statements about the proof stay apart from statements about the record |
-| Link (`@id`) | The custodian, verification method, outcomes, trust basis and others | The value identifies something; it is not text |
-| Typed value | Dates, times, sizes, base64 data and others | The value has an XML Schema data type |
+| Link (`@id`) | The custodian, the record a disclosure refers to, verification method, outcomes, trust basis and others | The value identifies something; it is not text |
+| Typed value | Dates, times, sizes, base64 data such as salts, and others | The value has an XML Schema data type |
 
 ## The context
 

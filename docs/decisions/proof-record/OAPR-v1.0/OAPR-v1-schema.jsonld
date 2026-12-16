@@ -150,6 +150,15 @@
     },
     "oapr:leafCount": {
       "@type": "xsd:positiveInteger"
+    },
+    "oapr:discloses": {
+      "@type": "@id"
+    },
+    "oapr:salt": {
+      "@type": "xsd:base64Binary"
+    },
+    "oapr:disclosedMember": {
+      "@container": "@set"
     }
   },
   "@id": "https://authenticmemory.org/ns/oapr/v1/oapr.jsonld",

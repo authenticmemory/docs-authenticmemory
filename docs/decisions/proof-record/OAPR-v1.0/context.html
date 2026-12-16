@@ -85,7 +85,7 @@
 <tr>
 <td><code>oapr</code></td>
 <td>The record’s own terms</td>
-<td>Record, proof, commitment and timestamps</td>
+<td>Record, proof, commitment, timestamps and disclosures</td>
 </tr>
 <tr>
 <td><code>prov</code></td>
@@ -151,7 +151,7 @@
 </tr>
 <tr>
 <td>Unordered set (<code>@set</code>)</td>
-<td><code>premis:fixity</code>, <code>premis:identifier</code>, <code>oapr:description</code>, <code>oapr:timestamp</code> and others</td>
+<td><code>premis:fixity</code>, <code>premis:identifier</code>, <code>oapr:description</code>, <code>oapr:timestamp</code>, <code>oapr:disclosedMember</code> and others</td>
 <td>One value and several values read the same way</td>
 </tr>
 <tr>
@@ -161,12 +161,12 @@
 </tr>
 <tr>
 <td>Link (<code>@id</code>)</td>
-<td>The custodian, verification method, outcomes, trust basis and others</td>
+<td>The custodian, the record a disclosure refers to, verification method, outcomes, trust basis and others</td>
 <td>The value identifies something; it is not text</td>
 </tr>
 <tr>
 <td>Typed value</td>
-<td>Dates, times, sizes, base64 data and others</td>
+<td>Dates, times, sizes, base64 data such as salts, and others</td>
 <td>The value has an XML Schema data type</td>
 </tr>
 </tbody>
@@ -324,6 +324,15 @@
     },
     &quot;oapr:leafCount&quot;: {
       &quot;@type&quot;: &quot;xsd:positiveInteger&quot;
+    },
+    &quot;oapr:discloses&quot;: {
+      &quot;@type&quot;: &quot;@id&quot;
+    },
+    &quot;oapr:salt&quot;: {
+      &quot;@type&quot;: &quot;xsd:base64Binary&quot;
+    },
+    &quot;oapr:disclosedMember&quot;: {
+      &quot;@container&quot;: &quot;@set&quot;
     }
   },
   &quot;@id&quot;: &quot;https://authenticmemory.org/ns/oapr/v1/oapr.jsonld&quot;,
@@ -333,7 +342,7 @@
 </code></pre>
 
 </article>
-<footer class="page-meta"><span>Version 1.0</span><span><a href="https://github.com/authenticmemory/docs-authenticmemory/commits/main/content/01-decisions/200-proof-record/OAPR-v1.0/02-context.md" title="Change history of this page on GitHub">Last modified <time datetime="2026-12-15">2026-12-15</time></a></span></footer>
+<footer class="page-meta"><span>Version 1.1</span><span><a href="https://github.com/authenticmemory/docs-authenticmemory/commits/main/content/01-decisions/200-proof-record/OAPR-v1.0/02-context.md" title="Change history of this page on GitHub">Last modified <time datetime="2026-12-15">2026-12-15</time></a></span></footer>
 <nav class="pager" aria-label="Previous and next page"><a class="prev" href="schema.html"><span>Previous</span>OAPR v1 JSON Schema</a><a class="next" href="example.html"><span>Next</span>OAPR v1 sample records</a></nav>
 </main>
 <script defer src="../../../assets/lunr.min.js"></script>
