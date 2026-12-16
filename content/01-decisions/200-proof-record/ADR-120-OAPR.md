@@ -1,5 +1,5 @@
 ---
-version: 1.0
+version: 1.1
 modified: 2026-12-15
 subpages: OAPR-v1.0
 ---
@@ -44,6 +44,8 @@ Adopt OAPR v1 as defined by three approved documents:
 | [JSON Schema](./OAPR-v1.0/01-schema.md) | What a valid record looks like |
 | [JSON-LD context](./OAPR-v1.0/02-context.md) | What each name in a record means |
 | [Sample records](./OAPR-v1.0/03-example.md) | A minimal record and a full one, both signed and timestamped |
+
+The [vocabulary](./OAPR-v1.0/04-vocabulary.md) explains each `oapr:` term in words.
 
 The main choices are:
 
@@ -94,7 +96,7 @@ A record does not prove that the custody history or description is accurate, tha
 
 ## Assumptions
 
-- The schema and context will be available at their published addresses.
+- The schema and context stay available at their published addresses. Both have been live since 16 December 2026 (UTC).
 - Software that writes and verifies records carries its own copy of both the OAPR Schema and Context documents, so an unreachable address never affects verification ([ADR-399](../300-tech-stack/ADR-399-json-schema-linked-data.md)).
 - The borrowed vocabularies keep their identifiers stable.
 - SHA-256 and Ed25519 remain secure, or records are anchored again before they weaken.

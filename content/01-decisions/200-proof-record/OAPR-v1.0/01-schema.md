@@ -1,5 +1,5 @@
 ---
-version: 1.2
+version: 1.3
 modified: 2026-12-15
 ---
 # OAPR v1 JSON Schema
@@ -10,6 +10,8 @@ The approved JSON Schema for the Open Archival Proof Record ([ADR-120](../ADR-12
 |---|---|
 | Download | [OAPR-v1-schema.json](./OAPR-v1-schema.json) |
 | Address (`$id`) | `https://authenticmemory.org/schema/oapr/v1/oapr.json` |
+| Published | Live since 16 December 2026 (UTC) |
+| SHA-256 | `ec5770b68e06718397296fe13525e3af930465596d36a8df2303fb23225dd160` |
 | Dialect | JSON Schema 2020-12 |
 | Licence | Apache-2.0 |
 
@@ -170,6 +172,8 @@ For a disclosure, a verifier checks that:
 For the third check, a whole block is the HMAC-SHA-256 of its content, with the salt as the key. A single value is the HMAC-SHA-256 of `[name, value]` in canonical JSON (RFC 8785), followed up the Merkle path with SHA-256(`0x01` || left || right). The `0x01` byte is used in these trees only, not in the signing and timestamping trees.
 
 The schema does not require both a Bitcoin and an RFC 3161 timestamp. A record with one timestamp, or none yet, is still valid, so whether a record is fully anchored is also for the verifier to report.
+
+The schema accepts any capitalised `oapr:` name in `oapr:reliesOn`. Only the values in the [vocabulary](./04-vocabulary.md) are defined, and a verifier should flag any other.
 
 ## The schema
 

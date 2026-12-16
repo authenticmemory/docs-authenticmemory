@@ -1,5 +1,5 @@
 ---
-version: 0.2
+version: 0.3
 modified: 2026-12-15
 ---
 # JSON Schema and JSON-LD for the Open Archival Proof Record
@@ -56,7 +56,7 @@ The live context at `/schema/v1` defines 25 terms, and only 10 match keys the co
 
 - Ajv and `jsonld` remain maintained, or can be replaced by another conforming JSON Schema 2020-12 validator and JSON-LD 1.1 processor without changing the rules.
 - The vocabularies the context maps to (PROV-O, PREMIS 3, DCMI, EBU Core, SKOS, schema.org, W3C Security) keep their IRIs stable.
-- Both OAPR v1.0 addresses will be live before the first record is signed. They returned 404 on 15 December 2026.
+- Both OAPR v1.0 addresses stay live. They have been since 16 December 2026 (UTC). Their SHA-256 values are on the [schema](../200-proof-record/OAPR-v1.0/01-schema.md) and [context](../200-proof-record/OAPR-v1.0/02-context.md) pages.
 - Records already issued as GPR v1 are not re-signed. Repairing the v1 context at `/schema/v1` changes no signed byte, and that repair is a separate decision.
 
 ## Alternatives Considered
