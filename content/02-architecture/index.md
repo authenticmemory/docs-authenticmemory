@@ -620,7 +620,7 @@ Every anchor entry names what it is, how far along it is, and what it relies on:
 | RFC 3161 v1 | FreeTSA, rate-limited to 1 request per second, revocation by CRL | `oapr:TrustedThirdParty`, `oapr:qualifiedClaim: false` | In progress on a branch. FreeTSA answered every request with HTTP 500 on 9 December 2026. |
 | RFC 3161 v2 | An eIDAS-qualified authority: Disig primary, Izenpe standby (proposed) | `oapr:QualifiedTrustService`, with a trusted-list snapshot digest | Planned; committed for 31 December 2026. An Izenpe token was tested by hand on 16 December 2026 (UTC); see below. |
 
-**Izenpe test.** A token from `http://tsa.izenpe.com` was requested, verified and written as OAPR v1.0. It fits the published schema and context without any change. The [sample records](../01-decisions/200-proof-record/OAPR-v1.0/03-example.md#anchor-set-from-izenpe) show it as an anchor set and inside a record. This was a test of the format, not of the service: no batch is sent to Izenpe yet, and its terms for production use are not confirmed.
+**Izenpe test.** A token from `http://tsa.izenpe.com` was requested, verified and written as OAPR v1.0. It fits the published schema and context without any change. The [sample records](../01-decisions/200-proof-record/OAPR-v1.0/03-example.md#timestamps) each hold a token from this authority. This was a test of the format, not of the service: no batch is sent to Izenpe yet, and its terms for production use are not confirmed.
 
 ADR-030 delivers this in two stages. **Stage A** writes anchor-set files beside the v1 records the service still issues. **Stage B** adds the OAPR v1 writer, which puts the entries into the record itself.
 
@@ -632,7 +632,7 @@ ADR-030 delivers this in two stages. **Stage A** writes anchor-set files beside 
 
 *Figure 4a. The vocabulary layers. C2PA stands beside the stack and is not part of it.*
 
-**One form, signed as written.** OAPR v1.0 uses namespaced names, such as `premis:size`, and the record is signed and checked with those names. There is no separate short-key form. The [context](../01-decisions/200-proof-record/OAPR-v1.0/02-context.md) binds each prefix to its vocabulary and gives the type of values that are not plain text. In a test of the full sample record, all 82 names survived expansion, giving 439 statements.
+**One form, signed as written.** OAPR v1.0 uses namespaced names, such as `premis:size`, and the record is signed and checked with those names. There is no separate short-key form. The [context](../01-decisions/200-proof-record/OAPR-v1.0/02-context.md) binds each prefix to its vocabulary and gives the type of values that are not plain text. In a test of the full sample record, all 82 names survived expansion, giving 411 statements.
 
 JSON-LD alone would hide typing mistakes: a misspelt name such as `oapr:fileHsh` expands as if it were a new property. The closed JSON Schema rejects it. This is why both checks are needed ([ADR-399](../01-decisions/300-tech-stack/ADR-399-json-schema-linked-data.md)).
 
@@ -643,7 +643,7 @@ JSON-LD alone would hide typing mistakes: a misspelt name such as `oapr:fileHsh`
 - Every timestamp carries an `@id`, and is held in full. A record cannot point to a timestamp stored elsewhere.
 - Mutation rules are exact: only `oapr:commitment` and `oapr:timestamp` may change after signing, and only by adding them, adding entries or completing a pending entry.
 
-**Validation in four stages.** The [JSON Schema](../01-decisions/200-proof-record/OAPR-v1.0/01-schema.md) is approved, and the [sample records](../01-decisions/200-proof-record/OAPR-v1.0/03-example.md), including the two with an Izenpe token, are valid against it.
+**Validation in four stages.** The [JSON Schema](../01-decisions/200-proof-record/OAPR-v1.0/01-schema.md) is approved, and the [sample records](../01-decisions/200-proof-record/OAPR-v1.0/03-example.md) are valid against it.
 
 Validation has four stages:
 

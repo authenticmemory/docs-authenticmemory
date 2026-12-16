@@ -395,6 +395,22 @@ article pre {
   line-height: 1.6;
 }
 article pre code { padding: 0; background: none; font-size: 13.5px; }
+/* Annotated records: interactive SVGs shown at full size in a frame that scrolls. */
+.record-view {
+  max-height: 75vh;
+  margin: 0 0 1.1em;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #0f172a;
+}
+.record-view object { display: block; }
+.record-view:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+/* Raw JSON, closed until the reader opens it. */
+.raw-json { margin: 0 0 1.1em; }
+.raw-json summary { padding: 10px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-soft); color: var(--brand); font-weight: 600; cursor: pointer; }
+.raw-json summary:hover { background: var(--bg-hover); }
+.raw-json[open] summary { margin-bottom: 0.7em; }
 /* Mermaid diagrams, drawn in the browser by diagrams.js. Without JavaScript the
    source stays readable as a code block. */
 article pre.mermaid { text-align: center; background: none; font-size: 13.5px; }

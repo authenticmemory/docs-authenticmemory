@@ -1,6 +1,6 @@
 ---
-version: 1.2
-modified: 2026-12-15
+version: 1.3
+modified: 2026-12-16
 ---
 # OAPR v1 JSON-LD context
 
@@ -8,15 +8,15 @@ The approved JSON-LD context for the Open Archival Proof Record ([ADR-120](../AD
 
 | | |
 |---|---|
-| Download | [OAPR-v1-schema.jsonld](./OAPR-v1-schema.jsonld) |
+| Download | [oapr-v1-schema.jsonld](./oapr-v1-schema.jsonld) |
 | Address | `https://authenticmemory.org/ns/oapr/v1/oapr.jsonld` |
 | Published | Live since 16 December 2026 (UTC) |
 | SHA-256 | `5baaaf6346336cdc037945ba38dd4f289f47df32b76b780ee6ec86c575378b0a` |
-| Own namespace | `oapr:` at `https://authenticmemory.org/ns/oapr#`, defined in the [vocabulary](./04-vocabulary.md) |
+| Own namespace | `oapr:` at `https://authenticmemory.org/ns/oapr#`, defined in the [vocabulary](https://authenticmemory.org/ns/oapr) |
 | Version | JSON-LD 1.1 |
 | Licence | Apache-2.0 |
 
-The context is not needed to verify a record. Signatures and timestamps are checked over the record's JSON.
+The context is not needed to verify a record. Signatures and timestamps are checked over the record's JSON. The context also does not say which members are required or what form they take; the [JSON Schema](./01-schema.md) does.
 
 ## Vocabularies
 
@@ -40,12 +40,12 @@ Property names in a record are already namespaced, such as `premis:size`. The co
 |-----------|------------|--------|
 | Verbatim JSON (`@json`) | `oapr:content`, `oapr:declaredMetadata`, `oapr:contentEncrypted` | The institution's metadata and the encrypted content are carried unchanged, not interpreted |
 | Ordered list (`@list`) | `oapr:merklePath`, `oapr:certificate` | Order matters |
-| Unordered set (`@set`) | `premis:fixity`, `premis:identifier`, `oapr:description`, `oapr:timestamp`, `oapr:disclosedMember` and others | One value and several values read the same way |
+| Unordered set (`@set`) | `premis:fixity`, `premis:identifier`, `oapr:description`, `oapr:timestamp`, `oapr:reliesOn`, `oapr:calendar`, `oapr:revocationEvidence` and `oapr:disclosedMember` | One value and several values read the same way |
 | Graph (`@graph`) | `sec:proof` | Statements about the proof stay apart from statements about the record |
 | Link (`@id`) | The custodian, the record a disclosure refers to, verification method, outcomes, trust basis and others | The value identifies something; it is not text |
 | Typed value | Dates, times, sizes, base64 data such as salts, and others | The value has an XML Schema data type |
 
 ## The context
 
-```json file=OAPR-v1-schema.jsonld
+```json file=oapr-v1-schema.jsonld
 ```

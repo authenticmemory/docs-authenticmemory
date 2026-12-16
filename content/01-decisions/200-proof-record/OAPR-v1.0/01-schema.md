@@ -1,6 +1,6 @@
 ---
-version: 1.4
-modified: 2026-12-15
+version: 1.5
+modified: 2026-12-16
 ---
 # OAPR v1 JSON Schema
 
@@ -8,10 +8,10 @@ The approved JSON Schema for the Open Archival Proof Record ([ADR-120](../ADR-12
 
 | | |
 |---|---|
-| Download | [OAPR-v1-schema.json](./OAPR-v1-schema.json) |
+| Download | [oapr-v1-schema.json](./oapr-v1-schema.json) |
 | Address (`$id`) | `https://authenticmemory.org/schema/oapr/v1/oapr.json` |
 | Published | Live since 16 December 2026 (UTC) |
-| SHA-256 | `ec5770b68e06718397296fe13525e3af930465596d36a8df2303fb23225dd160` |
+| SHA-256 | `1b996e68c0d70f62feb100cf0e6471d1358ea3598f7b3c960fcce96613831b08` |
 | Dialect | JSON Schema 2020-12 |
 | Licence | Apache-2.0 |
 
@@ -37,13 +37,35 @@ The `@type` of a document selects the rules that apply to it.
 | `oapr:subject` | The file. `oapr:fileHash` and `premis:fixity` are required; name, size, format, identifiers, collection, source, events and description blocks are optional. | Yes |
 | `sec:proof` | The institution's signature | Yes |
 | `oapr:commitment` | The document digest and, for a batch, its Merkle path: what is timestamped | When there are timestamps |
-| `oapr:timestamp` | One or more timestamps | No |
+| `oapr:timestamp` | One or more timestamps, none repeated | No |
+
+## Members of a timestamp
+
+Records and anchor sets use the same two types of timestamp. Each type has its own list of members, and any other member is an error.
+
+| Member | `oapr:OpenTimestampsProof` | `oapr:Rfc3161TimeStampToken` |
+|--------|----------------------------|------------------------------|
+| `@id`, `@type` | Required | Required |
+| `oapr:anchorStatus` | Required: `oapr:Pending` or `oapr:Complete` | Required: always `oapr:Complete` |
+| `oapr:trustBasis` | Required: `oapr:PublicBlockchain` | Required: `oapr:TrustedThirdParty` or `oapr:QualifiedTrustService` |
+| `oapr:reliesOn` | Required | Required |
+| `dcterms:dateSubmitted` | Required | Required |
+| `oapr:attestedTime` | Required when complete | Required |
+| `oapr:accuracy` | Optional | Optional |
+| `oapr:otsProof` | Required | Not allowed |
+| `oapr:calendar` | Optional | Not allowed |
+| `oapr:messageImprint` | Not allowed | Required, a SHA-256 digest |
+| `oapr:timeStampToken` | Not allowed | Required |
+| `prov:wasAttributedTo` | Not allowed | Required: the authority, with at least its name |
+| `oapr:validationData` | Not allowed | Optional: certificates and revocation evidence |
+
+An RFC 3161 entry is added once the token has arrived, so it is never pending. An OpenTimestamps entry can be added while it waits for a Bitcoin block, and completed later.
 
 ## Members of an anchor set
 
 An anchor set names the timestamped value in `oapr:anchoredValue` and lists its timestamps in `oapr:timestamp`. It has no signature of its own. A reader matches it to a record by comparing the value with the Merkle root, or the document digest, in the record's `oapr:commitment`.
 
-This example covers the batch root of the [full sample record](./03-example.md#full-record). The token is shortened and the optional validation data left out; the sample record holds both in full. The [anchor set from Izenpe](./03-example.md#anchor-set-from-izenpe) is a complete example, and shows which part of an authority's reply goes into which member.
+This example covers the batch root of the [full sample record](./03-example.md#full-record) and repeats that record's OpenTimestamps entry. The example is complete and valid, but its Bitcoin proof is synthetic. An RFC 3161 entry has the same form here as in a record.
 
 ```json
 {
@@ -53,28 +75,20 @@ This example covers the batch root of the [full sample record](./03-example.md#f
   "oapr:anchoredValue": "678fabd70842c58425acf0de3f400c024e9b3991fee2ab2800feaad9d3bd9e0c",
   "oapr:timestamp": [
     {
-      "@id": "urn:uuid:f002f2ce-4d36-4774-8322-0b1e1c76507f",
-      "@type": "oapr:Rfc3161TimeStampToken",
+      "@id": "urn:uuid:349d6fb0-f5e9-48ef-af1e-955d9fbf8500",
+      "@type": "oapr:OpenTimestampsProof",
       "oapr:anchorStatus": "oapr:Complete",
-      "oapr:trustBasis": "oapr:QualifiedTrustService",
+      "oapr:trustBasis": "oapr:PublicBlockchain",
       "oapr:reliesOn": [
-        "oapr:X509Pki",
-        "oapr:EuTrustedList"
+        "oapr:Bitcoin"
       ],
-      "dcterms:dateSubmitted": "2026-12-16T01:51:39Z",
-      "oapr:attestedTime": "2026-12-16T01:51:39Z",
-      "oapr:accuracy": "PT1S",
-      "oapr:messageImprint": {
-        "@type": "hashfn:sha256",
-        "rdf:value": "678fabd70842c58425acf0de3f400c024e9b3991fee2ab2800feaad9d3bd9e0c"
-      },
-      "oapr:timeStampToken": "MIIRpgYJKoZIhvcNAQcCoIIR…",
-      "prov:wasAttributedTo": {
-        "@type": "premis:SoftwareAgent",
-        "foaf:name": "Sectigo Qualified Time Stamping Signer #3",
-        "oapr:policyOid": "0.4.0.2023.1.1",
-        "oapr:qualifiedClaim": true
-      }
+      "dcterms:dateSubmitted": "2026-12-16T02:10:46Z",
+      "oapr:attestedTime": "2026-12-16T02:15:02Z",
+      "oapr:calendar": [
+        "https://calendar-a.fixture.example",
+        "https://calendar-b.fixture.example"
+      ],
+      "oapr:otsProof": "AE9wZW5UaW1lc3RhbXBzAABQcm9vZgC/ieLohOiSlAEIZ4+r1whCxYQlrPDeP0AMAk6bOZH+4qsoAP6q2dO9ngzwEB/gzjvHULIjYtvG0wjHeEYI8C9TWU5USEVUSUMgT0FQUiBTQU1QTEUsIE5PVCBBIFJFQUwgQklUQ09JTiBQUk9PRgjxIEqeHn+lIajd0ZL4d8SnpdQekzfcQXA033Eo6tV3AiNZCPAgGoZXswd9/3NSilzO7cNoGroPenGFVnfcXKg5nviWjqUI8SC9XXM2fRo8Us1AkKymvydeuImQbfIPZjKEEfEK6pRFuAjwIJU/aPCPWfTFW853thcG5hRYzBhXMtiU7mVxHrOBaMVeCPEgtmodgN+ewGsOBR2zBj/2uhWa01hVOcQuDH0De/txzIsI8CCWnMu0HPjVU+9t9PCaGFm+mz/GXlwrCTPc1M2STnCHtAjxWQEAAAABxGgSwrbwv3vp9NKWAjf6/8HgEPFm8TBv7dQn7ca/gUwAAAAAAP3///8CW53lj//WPY8WABSbxchfr+VNJOMDBcvPFaMIYFjdcgAAAAAAAAAAImog8AQAAAAACAjwIBRFoEOpgn1osAKDXKZK4gt9175IBz2sybEnoWC63ue8CAjxIGlkpWEuM6MzGM9zYWprzc2B+bnB0ztFxgNer52dMSfPCAjxINbdXhAreLb498lQ6QtPHkKLg4RM3rjOJAQr1He84fDbCAjwIJnwSEzvUbCGt1zyMLjx9S6635pmzIT0Bn5ZPHrSJ4pHCAjxILBB7zwBp3Eu/Myc/RbJz4CaMV6h9Qpc89WqZpI5mVbECAjxICo/w41q0HblT08xpFdntNzDNcaTSiqd9OKDlxGUx0NxCAjwIK4717hAxjjfFWNQldbaW7uulWwdGAX1vjo5zYUULqULCAjxILG6GwFvpvCnTPKkAByqwQIh9ipTH3P6BZOoUjoI0KVZCAjxIKf4ECsaFlndR/pV7ETFdhwPyYgvJSxDOSpXtyKxcZcICAjwIJb7zw3iP1TpHsWDgpxQna4B4s9IxOnA01jWH/BNXRqXCAjxIBVkP37Q/PUSvZD4JQh6Rwy85jjC02nE/VqzyIUKJu8WCAjxIC6eR/T/AVWIW4MPHXp/xQ6J4vVgYcOf7ti9uYejswvuCAgABYiWDXPXGQEE/6ziBA=="
     }
   ]
 }
@@ -144,13 +158,18 @@ The two examples below are complete and recompute to the commitments they hold. 
 ## Rules the schema enforces
 
 - **Closed objects.** An unknown or misspelt member is an error. Only the institution's own metadata (`oapr:content` and `oapr:declaredMetadata`) is free-form.
-- **A SHA-256 fixity entry.** `premis:fixity` must contain at least one, beside any other algorithms.
+- **One SHA-256 fixity entry.** `premis:fixity` must contain exactly one, beside any other algorithms.
+- **SHA-256 for what is timestamped.** `oapr:documentDigest` and `oapr:messageImprint` must be SHA-256 digests.
 - **Real dates.** Dates are checked by pattern, so a date such as 30 February is rejected even by validators that ignore `format`.
 - **Size as text.** `premis:size` is a string of digits, so number formatting can never change the signed bytes.
 - **Merkle trees whole or not at all.** Algorithm, root and path appear together.
 - **Dated events.** Each event has an identifier, a Library of Congress event type, an outcome, and a date or a date and time.
 - **One treatment per description block.** A block is public (`oapr:content`), encrypted (`oapr:contentCommitment` with `oapr:contentEncrypted`) or withheld (`oapr:contentCommitment` only).
-- **Two timestamp types.** `oapr:OpenTimestampsProof` and `oapr:Rfc3161TimeStampToken`. A complete RFC 3161 entry must hold its token and the time it attests.
+- **Two timestamp types.** `oapr:OpenTimestampsProof` and `oapr:Rfc3161TimeStampToken`, each with its own [members](#members-of-a-timestamp). A complete entry of either type must state the time it attests.
+- **No repeated timestamps.** The same entry cannot appear twice in a list.
+- **Well-formed DIDs.** The custodian is a plain DID. `sec:verificationMethod`, and the `kid` of each recipient of encrypted content, must also name a key after a `#`.
+- **Well-formed base64.** Salts, proofs, tokens, certificates and WebAuthn data use standard base64 with correct padding. Encrypted content uses base64url without padding.
+- **No line breaks in fixed-format values.** A line break in or after an identifier, hash, date, web address or base64 value is an error. Some validators would otherwise accept one at the end.
 - **One method per disclosure.** A disclosure holds the members for its own method and no others. Each salt is exactly 32 bytes, and content committed as `bytes` must be text.
 
 ## What a verifier must check as well
@@ -160,7 +179,7 @@ JSON Schema cannot compare values. A verifier also checks that:
 1. `oapr:fileHash` equals the SHA-256 value in `premis:fixity`;
 2. the signature, both Merkle paths and the document digest recompute;
 3. every timestamp covers the anchored value;
-4. every `@id` is used for one thing only;
+4. every `@id` is used for one thing only. The schema rejects a repeated timestamp, but not two different timestamps with the same `@id`;
 5. the `aad` of encrypted content decodes to the record's `@id`.
 
 For an RFC 3161 timestamp that claims to be qualified, a verifier also checks that:
@@ -181,9 +200,9 @@ For the third check, a whole block is the HMAC-SHA-256 of its content, with the 
 
 The schema does not require both a Bitcoin and an RFC 3161 timestamp. A record with one timestamp, or none yet, is still valid, so whether a record is fully anchored is also for the verifier to report.
 
-The schema accepts any capitalised `oapr:` name in `oapr:reliesOn`. Only the values in the [vocabulary](./04-vocabulary.md) are defined, and a verifier should flag any other.
+The schema accepts any capitalised `oapr:` name in `oapr:reliesOn`. Only the values in the [vocabulary](https://authenticmemory.org/ns/oapr) are defined, and a verifier should flag any other.
 
 ## The schema
 
-```json file=OAPR-v1-schema.json
+```json file=oapr-v1-schema.json
 ```

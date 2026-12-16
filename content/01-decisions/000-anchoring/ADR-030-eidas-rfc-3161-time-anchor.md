@@ -1,6 +1,6 @@
 ---
 version: 1.1
-modified: 2026-12-15
+modified: 2026-12-16
 ---
 # eIDAS RFC 3161 time anchor
 Architectural Decision Record (ADR) **030**
@@ -64,7 +64,7 @@ One token was requested from `http://tsa.izenpe.com` on 16 December 2026 (UTC):
 | Does the token verify? | Yes, with `openssl ts -verify` |
 | What accuracy does it state? | One second |
 | Is the authority qualified? | Yes. The Spanish trusted list, number 191, has the signing certificate under a qualified timestamping service with the status *granted* |
-| Does it fit the record format? | Yes. OAPR v1.0 holds it without a change to the schema or context. See the [sample records](../200-proof-record/OAPR-v1.0/03-example.md#anchor-set-from-izenpe) |
+| Does it fit the record format? | Yes. OAPR v1.0 holds it without a change to the schema or context. See the timestamps in the [sample records](../200-proof-record/OAPR-v1.0/03-example.md#timestamps) |
 
 Still open before Izenpe is used for real batches:
 

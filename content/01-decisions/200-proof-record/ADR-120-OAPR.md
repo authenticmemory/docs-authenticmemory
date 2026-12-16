@@ -1,6 +1,6 @@
 ---
 version: 1.2
-modified: 2026-12-15
+modified: 2026-12-16
 subpages: OAPR-v1.0
 ---
 # Open Archival Proof Record (OAPR) v1
@@ -43,9 +43,9 @@ Adopt OAPR v1 as defined by three approved documents:
 |----------|---------|
 | [JSON Schema](./OAPR-v1.0/01-schema.md) | What a valid record looks like |
 | [JSON-LD context](./OAPR-v1.0/02-context.md) | What each name in a record means |
-| [Sample records](./OAPR-v1.0/03-example.md) | A minimal record and a full one, both signed and timestamped, and an anchor set |
+| [Sample records](./OAPR-v1.0/03-example.md) | A minimal record and a full one, both signed and timestamped |
 
-The [vocabulary](./OAPR-v1.0/04-vocabulary.md) explains each `oapr:` term in words.
+The [vocabulary](https://authenticmemory.org/ns/oapr) explains each `oapr:` term in words.
 
 The main choices are:
 

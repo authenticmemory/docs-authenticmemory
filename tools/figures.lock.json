@@ -26,7 +26,7 @@
   "content/02-architecture/assets/fig-04a-vocabulary-layers.svg": {
     "svg": "392d0ead62a40935",
     "sections": {
-      "4.3": "a11e36e67cf30c3b"
+      "4.3": "4a7ae3c518f98986"
     }
   },
   "content/02-architecture/assets/fig-06a-two-authentications.svg": {
@@ -59,7 +59,7 @@
       "1.4": "90f28ab3f96467d5",
       "3.1": "94d8615c0f9e692e",
       "3.4": "39c90541a9ba2db5",
-      "4.2": "82c6c72dc2fadd14",
+      "4.2": "5dda5fc222be67fa",
       "6.1": "1379fad5abcef7c8"
     }
   },
@@ -77,7 +77,7 @@
     "sections": {
       "1.4": "90f28ab3f96467d5",
       "4.1": "7fde4c73a92abda0",
-      "4.2": "82c6c72dc2fadd14"
+      "4.2": "5dda5fc222be67fa"
     }
   }
 }
