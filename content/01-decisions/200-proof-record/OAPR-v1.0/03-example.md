@@ -29,14 +29,6 @@ The format at its simplest: a custodian states that it holds a file with this ha
 
 It was signed and timestamped on its own, so it has no Merkle paths. It proves as much about the file's hash as the full record does. It does not say what the file is, where it came from or what has happened to it.
 
-Hover over a line to see where the property comes from and how it is used. Scroll inside the frame, or [open the annotated record on its own](./assets/oapr-v1-sample1-minimal.svg).
-
-<div class="record-view" role="region" aria-label="The minimal record, annotated" tabindex="0">
-<object type="image/svg+xml" data="./assets/oapr-v1-sample1-minimal.svg" aria-label="The minimal record, annotated"><a href="./assets/oapr-v1-sample1-minimal.svg">The minimal record, annotated</a></object>
-</div>
-
-*Figure 1.* The minimal record, annotated. Colours show the vocabulary each property comes from.
-
 <details class="raw-json">
 <summary>Show the raw JSON</summary>
 
@@ -45,17 +37,23 @@ Hover over a line to see where the property comes from and how it is used. Scrol
 
 </details>
 
+For more user-friendly review, use the version below.
+
+Hover over a line to see where the property comes from and how it is used. 
+
+Scroll inside the frame, or [open this annotated record in a full window.](./assets/oapr-v1-sample1-minimal.svg).
+
+<div class="record-view" role="region" aria-label="The minimal record, annotated" tabindex="0">
+<object type="image/svg+xml" data="./assets/oapr-v1-sample1-minimal.svg" aria-label="The minimal record, annotated"><a href="./assets/oapr-v1-sample1-minimal.svg">The minimal record, annotated</a></object>
+</div>
+
+*Figure 1.* The minimal record, annotated. Colours show the vocabulary each property comes from.
+
+
+
 ## Full record
 
 The same file, now described: a scanned prisoner registration card, front side. This record adds the file's name, format and identifiers, its custody history and its description. It belongs to a batch of records signed with one touch and timestamped together, so it also has Merkle paths.
-
-Hover over a line to see where the property comes from and how it is used. Scroll inside the frame, or [open the annotated record on its own](./assets/oapr-v1-sample1-full.svg).
-
-<div class="record-view" role="region" aria-label="The full record, annotated" tabindex="0">
-<object type="image/svg+xml" data="./assets/oapr-v1-sample1-full.svg" aria-label="The full record, annotated"><a href="./assets/oapr-v1-sample1-full.svg">The full record, annotated</a></object>
-</div>
-
-*Figure 2.* The full record, annotated. Colours show the vocabulary each property comes from.
 
 <details class="raw-json">
 <summary>Show the raw JSON</summary>
@@ -64,6 +62,20 @@ Hover over a line to see where the property comes from and how it is used. Scrol
 ```
 
 </details>
+
+For more user-friendly review, use the version below.
+
+Hover over a line to see where the property comes from and how it is used. 
+
+Scroll inside the frame, or [open this annotated record in a full window.](./assets/oapr-v1-sample1-full.svg).
+
+
+<div class="record-view" role="region" aria-label="The full record, annotated" tabindex="0">
+<object type="image/svg+xml" data="./assets/oapr-v1-sample1-full.svg" aria-label="The full record, annotated"><a href="./assets/oapr-v1-sample1-full.svg">The full record, annotated</a></object>
+</div>
+
+*Figure 2.* The full record, annotated. Colours show the vocabulary each property comes from.
+
 
 ### How the parts fit together
 

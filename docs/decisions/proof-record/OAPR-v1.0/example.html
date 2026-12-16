@@ -96,11 +96,6 @@
 </tbody>
 </table></div>
 <p>It was signed and timestamped on its own, so it has no Merkle paths. It proves as much about the file’s hash as the full record does. It does not say what the file is, where it came from or what has happened to it.</p>
-<p>Hover over a line to see where the property comes from and how it is used. Scroll inside the frame, or <a href="assets/oapr-v1-sample1-minimal.svg">open the annotated record on its own</a>.</p>
-<div class="record-view" role="region" aria-label="The minimal record, annotated" tabindex="0">
-<object type="image/svg+xml" data="./assets/oapr-v1-sample1-minimal.svg" aria-label="The minimal record, annotated"><a href="./assets/oapr-v1-sample1-minimal.svg">The minimal record, annotated</a></object>
-</div>
-<p><em>Figure 1.</em> The minimal record, annotated. Colours show the vocabulary each property comes from.</p>
 <details class="raw-json">
 <summary>Show the raw JSON</summary>
 <pre><code class="language-json">{
@@ -215,13 +210,15 @@
 }
 </code></pre>
 </details>
+<p>For more user-friendly review, use the version below.</p>
+<p>Hover over a line to see where the property comes from and how it is used.</p>
+<p>Scroll inside the frame, or <a href="assets/oapr-v1-sample1-minimal.svg">open this annotated record in a full window.</a>.</p>
+<div class="record-view" role="region" aria-label="The minimal record, annotated" tabindex="0">
+<object type="image/svg+xml" data="./assets/oapr-v1-sample1-minimal.svg" aria-label="The minimal record, annotated"><a href="./assets/oapr-v1-sample1-minimal.svg">The minimal record, annotated</a></object>
+</div>
+<p><em>Figure 1.</em> The minimal record, annotated. Colours show the vocabulary each property comes from.</p>
 <h2 id="full-record" tabindex="-1">Full record</h2>
 <p>The same file, now described: a scanned prisoner registration card, front side. This record adds the file’s name, format and identifiers, its custody history and its description. It belongs to a batch of records signed with one touch and timestamped together, so it also has Merkle paths.</p>
-<p>Hover over a line to see where the property comes from and how it is used. Scroll inside the frame, or <a href="assets/oapr-v1-sample1-full.svg">open the annotated record on its own</a>.</p>
-<div class="record-view" role="region" aria-label="The full record, annotated" tabindex="0">
-<object type="image/svg+xml" data="./assets/oapr-v1-sample1-full.svg" aria-label="The full record, annotated"><a href="./assets/oapr-v1-sample1-full.svg">The full record, annotated</a></object>
-</div>
-<p><em>Figure 2.</em> The full record, annotated. Colours show the vocabulary each property comes from.</p>
 <details class="raw-json">
 <summary>Show the raw JSON</summary>
 <pre><code class="language-json">{
@@ -788,7 +785,7 @@
             &quot;@type&quot;: &quot;hashfn:sha256&quot;,
             &quot;rdf:value&quot;: &quot;802347c914dea390e32b54a12d5c5f355b43f94bb6b786592c12b3f2c12319ab&quot;
           },
-          &quot;oapr:checkedAt&quot;: &quot;2026-12-16T06:18:17Z&quot;
+          &quot;oapr:checkedAt&quot;: &quot;2026-12-16T18:06:00Z&quot;
         }
       },
       &quot;oapr:validationData&quot;: {
@@ -800,11 +797,11 @@
         &quot;oapr:revocationEvidence&quot;: [
           {
             &quot;@type&quot;: &quot;oapr:Crl&quot;,
-            &quot;oapr:issuedAt&quot;: &quot;2026-12-16T02:42:59Z&quot;,
+            &quot;oapr:issuedAt&quot;: &quot;2026-12-16T14:43:00Z&quot;,
             &quot;prov:atLocation&quot;: &quot;http://crl.izenpe.eus/cgi-bin/izenpeTSA&quot;,
             &quot;oapr:digest&quot;: {
               &quot;@type&quot;: &quot;hashfn:sha256&quot;,
-              &quot;rdf:value&quot;: &quot;2ceea171516df2be359ad4645a642028af4dbf0221534d7ce8200ddc8d7f827b&quot;
+              &quot;rdf:value&quot;: &quot;23fd1a9d086e1405007993ef52d86e119cbb76feeafad7dd92ff0507fdc3a711&quot;
             }
           },
           {
@@ -822,6 +819,13 @@
   ]
 }</code></pre>
 </details>
+<p>For more user-friendly review, use the version below.</p>
+<p>Hover over a line to see where the property comes from and how it is used.</p>
+<p>Scroll inside the frame, or <a href="assets/oapr-v1-sample1-full.svg">open this annotated record in a full window.</a>.</p>
+<div class="record-view" role="region" aria-label="The full record, annotated" tabindex="0">
+<object type="image/svg+xml" data="./assets/oapr-v1-sample1-full.svg" aria-label="The full record, annotated"><a href="./assets/oapr-v1-sample1-full.svg">The full record, annotated</a></object>
+</div>
+<p><em>Figure 2.</em> The full record, annotated. Colours show the vocabulary each property comes from.</p>
 <h3 id="how-the-parts-fit-together" tabindex="-1">How the parts fit together</h3>
 <p><img src="assets/fig-04-record-graph.svg" alt="The full record as a graph"></p>
 <p><em>Figure 3.</em> The parts of a record. The custodian, file, events and proof are signed. The timestamps are added afterwards.</p>
