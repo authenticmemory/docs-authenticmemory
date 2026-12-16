@@ -102,9 +102,9 @@ In outline, a finished record has this shape:
 
 ### A fully populated record
 
-This is a real record from the service, [GPR-v1-sample.json](GPR-draft-v0.1/GPR-v1-sample.json). It was signed with a hardware key as part of a batch, stamped in a batch, and confirmed in Bitcoin.
+This is a real record from the service, [GPR-v1-sample.json](GPR-v1/GPR-v1-sample.json). It was signed with a hardware key as part of a batch, stamped in a batch, and confirmed in Bitcoin.
 
-```json file=GPR-draft-v0.1/GPR-v1-sample.json
+```json file=GPR-v1/GPR-v1-sample.json
 ```
 
 ### Members
@@ -174,7 +174,7 @@ The timestamp form contains the signature. The stamp therefore dates the signed 
 
 Records are signed and stamped in batches, so that one touch of the hardware key and one calendar request serve thousands of records.
 
-![The two trees of a batch. The hardware key signs the root of the first; the anchors date the root of the second.](assets/opr-v2.0.2/fig-01-two-trees.svg)
+![The two trees of a batch. The hardware key signs the root of the first; the anchors date the root of the second.](GPR-v1/assets/fig-01-two-trees.svg)
 
 *Figure 1.* The two trees of a batch. The hardware key signs the root of the first; the stamp dates the root of the second.
 
@@ -248,7 +248,7 @@ GPR v1 does what it was designed to do. It was replaced because its format could
 
 | File | Content |
 |------|---------|
-| [GPR-v1-sample.json](GPR-draft-v0.1/GPR-v1-sample.json) | A real record: batch-signed with a hardware key, batch-stamped and confirmed in Bitcoin. Its signature, both Merkle paths and its document hash verify. |
-| [GPRv1-sample2.json](GPR-draft-v0.1/GPRv1-sample2.json) | An annotated record that names the code writing each member. Values are synthetic and will not verify. It contains comments, so it is not plain JSON. |
-| [GPR_v1_schema.pdf](GPR-draft-v0.1/GPR_v1_schema.pdf) | The published linked-data context at `https://authenticmemory.org/schema/v1` |
-| [GPRv1-proof-record-source-code.pdf](GPR-draft-v0.1/GPRv1-proof-record-source-code.pdf) | A walkthrough of the code that writes each member, as of 17 November 2026 |
+| [GPR-v1-sample.json](GPR-v1/GPR-v1-sample.json) | A real record: batch-signed with a hardware key, batch-stamped and confirmed in Bitcoin. Its signature, both Merkle paths and its document hash verify. |
+| [GPRv1-sample2.json](GPR-v1/GPRv1-sample2.json) | An annotated record that names the code writing each member. Values are synthetic and will not verify. It contains comments, so it is not plain JSON. |
+| [GPR_v1_schema.pdf](GPR-v1/GPR_v1_schema.pdf) | The published linked-data context at `https://authenticmemory.org/schema/v1` |
+| [GPRv1-proof-record-source-code.pdf](GPR-v1/GPRv1-proof-record-source-code.pdf) | A walkthrough of the code that writes each member, as of 17 November 2026 |

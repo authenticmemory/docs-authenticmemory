@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import MarkdownIt from 'markdown-it';
 import anchor from 'markdown-it-anchor';
+import { checkFigures } from './figures.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const config = JSON.parse(fs.readFileSync(path.join(ROOT, 'manual.config.json'), 'utf8'));
@@ -363,6 +364,9 @@ function build() {
 
   const rel = (p) => path.relative(ROOT, p);
   console.log(`Built ${pages.length} pages -> ${rel(OUT)}/index.html`);
+
+  // Only a reminder here; the pre-commit hook is what blocks.
+  for (const problem of checkFigures()) console.warn(`  warning: figure ${problem}`);
 }
 
 build();

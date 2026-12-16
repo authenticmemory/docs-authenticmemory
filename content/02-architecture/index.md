@@ -105,7 +105,6 @@ Three infographics explain the whole architecture, each from one angle: the step
 | **Trust-list steward** (a new role under ADR-030) | Keep the record of which authorities are qualified, archive trusted-list snapshots, act when an authority loses its status. | Sections 5, 6 |
 | **Data subjects and rights holders** | Personal data in public metadata cannot be recalled once published. | Sections 4, 6 |
 | **Authentic Memory operators and maintainers** | Operability by a small team. Backup and restore. One codebase to secure. | Sections 5, 7 |
-| **Funders**: Stiftung EVZ, BKM, Google.org | Dated commitments on 31 Dec 2026, 31 Jan 2027 and 30 Apr 2027. | Section 10 |
 | **Operators of infrastructure the stack depends on**: OpenTimestamps calendars, Bitcoin, time-stamping authorities, EU trusted lists, GitHub, Hetzner, Cloudflare | None is controlled by Authentic Memory. | Sections 5, 7 |
 
 ### 2.2 Context Diagram
@@ -275,7 +274,7 @@ graph TB
     class LocalApp,ApiV1,TsaLeg,Validate progress
 ```
 
-*Figure 2. Logical components grouped by where they run. Since July 2026 the portal and the worker are two processes built from one TypeScript image; there is no Go backend. Dashed components are on `dev`, on a branch, or proposed.*
+*Figure 2. Logical components grouped by where they run.*
 
 **Functions.** The functional classification analysis defines nine functions with 40 sub-functions. 
 
@@ -294,7 +293,7 @@ graph TB
 
 ![Figure 2a: Coverage of the nine functions, one square per sub-function](./assets/fig-02a-function-coverage.svg)
 
-*Figure 2a. Coverage of the 40 sub-functions at 25 November 2026, one square each.*
+*Figure 2a. Coverage of the 40 sub-functions, one square each.*
 
 **Three operating paths.** An institution can mix them.
 
@@ -306,7 +305,7 @@ graph TB
 
 ![Figure 2b: The three operating paths as a grid of who does each step](./assets/fig-02b-operating-paths.svg)
 
-*Figure 2b. Who does each step on each path. Blue is the institution and black is Authentic Memory. The sovereign path is dashed because it is not released.*
+*Figure 2b. Who does each step on each path. Blue is the institution and black is Authentic Memory. The sovereign path is dashed because it is not yet released.*
 
 ### 3.2 Frontend Architecture
 
@@ -324,7 +323,7 @@ graph TB
 ### 3.3 Backend Architecture
 
 - **Framework & Technologies:**
-  - gami-app: Next.js route handlers in TypeScript on Node 22. All server cryptography is TypeScript; the Go backend was removed on 7 July 2026 (ADR-305). Keycloak was replaced by app-native NextAuth sessions on 16 June 2026 ([ADR-310](../01-decisions/300-tech-stack/ADR-310-app-native-passwordless-authentication.md)).
+  - gami-app: Next.js route handlers in TypeScript on Node 22. All server cryptography is TypeScript. Keycloak was replaced by app-native NextAuth sessions on 16 June 2026 ([ADR-310](../01-decisions/300-tech-stack/ADR-310-app-native-passwordless-authentication.md)).
   - Worker: a separate Node process from the same image, fed by pg-boss 12 queues kept in the same PostgreSQL ([ADR-320](../01-decisions/300-tech-stack/ADR-320-worker-process-pg-boss-queue.md)). It can run on its own server.
   - Data access: Drizzle ORM over PostgreSQL 18 ([ADR-315](../01-decisions/300-tech-stack/ADR-315-postgresql-drizzle-system-of-record.md)).
   - Mail: Nodemailer over SMTP ([ADR-335](../01-decisions/300-tech-stack/ADR-335-smtp-outbound-email.md)).
@@ -438,7 +437,7 @@ erDiagram
     }
 ```
 
-*Figure 3. The hosted store. `gprs.data` holds each record as JSON and is the source of truth. The four anchor tables and `gprs.anchored_value` come from the ADR-030 technical design and exist only on the RFC 3161 branch. Tables for users, credentials and download tokens exist but are not drawn.*
+*Figure 3. The hosted store. `gprs.data` holds each record as JSON and is the source of truth. The four anchor tables and `gprs.anchored_value` come from the ADR-030 technical design and exist only on the RFC 3161 branch.*
 
 - **Why the token is stored per batch, not per record.** One RFC 3161 token covers a whole batch root. Embedding it with its chain and revocation data in every record would cost 3.3 to 4.6 GB at the 552,897 records already signed in one test institution. The design stores evidence once in `evidence_blobs` and joins it to records by `anchored_value`. Records and anchor-set files carry the evidence when they are exported.
 - **Schema management.** Drizzle schema plus SQL migrations. Migrations 0001 and 0002 are on `dev` only.
@@ -641,7 +640,9 @@ JSON-LD alone would hide typing mistakes: a misspelt name such as `oapr:fileHsh`
 - Every timestamp carries an `@id`, and is held in full. A record cannot point to a timestamp stored elsewhere.
 - Mutation rules are exact: only `oapr:commitment` and `oapr:timestamp` may change after signing, and only by adding them, adding entries or completing a pending entry.
 
-**Validation in four stages.** The [JSON Schema](../01-decisions/200-proof-record/OAPR-v1.0/01-schema.md) is approved, and the approved example is valid against it. The software that applies it is not built. In an earlier compliance test, JSON-LD processing caught 1 of 10 damaged copies of a record, and a trial JSON Schema caught 9. Validation has four stages:
+**Validation in four stages.** The [JSON Schema](../01-decisions/200-proof-record/OAPR-v1.0/01-schema.md) is approved, and the approved example is valid against it. 
+
+Validation has four stages:
 
 | Stage | Checks | At signing | At verification |
 |---|---|---|---|
@@ -664,131 +665,9 @@ Rules have stable IDs (`OAPR-S-nnn` for schema, `OAPR-C-nnn` for consistency) an
 | Anchor-set file | JSON for a v1 batch: `gami-anchor-set` on the RFC 3161 branch, to become `oapr:AnchorSet` | Portal, `/api/public/anchor-sets/…` |
 | Trusted-list snapshot | Archived XML and its digest | Portal, trust-list steward |
 
-### 4.4 Database Decisions
-
-- **Primary Database:** PostgreSQL 18 through Drizzle ([ADR-315](../01-decisions/300-tech-stack/ADR-315-postgresql-drizzle-system-of-record.md)), keyed for lookup by the 64-character file hash. It is the system of record and the only durable copy of the records Authentic Memory holds.
-- **Queue:** pg-boss in the same database ([ADR-320](../01-decisions/300-tech-stack/ADR-320-worker-process-pg-boss-queue.md)), so a job and the rows it changes can be committed together.
-- **Object storage:** a private S3-compatible bucket at Hetzner (Falkenstein) for bulk uploads and backups ([ADR-325](../01-decisions/300-tech-stack/ADR-325-object-storage-presigned-bulk-upload.md)).
-- **Caching Strategy:** no cache layer. DID resolution is cached inside the verification engine. Contexts are to be bundled with verifiers.
-- **Retention:** records are meant to be permanent. OAPR v1.0 has no way to withdraw a record without replacing it.
-- **Sizing (design estimates):** 1 to 3 KB per v1 record. An OAPR record with a full custody history is larger; token evidence is stored once per batch, not per record.
-
-### 4.5 What a Record Proves
-
-| Claim | Evidence in the record | Limit |
-|---|---|---|
-| Integrity | SHA-256 of the file, repeated in `premis:fixity` | Exact bytes only |
-| Attestation | Ed25519 signature by a key in the custodian's DID log | The link from key to institution rests on control of a domain |
-| Inclusion | The two Merkle paths | None |
-| Existence in time | Each anchor entry, checked on its own | A bound: no later than the attested time. Bitcoin to about two hours; a token to its stated accuracy. |
-| Custody history and description | Declared by the custodian and signed | Declared, not verified |
-
-![Figure 4b: Five claims in a row, four proven and one declared](./assets/fig-04b-what-a-record-proves.svg)
-
-*Figure 4b. What a record proves, with its evidence and its limit.*
-
-With a qualified token, eIDAS Article 41(2) gives a rebuttable presumption of the time and integrity of the stamped data, which is the batch root. The step from file to root is the Merkle path, which a court weighs as ordinary evidence. The Bitcoin anchor has at most Article 41(1). This reading is in ADR-030 implementation and needs review by counsel.
-
 ## 5. Deployment/Physical Viewpoint (ISO 42010)
 
-*Addresses: How the logical components are mapped onto physical hardware, cloud instances, or container networks.*
-
-### 5.1 Infrastructure Architecture
-
-```mermaid
-graph TB
-    subgraph InstNet["Institution network"]
-        Workstation["Archivist workstation<br/>gami-hash, browser, gami-local"]
-        Storage[("Archive storage<br/>originals stay here")]
-        YubiKey["Hardware keys<br/>primary + backup"]
-        WebServer["Institution web server<br/>/.well-known/did.jsonl"]
-    end
-
-    subgraph Internet["Public internet"]
-        VerifierDevice["Verifier device<br/>browser or gami-verify"]
-        Cloudflare["Cloudflare edge, Project Galileo<br/>DNSSEC, WAF, rate limits"]
-    end
-
-    subgraph Hetzner["Hetzner, Germany"]
-        subgraph ProdHost["Production server"]
-            Caddy["Caddy<br/>TLS, host routing"]
-            WebApp["gami-webapp container<br/>portal, verifier, API"]
-            WorkerC["gami-worker container<br/>pg-boss queues, OTS, TSA"]
-            SealProd["gami-verifiable-seal"]
-            Pg[("PostgreSQL 18<br/>system of record")]
-        end
-        K3s["k3s + ArgoCD path<br/>also promoted to production 27 Nov"]
-        subgraph StgHost["Staging server, own host since July 2026"]
-            Stg["Staging stack under ArgoCD<br/>RFC 3161 demo 10 and 11 Dec"]
-        end
-        ObjStore[("Object storage, Falkenstein<br/>bulk uploads, backups")]
-    end
-
-    subgraph ThirdParty["Third-party services"]
-        Calendars["OpenTimestamps calendars"]
-        Bitcoin[("Bitcoin network")]
-        TSAs["RFC 3161 authority<br/>FreeTSA, then a qualified EU authority"]
-        TL["EU trusted lists"]
-        Smtp["SMTP provider"]
-        GitHubRel["GitHub: source, Actions,<br/>container registry, releases"]
-        Sites["Netlify website,<br/>GitHub Pages docs"]
-    end
-
-    Storage --- Workstation
-    YubiKey --- Workstation
-    Workstation -->|"HTTPS"| Cloudflare
-    VerifierDevice -->|"HTTPS"| Cloudflare
-    Cloudflare -->|"origin locked to Cloudflare ranges"| Caddy
-    Caddy --> WebApp
-    Caddy --> SealProd
-    WebApp --> Pg
-    WorkerC --> Pg
-    SealProd -->|"read-only role"| Pg
-    Workstation -->|"presigned PUT"| ObjStore
-    WorkerC --> ObjStore
-    Pg -->|"backup"| ObjStore
-    WorkerC -->|"HTTPS"| Calendars
-    Calendars --> Bitcoin
-    WorkerC -.->|"timestamp-query, 1 per second"| TSAs
-    WorkerC -.->|"snapshot"| TL
-    WebApp -->|"SMTP"| Smtp
-    WebApp -->|"HTTPS GET did.jsonl"| WebServer
-    VerifierDevice -->|"HTTPS"| WebServer
-    VerifierDevice -->|"headers or explorers"| Bitcoin
-    GitHubRel -->|"images, manual deploy"| ProdHost
-    GitHubRel -.->|"ArgoCD sync"| K3s
-    GitHubRel -->|"ArgoCD sync"| Stg
-    GitHubRel --> Sites
-    Sites -->|"signed binaries"| Workstation
-
-    classDef progress fill:#F2EFE6,stroke:#111111,stroke-dasharray: 5 5,color:#111111
-    classDef risk fill:#F2EFE6,stroke:#D7261E,stroke-width:3px,color:#111111
-    class TSAs,TL progress
-    class K3s risk
-```
-
-*Figure 5. Deployment. Production runs as a Docker Compose stack behind Caddy on one server, deployed by a manual GitHub workflow. A k3s and ArgoCD path also exists and was promoted to production on the same day; the red outline marks that unresolved conflict. Dashed elements are in progress. No IP addresses are given; gami-infra keeps them out of its public repository.*
-
-| Node | Runs | Notes |
-|---|---|---|
-| Institution workstation | gami-hash, a browser, later gami-local | gami-hash builds for Windows, Linux and macOS. |
-| Institution web server | `/.well-known/did.jsonl` | Publishing depends on the institution's IT. |
-| Cloudflare edge | DNSSEC and WAF since 22 September 2026; edge rate limits since 23 September 2026 | Under Project Galileo ([ADR-350](../01-decisions/300-tech-stack/ADR-350-cloudflare-galileo-edge.md)). The origin accepts traffic only from Cloudflare's address ranges. |
-| Production server | Caddy, the web container, the worker container, the seal, PostgreSQL | Hetzner, Germany ([ADR-340](../01-decisions/300-tech-stack/ADR-340-hetzner-european-hosting.md)); Compose and Caddy (ADR-345). The worker can move to its own server. |
-| Staging server | The same stack under k3s and ArgoCD | Separate server since 13 July 2026 (ADR-355). Ran the RFC 3161 demonstration on 10 and 11 December 2026. |
-| Object storage | Bulk uploads; backups | Hetzner Object Storage, Falkenstein. A restore has not been tested. |
-| Third parties | Calendars, Bitcoin, an RFC 3161 authority, the EU trusted lists, SMTP, GitHub, Netlify | Authentic Memory runs no calendar, no Bitcoin node and no time-stamping authority. |
-
-![Figure 5b: Two deployments side by side: Caddy and docker-compose on one host, and ArgoCD with Kustomize overlays](./assets/fig-05b-two-deployment-stories.svg)
-
-*Figure 5b. The two deployment paths. On 27 November 2026 both deployed production; which one serves traffic must be settled (see section 10).*
-
-### 5.2 CI/CD Pipeline
-
-- **Orchestration / Tooling:** GitHub for source, review, Actions, the container registry and releases (ADR-360). Production is deployed by a manually triggered workflow over SSH. Staging is synced by ArgoCD from gami-infra. Hosts are provisioned with Terraform and Ansible.
-- **Supply chain:** cryptographic and authentication dependencies are pinned exactly, and only releases at least two weeks old are taken (ADR-330). The `dev` branch of gami-app has no lockfile, so its installs are not reproducible.
-- **Releases:** tool binaries are signed, with published checksums and provenance (ADR-375). gami-verify also publishes to npm.
-- **Validation in CI:** the proposed `oapr-validate` package would run the four stages against every sample and fixture. It is not built.
+*Withheld for security reasons*
 
 ## 6. Security Viewpoint (ISO 42010)
 
@@ -924,7 +803,7 @@ sequenceDiagram
 
 ![Figure 7b: Institution, key, record and time joined in a row, with a red link from the record down to the reader](./assets/fig-07b-four-links-of-trust.svg)
 
-*Figure 7b. Four trust boundaries drawn as links. The red link from the verifier result to the reader is risk T-02.*
+*Figure 7b. Four trust boundaries drawn as links.*
 
 - **Privacy:**
   - No content is stored. Public records still disclose holdings.

@@ -29,6 +29,17 @@ HTML never falls behind the Markdown.
 - **Order** comes from the numeric prefix: `01-installation.md`, `02-configuration.md`.
   The prefix is dropped from the URL, so pages can be reordered without breaking links.
 - **Images** and other files go in `content/` next to the pages that use them.
+- **Figures** (`.svg`) on the pages listed under `figures` in `manual.config.json` are tied to
+  the section they appear in, plus any sections listed there for them. When that text or the
+  figure changes, the build warns and the commit stops until you have reviewed the figure:
+
+  ```sh
+  npm run figures                # list the figures to review
+  npm run figures:ok fig-07b     # confirm one, after updating it if needed
+  ```
+
+  Then stage `tools/figures.lock.json` with your change. An SVG in the page's `assets/`
+  folder that the page does not show also stops the commit.
 - **Links** between pages point at the Markdown file (`../02-guides/01-authentication.md`).
   They work on GitHub as written and are converted to `.html` in the built site.
 - **Version and date** go in YAML front matter at the very top of the file. They are shown

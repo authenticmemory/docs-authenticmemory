@@ -79,7 +79,7 @@ A record signed or timestamped on its own has no tree, and its own hash takes th
 
 ### What a record proves
 
-![Three things are proven by cryptography and anchors. What happened before is declared by the custodian.](./assets/opr-v2.0.2/fig-05-what-is-proven.svg)
+![Three things are proven by cryptography and anchors. What happened before is declared by the custodian.](./OAPR-v1.0/assets/fig-05-what-is-proven.svg)
 
 *Figure 1.* Three things are proven. What happened before is declared by the custodian.
 

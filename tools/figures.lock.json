@@ -1,0 +1,83 @@
+{
+  "content/02-architecture/assets/fig-01a-boundaries.svg": {
+    "svg": "a3caf9d668cc4f01",
+    "sections": {
+      "2.2": "6cb6dc214e004533"
+    }
+  },
+  "content/02-architecture/assets/fig-02a-function-coverage.svg": {
+    "svg": "d753b25602b1f986",
+    "sections": {
+      "3.1": "94d8615c0f9e692e"
+    }
+  },
+  "content/02-architecture/assets/fig-02b-operating-paths.svg": {
+    "svg": "8257b77607cf2f34",
+    "sections": {
+      "3.1": "94d8615c0f9e692e"
+    }
+  },
+  "content/02-architecture/assets/fig-03a-what-each-layer-covers.svg": {
+    "svg": "e2a0a6faa99746fa",
+    "sections": {
+      "4.1": "7fde4c73a92abda0"
+    }
+  },
+  "content/02-architecture/assets/fig-04a-vocabulary-layers.svg": {
+    "svg": "392d0ead62a40935",
+    "sections": {
+      "4.3": "5fd50f192db6c8e4"
+    }
+  },
+  "content/02-architecture/assets/fig-06a-two-authentications.svg": {
+    "svg": "8ff2983702e09958",
+    "sections": {
+      "6.1": "1379fad5abcef7c8"
+    }
+  },
+  "content/02-architecture/assets/fig-07a-six-checks.svg": {
+    "svg": "9c303eb5bf5a06f6",
+    "sections": {
+      "6.1": "1379fad5abcef7c8"
+    }
+  },
+  "content/02-architecture/assets/fig-07b-four-links-of-trust.svg": {
+    "svg": "eb2f4d80cb39bf7e",
+    "sections": {
+      "6.2": "306fabb77b2c1542"
+    }
+  },
+  "content/02-architecture/assets/fig-08a-record-states.svg": {
+    "svg": "215e45b05b833697",
+    "sections": {
+      "7": "986c11a8230baff8"
+    }
+  },
+  "content/02-architecture/assets/infographic-01-life-of-a-proof.svg": {
+    "svg": "b493e10f02d3df31",
+    "sections": {
+      "1.4": "90f28ab3f96467d5",
+      "3.1": "94d8615c0f9e692e",
+      "3.4": "39c90541a9ba2db5",
+      "4.2": "d3a2194c1682fe58",
+      "6.1": "1379fad5abcef7c8"
+    }
+  },
+  "content/02-architecture/assets/infographic-02-who-runs-what.svg": {
+    "svg": "044fc45ac7a8c746",
+    "sections": {
+      "1.4": "90f28ab3f96467d5",
+      "1.2": "d8f4dac52239f670",
+      "2.2": "6cb6dc214e004533",
+      "3.4": "39c90541a9ba2db5"
+    }
+  },
+  "content/02-architecture/assets/infographic-03-what-a-record-proves.svg": {
+    "svg": "1746654c88a5d1af",
+    "sections": {
+      "1.4": "90f28ab3f96467d5",
+      "4.1": "7fde4c73a92abda0",
+      "4.2": "d3a2194c1682fe58"
+    }
+  }
+}

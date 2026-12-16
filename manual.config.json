@@ -10,5 +10,13 @@
   "pageMeta": {
     "version": "Version",
     "modified": "Last modified"
+  },
+  "figures": {
+    "pages": ["02-architecture/index.md"],
+    "sections": {
+      "infographic-01-life-of-a-proof": ["3.1", "3.4", "4.2", "6.1"],
+      "infographic-02-who-runs-what": ["1.2", "2.2", "3.4"],
+      "infographic-03-what-a-record-proves": ["4.1", "4.2"]
+    }
   }
 }

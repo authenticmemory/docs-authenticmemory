@@ -21,7 +21,7 @@
 <text x="395" y="166" font-size="10" font-weight="700" text-anchor="middle" fill="#111111" letter-spacing="1.5">SIGNATURE</text>
 <text x="395" y="182" font-size="10" font-weight="400" text-anchor="middle" fill="#111111" letter-spacing="0.3">bound to the batch root</text>
 <text x="585" y="166" font-size="10" font-weight="700" text-anchor="middle" fill="#111111" letter-spacing="1.5">ANCHOR</text>
-<text x="585" y="182" font-size="10" font-weight="400" text-anchor="middle" fill="#111111" letter-spacing="0.3">a second is proposed</text>
+<text x="585" y="182" font-size="10" font-weight="400" text-anchor="middle" fill="#111111" letter-spacing="0.3">a second is in progress</text>
 <circle cx="490" cy="272" r="22" fill="#F2EFE6" stroke="#111111" stroke-width="4"/>
 <text x="526" y="262" font-size="11" font-weight="700" text-anchor="start" fill="#111111" letter-spacing="1.5">READER</text>
 <text x="526" y="279" font-size="11" font-weight="400" text-anchor="start" fill="#111111" letter-spacing="0.3">gets a result for each check.</text>

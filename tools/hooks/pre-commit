@@ -9,5 +9,8 @@ if [ ! -d node_modules ]; then
   exit 1
 fi
 
+# Stops the commit when text changed but its figure was not confirmed.
+node tools/figures.mjs --staged
+
 node tools/build.mjs
 git add -A -- docs

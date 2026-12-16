@@ -7,6 +7,8 @@
   "scripts": {
     "build": "node tools/build.mjs",
     "watch": "node --watch-path=content --watch-path=tools --watch-path=manual.config.json tools/build.mjs",
+    "figures": "node tools/figures.mjs",
+    "figures:ok": "node tools/figures.mjs ok",
     "prepare": "git config core.hooksPath tools/hooks || true"
   },
   "devDependencies": {

@@ -13,7 +13,7 @@ The approved example of an Open Archival Proof Record ([ADR-120](../ADR-120-OAPR
 
 The institution, the file and the time-stamping authority are invented, and the Bitcoin proof is pending. The record is otherwise internally consistent: its document digest, both Merkle paths and its Ed25519 signature recompute, and its RFC 3161 token verifies against the certificate it carries.
 
-![Example record as a graph](../assets/opr-v2.0.2/fig-04-record-graph.svg)
+![Example record as a graph](./assets/fig-04-record-graph.svg)
 
 *Figure 1.* The parts of a record. The custodian, file, events and proof are signed. The timestamps are added afterwards.
 
@@ -50,7 +50,7 @@ Seven events, written under `@reverse` and `prov:used` because each event used t
 | Restricted index of named persons | Encrypted for two recipients, the archive and a successor |
 | Donor correspondence | Withheld: only a commitment is recorded |
 
-![The three treatments of a metadata block: public, encrypted and withheld.](../assets/opr-v2.0.2/fig-09-three-treatments.svg)
+![The three treatments of a metadata block: public, encrypted and withheld.](./assets/fig-09-three-treatments.svg)
 
 *Figure 2.* The three treatments of a description block.
 
