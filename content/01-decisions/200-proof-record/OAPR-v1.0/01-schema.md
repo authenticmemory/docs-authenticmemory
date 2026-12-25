@@ -10,8 +10,8 @@ The approved JSON Schema for the Open Archival Proof Record ([ADR-120](../ADR-12
 |---|---|
 | Address (`$id`) | [`https://authenticmemory.org/schema/oapr/v1/oapr.json`](https://authenticmemory.org/schema/oapr/v1/oapr.json) |
 | Version | 1 |
-| Published | 2026-12-16 |
-| SHA-256 | `1b996e68c0d70f62feb100cf0e6471d1358ea3598f7b3c960fcce96613831b08` |
+| Published | 2026-12-16, changed 2026-12-25 |
+| SHA-256 | `17111a809937bea7548ff81c4936bfd0d3aebcd14166983e8b3d22c69c4d823d` |
 | Format | JSON Schema 2020-12 |
 | Licence | Apache-2.0 |
 
@@ -48,7 +48,7 @@ Records and anchor sets use the same two types of timestamp. Each type has its o
 | `@id`, `@type` | Required | Required |
 | `oapr:anchorStatus` | Required: `oapr:Pending` or `oapr:Complete` | Required: always `oapr:Complete` |
 | `oapr:trustBasis` | Required: `oapr:PublicBlockchain` | Required: `oapr:TrustedThirdParty` or `oapr:QualifiedTrustService` |
-| `oapr:reliesOn` | Required | Required |
+| `oapr:reliesOn` | Required: `oapr:Bitcoin` and nothing else | Required: `oapr:X509Pki`, and optionally `oapr:EuTrustedList` |
 | `dcterms:dateSubmitted` | Required | Required |
 | `oapr:attestedTime` | Required when complete | Required |
 | `oapr:accuracy` | Optional | Optional |
@@ -167,6 +167,8 @@ The two examples below are complete and recompute to the commitments they hold. 
 - **One treatment per description block.** A block is public (`oapr:content`), encrypted (`oapr:contentCommitment` with `oapr:contentEncrypted`) or withheld (`oapr:contentCommitment` only).
 - **Two timestamp types.** `oapr:OpenTimestampsProof` and `oapr:Rfc3161TimeStampToken`, each with its own [members](#members-of-a-timestamp). A complete entry of either type must state the time it attests.
 - **No repeated timestamps.** The same entry cannot appear twice in a list.
+- **At most 64 timestamps.** A list of timestamps in a record or an anchor set holds at most 64 entries.
+- **Fixed `oapr:reliesOn` for each type.** An OpenTimestamps proof relies on Bitcoin and on nothing else. An RFC 3161 token always relies on X.509 certificates, can also rely on the EU trusted lists, and never relies on Bitcoin.
 - **Well-formed DIDs.** The custodian is a plain DID. `sec:verificationMethod`, and the `kid` of each recipient of encrypted content, must also name a key after a `#`.
 - **Well-formed base64.** Salts, proofs, tokens, certificates and WebAuthn data use standard base64 with correct padding. Encrypted content uses base64url without padding.
 - **No line breaks in fixed-format values.** A line break in or after an identifier, hash, date, web address or base64 value is an error. Some validators would otherwise accept one at the end.
@@ -200,7 +202,7 @@ For the third check, a whole block is the HMAC-SHA-256 of its content, with the 
 
 The schema does not require both a Bitcoin and an RFC 3161 timestamp. A record with one timestamp, or none yet, is still valid, so whether a record is fully anchored is also for the verifier to report.
 
-The schema accepts any capitalised `oapr:` name in `oapr:reliesOn`. Only the values in the [vocabulary](https://authenticmemory.org/ns/oapr) are defined, and a verifier should flag any other.
+The schema accepts only the values of `oapr:reliesOn` that fit the type of timestamp, as the [vocabulary](https://authenticmemory.org/ns/oapr) defines them. A verifier still decides whether each of them holds.
 
 ## The schema
 
