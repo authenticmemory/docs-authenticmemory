@@ -58,11 +58,11 @@
 </tr>
 <tr>
 <td>Published</td>
-<td>2026-12-16</td>
+<td>2026-12-16, changed 2026-12-25</td>
 </tr>
 <tr>
 <td>SHA-256</td>
-<td><code>1b996e68c0d70f62feb100cf0e6471d1358ea3598f7b3c960fcce96613831b08</code></td>
+<td><code>17111a809937bea7548ff81c4936bfd0d3aebcd14166983e8b3d22c69c4d823d</code></td>
 </tr>
 <tr>
 <td>Format</td>
@@ -187,8 +187,8 @@
 </tr>
 <tr>
 <td><code>oapr:reliesOn</code></td>
-<td>Required</td>
-<td>Required</td>
+<td>Required: <code>oapr:Bitcoin</code> and nothing else</td>
+<td>Required: <code>oapr:X509Pki</code>, and optionally <code>oapr:EuTrustedList</code></td>
 </tr>
 <tr>
 <td><code>dcterms:dateSubmitted</code></td>
@@ -345,6 +345,8 @@
 <li><strong>One treatment per description block.</strong> A block is public (<code>oapr:content</code>), encrypted (<code>oapr:contentCommitment</code> with <code>oapr:contentEncrypted</code>) or withheld (<code>oapr:contentCommitment</code> only).</li>
 <li><strong>Two timestamp types.</strong> <code>oapr:OpenTimestampsProof</code> and <code>oapr:Rfc3161TimeStampToken</code>, each with its own <a href="#members-of-a-timestamp">members</a>. A complete entry of either type must state the time it attests.</li>
 <li><strong>No repeated timestamps.</strong> The same entry cannot appear twice in a list.</li>
+<li><strong>At most 64 timestamps.</strong> A list of timestamps in a record or an anchor set holds at most 64 entries.</li>
+<li><strong>Fixed <code>oapr:reliesOn</code> for each type.</strong> An OpenTimestamps proof relies on Bitcoin and on nothing else. An RFC 3161 token always relies on X.509 certificates, can also rely on the EU trusted lists, and never relies on Bitcoin.</li>
 <li><strong>Well-formed DIDs.</strong> The custodian is a plain DID. <code>sec:verificationMethod</code>, and the <code>kid</code> of each recipient of encrypted content, must also name a key after a <code>#</code>.</li>
 <li><strong>Well-formed base64.</strong> Salts, proofs, tokens, certificates and WebAuthn data use standard base64 with correct padding. Encrypted content uses base64url without padding.</li>
 <li><strong>No line breaks in fixed-format values.</strong> A line break in or after an identifier, hash, date, web address or base64 value is an error. Some validators would otherwise accept one at the end.</li>
@@ -374,7 +376,7 @@
 </ol>
 <p>For the third check, a whole block is the HMAC-SHA-256 of its content, with the salt as the key. A single value is the HMAC-SHA-256 of <code>[name, value]</code> in canonical JSON (RFC 8785), followed up the Merkle path with SHA-256(<code>0x01</code> || left || right). The <code>0x01</code> byte is used in these trees only, not in the signing and timestamping trees.</p>
 <p>The schema does not require both a Bitcoin and an RFC 3161 timestamp. A record with one timestamp, or none yet, is still valid, so whether a record is fully anchored is also for the verifier to report.</p>
-<p>The schema accepts any capitalised <code>oapr:</code> name in <code>oapr:reliesOn</code>. Only the values in the <a href="https://authenticmemory.org/ns/oapr">vocabulary</a> are defined, and a verifier should flag any other.</p>
+<p>The schema accepts only the values of <code>oapr:reliesOn</code> that fit the type of timestamp, as the <a href="https://authenticmemory.org/ns/oapr">vocabulary</a> defines them. A verifier still decides whether each of them holds.</p>
 <h2 id="the-schema" tabindex="-1">The schema</h2>
 <pre><code class="language-json">{
   &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
@@ -1410,6 +1412,7 @@
       &quot;$comment&quot;: &quot;No entry may be repeated. `uniqueItems` is applied only when every entry is valid: Ajv 8.20.0 throws a TypeError when it compares entries that have a member named `toString`, and a valid entry cannot have one. Entries that share an @id but differ are not caught here; see check (4) in `proofRecord`.&quot;,
       &quot;type&quot;: &quot;array&quot;,
       &quot;minItems&quot;: 1,
+      &quot;maxItems&quot;: 64,
       &quot;items&quot;: {
         &quot;$ref&quot;: &quot;#/$defs/timestamp&quot;
       },
@@ -1480,7 +1483,8 @@
           &quot;const&quot;: &quot;oapr:PublicBlockchain&quot;
         },
         &quot;oapr:reliesOn&quot;: {
-          &quot;$ref&quot;: &quot;#/$defs/reliesOn&quot;
+          &quot;$comment&quot;: &quot;An OpenTimestamps proof relies on Bitcoin and on nothing else.&quot;,
+          &quot;const&quot;: [&quot;oapr:Bitcoin&quot;]
         },
         &quot;dcterms:dateSubmitted&quot;: {
           &quot;$ref&quot;: &quot;#/$defs/dateTime&quot;
@@ -1535,7 +1539,16 @@
           &quot;enum&quot;: [&quot;oapr:TrustedThirdParty&quot;, &quot;oapr:QualifiedTrustService&quot;]
         },
         &quot;oapr:reliesOn&quot;: {
-          &quot;$ref&quot;: &quot;#/$defs/reliesOn&quot;
+          &quot;$comment&quot;: &quot;An RFC 3161 token always relies on X.509 certificates. It can also rely on the EU trusted lists. It never relies on Bitcoin.&quot;,
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;minItems&quot;: 1,
+          &quot;uniqueItems&quot;: true,
+          &quot;items&quot;: {
+            &quot;enum&quot;: [&quot;oapr:X509Pki&quot;, &quot;oapr:EuTrustedList&quot;]
+          },
+          &quot;contains&quot;: {
+            &quot;const&quot;: &quot;oapr:X509Pki&quot;
+          }
         },
         &quot;dcterms:dateSubmitted&quot;: {
           &quot;$ref&quot;: &quot;#/$defs/dateTime&quot;
@@ -1566,15 +1579,6 @@
         }
       },
       &quot;additionalProperties&quot;: false
-    },
-    &quot;reliesOn&quot;: {
-      &quot;type&quot;: &quot;array&quot;,
-      &quot;minItems&quot;: 1,
-      &quot;items&quot;: {
-        &quot;type&quot;: &quot;string&quot;,
-        &quot;pattern&quot;: &quot;^oapr:[A-Z][A-Za-z0-9]*$&quot;,
-        &quot;not&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;pattern&quot;: &quot;[\\n\\r]&quot; }
-      }
     },
     &quot;accuracy&quot;: {
       &quot;type&quot;: &quot;string&quot;,
